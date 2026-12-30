@@ -1,15 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ars Virtutis</title>
+<meta name="description" content="Práticas para viver bem e pensar melhor, com selo de força da evidência, dose, janela de teste e fontes.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10141b">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-
-<meta name="description" content="Hábitos de bem-estar com selo de força da evidência, dose, janela de teste e fontes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
@@ -310,16 +309,72 @@ textarea { width: 100%; min-height: 120px; padding: 10px; border: 1px solid var(
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: min(92vw, 520px); padding: 10px 14px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-size: 14.5px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .empty { color: var(--ink-2); font-style: italic; }
 footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
+
+/* Duas partes do app: Bem-estar e Mente */
+.liber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-2); }
+.liber button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 52px; padding: 6px 4px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.liber b { font: 600 12px/1.1 var(--f-display); letter-spacing: .1em; }
+.liber span { font: italic 500 15px/1.1 var(--f-serif); }
+.liber button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.liber button[aria-pressed="true"] b { color: var(--accent); }
+.mark { font-size: clamp(20px, 6.4vw, 27px); }
+
+/* Mente: adendos, glossário */
+.supp th { white-space: normal; min-width: 92px; }
+.adendos .vhead { color: var(--ink); }
+.mentebox { padding: 12px 14px; border-radius: var(--r); background: var(--vt); }
+.mentebox h4 { color: var(--vc); }
+.glos { display: grid; gap: 10px; margin: 0; }
+.glos div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+.glos dt { font: 600 17px/1.35 var(--f-serif); }
+.glos dd { margin: 0; color: var(--ink-2); }
+
+/* Réguas e previsões */
+.rg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding-block: 11px; border-top: 1px solid var(--line); }
+.rg .t b { display: block; font: 600 17px/1.2 var(--f-serif); }
+.rg .t span { font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.rg details { grid-column: 1 / -1; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); padding-block: 8px; }
+.pvform, .campos { display: grid; gap: 6px; }
+.campos { margin-top: 14px; }
+.pvform label, .campos label { font-weight: 600; font-size: 15px; margin-top: 6px; }
+.pvform input:not([type="range"]), .campos input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); font: 16px/1.3 var(--f-sans); }
+.pvform .row input { flex: 1 1 150px; width: auto; }
+.pvform .row .btn { min-height: 44px; }
+input[type="range"] { width: 100%; height: 34px; margin: 0; accent-color: var(--accent); }
+.campos .row { margin-top: 6px; }
+.pv { display: grid; gap: 6px; padding-block: 12px; border-top: 1px solid var(--line); }
+#prev-lista { margin-top: 14px; }
+.pvq { margin: 0; font: 600 17px/1.3 var(--f-serif); overflow-wrap: anywhere; }
+.calib { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.aot .ends { align-items: center; }
+.aot .ends output { font-weight: 600; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.aot .cru { opacity: .5; }
+.pvt { display: grid; place-items: center; width: 100%; min-height: 46vh; margin-top: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.pvt span { font: 600 22px/1.3 var(--f-serif); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pvt.on span { font-size: 68px; line-height: 1; color: var(--cave); }
+.ide { margin-top: 14px; }
+.ide .obj { margin: 2px 0 12px; font: italic 500 30px/1.2 var(--f-serif); }
+.ide .rel2 { margin: 0 0 8px; font: 600 20px/1 var(--f-serif); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.ide textarea { min-height: 38vh; font: 16px/1.5 var(--f-sans); }
+.ideias { display: grid; margin: 6px 0 12px; }
+.ideias label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; padding-block: 10px; border-top: 1px solid var(--line); cursor: pointer; }
+.ideias input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.ideias span { overflow-wrap: anywhere; }
+#prev-panel + .block { margin-top: 26px; }
+#sh-mente { scroll-margin-top: 76px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <main>
+    <div class="liber" id="liber" role="group" aria-label="Parte do app"></div>
+
     <!-- PRÁTICAS -->
     <section id="v-praticas" class="view" aria-labelledby="mark">
       <header class="mast">
         <h1 class="mark" id="mark">ARS<span class="ip">·</span>VIRTVTIS</h1>
-        <p class="tagline">Hábitos de bem-estar, com a evidência à vista.</p>
+        <p class="tagline" id="tagline">Hábitos de bem-estar, com a evidência à vista.</p>
         <p class="stamp" id="stamp">50 práticas · síntese de 3 levantamentos · out/2026</p>
       </header>
       <button class="today" id="today" type="button"></button>
@@ -329,6 +384,7 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         <div class="chips" id="chips-m" role="group" aria-label="Filtrar por área"></div>
       </div>
       <div id="groups"></div>
+      <div id="adendos"></div>
       <footer class="colophon">Toque numa prática para ver protocolo, números, fontes e o teste. Selos explicados em Guia.</footer>
     </section>
 
@@ -344,7 +400,21 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
       <h2 class="vtitle">TESTAR</h2>
       <p class="vlead">A média dos estudos vira um teste em você: linha de base, prática pelo tempo da janela, decisão pela régua escrita antes.</p>
       <div id="import-banner" hidden></div>
-      <div class="panel" id="w5-panel"></div>
+      <div class="panel" id="w5-panel" data-l="1"></div>
+      <div class="panel" id="regua-panel" data-l="2" hidden></div>
+      <div class="panel" id="prev-panel" data-l="2" hidden>
+        <h3>Previsões</h3>
+        <div id="prev-placar"></div>
+        <form id="prev-form" class="pvform">
+          <label for="pv-q">O que vai acontecer?</label>
+          <input id="pv-q" type="text" maxlength="140" autocomplete="off" placeholder="Termino o livro antes do fim do mês">
+          <label for="pv-p">Chance: <output id="pv-out" for="pv-p">50%</output></label>
+          <input id="pv-p" type="range" min="0" max="100" step="5" value="50">
+          <label for="pv-t">A resposta sai até</label>
+          <div class="row"><input id="pv-t" type="date"><button class="btn small" type="submit">Registrar</button></div>
+        </form>
+        <div id="prev-lista"></div>
+      </div>
       <div class="block">
         <h3>Testes em andamento</h3>
         <div id="exp-active"></div>
@@ -354,7 +424,18 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         <h3>Concluídos</h3>
         <div id="exp-done"></div>
       </div>
-      <div class="block prose">
+      <div class="block prose" data-l="2" hidden>
+        <h3>Como o teste funciona</h3>
+        <ol>
+          <li>Uma prática por vez. Duas mudanças juntas não dizem qual funcionou.</li>
+          <li>Linha de base: a primeira medida costuma sair pior só por falta de costume. Se puder, meça 2 ou 3 vezes antes, em dias diferentes. O app usa a média das 3 mais recentes.</li>
+          <li>Pratique pelo tempo da janela, marque “Fiz hoje” e meça uma vez por semana, à mesma hora.</li>
+          <li>Decida pela régua escrita antes. O app compara a linha de base com a média das suas últimas medidas.</li>
+          <li>Em prática de efeito passageiro (cochilo, pausa), alterne dias com e sem.</li>
+        </ol>
+        <p class="muted">Armadilhas: expectativa, treinar para a régua, semana atípica e mudar duas coisas ao mesmo tempo. Diferença pequena pode ser só oscilação.</p>
+      </div>
+      <div class="block prose" data-l="1">
         <h3>Como o teste funciona</h3>
         <ol>
           <li>Uma prática por vez. Duas mudanças juntas não dizem qual funcionou.</li>
@@ -378,7 +459,40 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
     <!-- GUIA -->
     <section id="v-guia" class="view" hidden>
       <h2 class="vtitle">GVIA</h2>
-      <p class="vlead">“Todos querem viver felizes, mas para enxergar o que torna a vida feliz andam às cegas.” Sêneca, De vita beata, I.</p>
+      <p class="vlead" data-l="2" hidden>“O cultivo do espírito é a filosofia: ela arranca os vícios pela raiz e prepara o espírito para receber a semente.” Cícero, Tusculanas, II, 13.</p>
+      <p class="vlead" data-l="1">“Todos querem viver felizes, mas para enxergar o que torna a vida feliz andam às cegas.” Sêneca, De vita beata, I.</p>
+
+      <div class="block prose" data-l="2" hidden>
+        <h3>O que esperar</h3>
+        <ul>
+          <li><b>Ficar mais inteligente:</b> quase nada funciona depois de adulto. Estudo formal melhora os testes, provavelmente por habilidades específicas, não pela inteligência geral.</li>
+          <li><b>Ficar mais sábio:</b> tomar distância de si. Escrever o próprio conflito em terceira pessoa tem efeito pequeno a moderado, medido até cerca de uma semana depois.</li>
+          <li><b>Virar um intelectual:</b> ler, escrever e discutir com quem discorda. São hábitos a cultivar, não efeitos provados.</li>
+          <li><b>Pensar melhor no dia a dia:</b> repor o que falta, sobretudo sono. Para guardar o que se aprende, testar-se com intervalos.</li>
+        </ul>
+        <p>Duas ideias resistiram a todos os levantamentos: nada eleva de forma robusta a inteligência geral de um adulto saudável, e treino transfere pouco. Quer melhorar em alguma coisa? Treine essa coisa, em contextos variados e com correção.</p>
+      </div>
+
+      <div class="block" data-l="2" hidden>
+        <h3>As palavras, num jantar só</h3>
+        <dl class="glos">
+          <div><dt>Cognição</dt><dd>Você sente cheiro de queimado, lembra da panela e corre. É a mente funcionando.</dd></div>
+          <div><dt>Conhecimento</dt><dd>Você sabe 200 receitas de cor.</dd></div>
+          <div><dt>Inteligência</dt><dd>Há um ovo, meia abobrinha e um queijo suspeito. Nenhuma receita serve, e sai um jantar bom.</dd></div>
+          <div><dt>Julgamento</dt><dd>Você desconfia da receita com cinco estrelas e três avaliações.</dd></div>
+          <div><dt>Criatividade</dt><dd>Você serve algo novo que dá vontade de repetir. Só novo pode ser apenas esquisito.</dd></div>
+          <div><dt>Intelecto</dt><dd>O jantar está pronto e você segue intrigado: por que doce com salgado funciona?</dd></div>
+          <div><dt>Intelectual</dt><dd>Quem faz disso um modo de vida e escreve 40 páginas sobre a feijoada. Pode ser brilhante, e pode queimar o arroz.</dd></div>
+          <div><dt>Sabedoria</dt><dd>Seu amigo chega arrasado. Você desliga o fogo, pede uma pizza e senta com ele. O jantar nunca foi o ponto.</dd></div>
+        </dl>
+      </div>
+
+      <div class="block prose" data-l="2" hidden>
+        <h3>Como ler as fichas da mente</h3>
+        <p><b>Alcance</b> diz até onde o ganho vai: 0, só a tarefa treinada; 1, tarefas parecidas; 2, problemas diferentes; 3, vida real. Aqui um Pilar precisa também de alcance 2 ou 3.</p>
+        <p><b>Ganho</b> diz de que tipo ele é. <i>Repõe</i> corrige um déficit e só serve a quem o tem. <i>Estado</i> passa em horas. <i>Constrói</i> acumula com a prática. <i>Protege</i> desacelera a perda futura.</p>
+        <p><b>[a conferir]</b> marca número que só os levantamentos leram, sem conferência na fonte.</p>
+      </div>
 
       <div class="block">
         <h3>Como ler os selos</h3>
@@ -390,7 +504,22 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         </div>
       </div>
 
-      <div class="block prose">
+      <div class="block prose" data-l="2" hidden>
+        <h3>Por onde começar (Heurística)</h3>
+        <ol>
+          <li><b>Reponha:</b> sono, visão, audição, humor. É onde estão os maiores efeitos.</li>
+          <li><b>Proteja a atenção:</b> blocos sem internet no celular.</li>
+          <li><b>Acumule:</b> teste-se com intervalos no que você lê.</li>
+          <li><b>Treine o julgamento:</b> previsões com porcentagem, casos com correção, conflitos em terceira pessoa.</li>
+        </ol>
+      </div>
+
+      <div class="block prose" data-l="2" hidden>
+        <h3>“Estou ficando burro”</h3>
+        <p>Quase sempre tem causa, e raramente é falta de método: sono curto, humor em baixa, ansiedade, álcool, cannabis, remédio que dá sono. Se a queda é nova, dura mais de duas semanas ou atrapalha a vida, técnica de estudo não resolve. Veja “Quando procurar ajuda”, mais abaixo.</p>
+      </div>
+
+      <div class="block prose" data-l="1">
         <h3>Regras de bolso</h3>
         <ol>
           <li><b>Hábitos não compensam carga excessiva.</b> Entre internos, acima de 90 h por semana, um terço preenchia critério de depressão.</li>
@@ -402,7 +531,7 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         </ol>
       </div>
 
-      <div class="block prose">
+      <div class="block prose" data-l="1">
         <h3>Por onde começar (Heurística)</h3>
         <ul>
           <li><b>Maior efeito absoluto:</b> sono regular (e TCC-I se houver insônia) e movimento.</li>
@@ -412,7 +541,7 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         </ul>
       </div>
 
-      <div class="block prose">
+      <div class="block prose" data-l="1">
         <h3>Quanto dá para mudar</h3>
         <p>Cerca de um terço das diferenças de bem-estar entre pessoas é herdável (~36%), e herdabilidade não é teto pessoal. A torta “50% genes, 10% circunstâncias, 40% escolhas” não se sustenta como estatística. Na melhor hipótese realista, as práticas deste app somam frações de desvio-padrão, não transformações. Efeitos pequenos e sustentados vencem efeitos grandes e passageiros.</p>
         <p>A adaptação hedônica é real, porém seletiva: desgasta eventos e compras mais do que práticas e vínculos, e é mais lenta com variedade e apreciação. Prazer e sentido contribuem por vias diferentes e somam. Cortar prazeres em nome da virtude não tem apoio empírico; prazeres pequenos, frequentes e variados, com um ou dois projetos de sentido, é o que a evidência sustenta.</p>
@@ -446,7 +575,19 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         <p>Burnout persistente merece avaliação como quadro clínico, não como falha de resiliência.</p>
       </div>
 
-      <div class="block prose">
+      <div class="block prose" data-l="2" hidden>
+        <h3>Efeitos colaterais de cultivar a mente</h3>
+        <ul>
+          <li><b>Ruminação:</b> repassar a mesma cena não é refletir. Se não sai frase nova, feche o caderno.</li>
+          <li><b>Arrogância:</b> aprender vieses para apontar os dos outros.</li>
+          <li><b>Isolamento:</b> trocar gente por livro. Sabedoria se testa em conversa.</li>
+          <li><b>Medir demais:</b> uma régua por vez, uma vez por semana.</li>
+          <li><b>Trocar sono por estudo:</b> a pior troca da lista.</li>
+        </ul>
+        <p>Cheiro de golpe: promessa de pontos de QI, imagem de cérebro no lugar de resultado, depoimento no lugar de ensaio, teste de QI que cobra para mostrar a nota.</p>
+      </div>
+
+      <div class="block prose" data-l="1">
         <h3>Efeitos colaterais do bem-estar</h3>
         <ul>
           <li><b>Exercício compulsivo:</b> treinar lesionado, culpa por pular um dia.</li>
@@ -458,7 +599,20 @@ footer.colophon { margin-top: 30px; font-size: 13px; color: var(--ink-2); }
         </ul>
       </div>
 
-      <div class="block prose">
+      <div class="block prose" data-l="2" hidden>
+        <h3>De onde vem isto</h3>
+        <p>Síntese de quatro levantamentos de dezembro de 2026. Os números de maior peso foram conferidos no resumo ou no texto da fonte em 30/12/2026. Dois vieram de trechos literais citados pelos levantamentos: a reanálise da creatina e o tamanho do efeito de errar de propósito. Onde os levantamentos divergiam, valeram a fonte e a regra dos selos.</p>
+        <ul>
+          <li><b>R1</b> · texto em fichas, o mais confiável. Deu Aposta sólida a práticas que ele mesmo não tinha verificado.</li>
+          <li><b>R2</b> · texto curto, só sobre cognição de base. Suas tabelas se perderam na colagem.</li>
+          <li><b>R3</b> · PDF de 54 páginas, o mais amplo. Erros encontrados: pôs a modafinila na receita amarela (é azul), tratou como sólido um resultado de subgrupo no treino de idosos e deixou fechadas quase todas as fontes clássicas de memória.</li>
+          <li><b>R4</b> · mapa curto, também só de cognição de base.</li>
+        </ul>
+        <p>R1 e R3 disseram que o diário em terceira pessoa era medido por autorrelato; na fonte, avaliadores pontuaram os textos.</p>
+        <p class="muted">Limites: quase tudo vem de universitários de países ricos, poucos estudos acompanham alguém por mais de alguns meses, e medir sabedoria ainda é um problema em aberto. Nada aqui substitui avaliação clínica.</p>
+      </div>
+
+      <div class="block prose" data-l="1">
         <h3>De onde vem isto</h3>
         <p>Síntese de três levantamentos independentes feitos em outubro de 2026 a partir do mesmo protocolo, conferidos por amostragem nas fontes primárias. Onde divergiam, valeram a regra dos selos e a evidência mais recente e pré-registrada. Cada ficha mostra o veredito de cada relatório.</p>
         <ul>
@@ -1811,6 +1965,858 @@ const WHO5 = {
 
 </script>
 <script>
+/* Cultura Animi · segunda parte do Ars Virtutis (dez/2026)
+   Fontes: quatro levantamentos (R1 a R4), com os números de maior peso conferidos na fonte.
+   Campos novos das fichas: b (parte 2) · alc/alct (alcance) · tipo (ganho) · dur (duração) · pop (amostra) · r (régua). */
+
+Object.assign(S, {
+  livingston24: [`Livingston et al. 2024`, `The Lancet`, `Comissão de especialistas, com metanálises novas`, `doi:10.1016/S0140-6736(24)01296-0`],
+  leong22: [`Leong et al. 2022`, `Sleep Medicine Reviews`, `Metanálise (cochilo à tarde)`, `doi:10.1016/j.smrv.2022.101666`],
+  prokopidis23: [`Prokopidis et al. 2023`, `Nutrition Reviews`, `Metanálise de 8 ECRs, refeita pelos autores`, `doi:10.1093/nutrit/nuac064`],
+  efsa24: [`EFSA 2024`, `EFSA Journal`, `Parecer oficial (creatina e cognição)`, `doi:10.2903/j.efsa.2024.9100`],
+  vyas24: [`Vyas et al. 2024`, `American Journal of Clinical Nutrition`, `ECR e metanálise (multivitamínico em idosos)`, `https://pubmed.ncbi.nlm.nih.gov/38244989/`],
+  patan21: [`Patan et al. 2021`, `American Journal of Clinical Nutrition`, `ECR de 26 semanas (ômega-3)`, `doi:10.1093/ajcn/nqab174`],
+  roberts20: [`Roberts et al. 2020`, `European Neuropsychopharmacology`, `Três metanálises (47 estudos)`, `doi:10.1016/j.euroneuro.2020.07.002`],
+  bowman23: [`Bowman et al. 2023`, `Science Advances`, `ECR cruzado (três estimulantes)`, `doi:10.1126/sciadv.add4165`],
+  rdc734: [`Anvisa, RDC 734/2022`, `Atualização da Portaria 344/98`, `Norma (listas de controle)`, `https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/arquivos/RDC73420222.pdf/@@display-file/file`],
+  adesope17: [`Adesope et al. 2017`, `Review of Educational Research`, `Metanálise (118 artigos)`, `doi:10.3102/0034654316689306`],
+  cepeda08: [`Cepeda et al. 2008`, `Psychological Science`, `Experimento com atraso de até 1 ano`, `doi:10.1111/j.1467-9280.2008.02209.x`],
+  agarwal21: [`Agarwal et al. 2021`, `Educational Psychology Review`, `Revisão sistemática (50 experimentos em sala de aula)`, `doi:10.1007/s10648-021-09595-9`],
+  bisra18: [`Bisra et al. 2018`, `Educational Psychology Review`, `Metanálise (64 estudos)`, `doi:10.1007/s10648-018-9434-x`],
+  brunmair19: [`Brunmair & Richter 2019`, `Psychological Bulletin`, `Metanálise (59 estudos)`, `doi:10.1037/bul0000209`],
+  twomey21: [`Twomey & Kroneisen 2021`, `Quarterly Journal of Experimental Psychology`, `Metanálise (13 ECRs)`, `doi:10.1177/1747021821993457`],
+  ondrej25: [`Ondřej et al. 2025`, `British Journal of Psychology`, `Metanálise (método dos loci)`, `doi:10.1111/bjop.12799`],
+  flanigan24: [`Flanigan et al. 2024`, `Educational Psychology Review`, `Metanálise (24 estudos)`, `doi:10.1007/s10648-024-09914-w`],
+  bastani25: [`Bastani et al. 2025`, `PNAS`, `ECR de campo (ensino médio)`, `doi:10.1073/pnas.2422633122`],
+  cetin26: [`Çetin 2026`, `Research Square`, `Revisão de 54 metanálises (preprint)`, `https://www.researchsquare.com/article/rs-11962728/v1`],
+  kestin25: [`Kestin et al. 2025`, `Scientific Reports`, `ECR cruzado (física na faculdade)`, `doi:10.1038/s41598-025-97652-6`],
+  ritchie18: [`Ritchie & Tucker-Drob 2018`, `Psychological Science`, `Metanálise de estudos quase experimentais`, `doi:10.1177/0956797618774253`],
+  ritchie15: [`Ritchie et al. 2015`, `Developmental Psychology`, `Coorte dos 11 aos 70 anos`, `doi:10.1037/a0038981`],
+  melby16: [`Melby-Lervåg et al. 2016`, `Perspectives on Psychological Science`, `Metanálise (87 publicações)`, `doi:10.1177/1745691616635612`],
+  coe26: [`Coe et al. 2026 (ACTIVE)`, `Alzheimer’s & Dementia: TRCI`, `ECR com 20 anos de seguimento`, `doi:10.1002/trc2.70197`],
+  chang16: [`Chang et al. 2016`, `Judgment and Decision Making`, `Experimento em torneio de previsões, 4 anos`, `doi:10.1017/S1930297500004599`],
+  mellers14: [`Mellers et al. 2014`, `Psychological Science`, `Torneio de previsões, 2 anos`, `doi:10.1177/0956797614524255`],
+  swaryandini25: [`Swaryandini et al. 2025`, `Nature Human Behaviour`, `Metanálise de ECRs`, `doi:10.1038/s41562-025-02253-y`],
+  sellier19: [`Sellier et al. 2019`, `Psychological Science`, `Estudo de campo (290 pós-graduandos)`, `doi:10.1177/0956797619861429`],
+  bonafe25: [`Bonafé-Pontes et al. 2025`, `Judgment and Decision Making`, `Adaptação brasileira da AOT-E (718 pessoas)`, `doi:10.1017/jdm.2024.37`],
+  mahjabin26: [`Mahjabin & Baten 2026`, `arXiv`, `ECR (preprint)`, `https://arxiv.org/abs/2603.23855`],
+  schutte23: [`Schutte & Malouff 2023`, `Current Psychology`, `Metanálise (41 ECRs)`, `doi:10.1007/s12144-022-03107-w`],
+  prinzing25: [`Prinzing & Vazquez 2025`, `Journal of the American Philosophical Association`, `Observacional (mais de 600 mil formandos)`, `doi:10.1017/apa.2025.10007`],
+  graham20: [`Graham et al. 2020`, `Review of Educational Research`, `Metanálise (56 experimentos escolares)`, `doi:10.3102/0034654320914744`],
+  siolf24: [`Sio & Lortie-Forgues 2024`, `Psychological Bulletin`, `Metanálise (169 estudos)`, `doi:10.1037/bul0000432`],
+  mckay24: [`McKay et al. 2024`, `Creativity and Innovation Management`, `Metanálise (empresas)`, `doi:10.1111/caim.12605`],
+  sioorm09: [`Sio & Ormerod 2009`, `Psychological Bulletin`, `Metanálise (117 estudos)`, `doi:10.1037/a0014212`],
+  oppezzo14: [`Oppezzo & Schwartz 2014`, `Journal of Experimental Psychology: LMC`, `Quatro experimentos`, `https://pubmed.ncbi.nlm.nih.gov/24749966/`],
+  doshi24: [`Doshi & Hauser 2024`, `Science Advances`, `ECR on-line`, `doi:10.1126/sciadv.adn5290`],
+  wong26: [`Wong 2026`, `Creativity Research Journal`, `Experimento (136 universitários)`, `doi:10.1080/10400419.2026.2750946`],
+  grossmann21: [`Grossmann et al. 2021`, `Psychological Science`, `Dois experimentos pré-registrados`, `doi:10.1177/0956797620969170`],
+  grossmannkross14: [`Grossmann & Kross 2014`, `Psychological Science`, `Três experimentos`, `doi:10.1177/0956797614535400`],
+  bahar26: [`Bahar et al. 2026`, `Journal of Moral Education`, `Revisão sistemática (33 estudos)`, `doi:10.1080/03057240.2026.2743755`],
+  chang25: [`Chang et al. 2025`, `Psychological Bulletin`, `Revisão de 30 metanálises`, `doi:10.1037/bul0000460`],
+  garrett24: [`Garrett et al. 2024`, `Communications Psychology`, `Metanálise bayesiana (113 estudos)`, `doi:10.1038/s44271-024-00124-2`],
+  ciria23: [`Ciria et al. 2023`, `Nature Human Behaviour`, `Revisão de 24 metanálises (saudáveis)`, `doi:10.1038/s41562-023-01554-4`],
+  singh25: [`Singh et al. 2025`, `British Journal of Sports Medicine`, `Revisão de 133 revisões`, `doi:10.1136/bjsports-2024-108589`],
+  lim10: [`Lim & Dinges 2010`, `Psychological Bulletin`, `Metanálise (70 artigos)`, `https://pubmed.ncbi.nlm.nih.gov/20438143/`],
+  vandongen03: [`Van Dongen et al. 2003`, `Sleep`, `Experimento de 14 dias em laboratório`, `https://pubmed.ncbi.nlm.nih.gov/12683469/`],
+  whitfield22: [`Whitfield et al. 2022`, `Neuropsychology Review`, `Metanálise de ECRs`, `doi:10.1007/s11065-021-09519-y`],
+  zainal24: [`Zainal & Newman 2024`, `Health Psychology Review`, `Metanálise (111 ECRs)`, `doi:10.1080/17437199.2023.2248222`],
+  parry24: [`Parry 2024`, `PsyArXiv`, `Seis metanálises (preprint)`, `https://osf.io/preprints/psyarxiv/tnyda/`],
+  barnes23: [`Barnes et al. 2023`, `New England Journal of Medicine`, `ECR de 3 anos (604 adultos)`, `doi:10.1056/NEJMoa2302368`],
+  macnamara23: [`Macnamara & Burgoyne 2023`, `Psychological Bulletin`, `Metanálise (mentalidade de crescimento)`, `doi:10.1037/bul0000352`],
+  macnamara14: [`Macnamara et al. 2014`, `Psychological Science`, `Metanálise (prática deliberada)`, `pm:Macnamara 2014 deliberate practice performance music games sports education professions meta-analysis`],
+  pashler08: [`Pashler et al. 2008`, `Psychological Science in the Public Interest`, `Revisão crítica`, `pm:Pashler 2008 learning styles concepts and evidence`],
+  waterhouse23: [`Waterhouse 2023`, `Frontiers in Psychology`, `Revisão crítica`, `pm:Waterhouse 2023 multiple intelligences neuromyth`],
+  rayner16: [`Rayner et al. 2016`, `Psychological Science in the Public Interest`, `Revisão crítica`, `pm:Rayner 2016 so much to read so little time speed reading`],
+  basner11: [`Basner et al. 2011`, `Acta Astronautica`, `Validação do PVT de 3 minutos`, `doi:10.1016/j.actaastro.2011.07.015`],
+  pvt22: [`PVT de 3 × 10 minutos, 2022`, `Frontiers in Neuroscience`, `Comparação das duas versões`, `https://pmc.ncbi.nlm.nih.gov/articles/PMC8885985/`]
+});
+
+/* m na parte 2: 1 Vigor · 2 Memoria · 3 Ingenium · 4 Iudicium · 5 Studium · 6 Inventio · 7 Sapientia */
+P.push(
+/* ───────── I · VIGOR ───────── */
+{
+  id: `deficits`, b: 2, m: 1, v: `columna`, cond: `Se houver déficit ou risco`, c: 3,
+  cn: `Proteção futura ●●●○ · ganho imediato ●●○○`,
+  n: `Corrija o que falta no corpo`,
+  a: `Cheque visão, audição, pressão, colesterol e humor uma vez por ano e trate o que aparecer.`,
+  imp: `Grande como proteção; nenhum em quem já está bem`, custo: `Médio`,
+  dose: `1 check-up por ano`, fx: `Semanas (o que atrapalha hoje) · décadas (proteção)`,
+  alc: `3`, alct: `vida real: diagnóstico de demência décadas depois`, tipo: `Repõe e protege`,
+  dur: `Enquanto o fator estiver controlado`, pop: `Meia-idade e idosos`,
+  w: 0,
+  proto: [
+    `Mínimo: pressão, colesterol, visão e uma conversa franca sobre humor e sono, uma vez por ano.`,
+    `Ótimo: some audição se você usa fone alto ou vive pedindo para repetirem.`,
+    `Queda nova de memória ou atenção, que atrapalha a vida, não é caso para técnica de estudo. É caso para consulta.`
+  ],
+  dia: [
+    `Se o fone estiver brigando com o barulho do metrô, então baixo o volume ou troco por um que isole o ruído.`,
+    `Se eu marcar um exame de rotina, então peço visão e pressão no mesmo dia.`
+  ],
+  num: [`14 fatores modificáveis respondem por até 45% dos casos de demência: perda auditiva e LDL alto, 7% cada; depressão, 3%; perda de visão, pressão alta, diabetes, cigarro e sedentarismo, 2% cada (Livingston 2024).`],
+  trad: `É um teto para a população inteira, não o tanto que o seu risco cai.`,
+  pq: `É a melhor síntese mundial do tema. Rebaixam: boa parte das porcentagens vem de estudos observacionais e supõe que o fator cause a doença.`,
+  rel: `R1 Pilar, se houver déficit · R3 Pilar, se houver déficit`,
+  quem: `Quem tem perda não tratada ganha muito. Quem enxerga, ouve e dorme bem não ganha nada mensurável agora.`,
+  risco: `Não comece remédio de pressão ou colesterol por conta própria.`,
+  mito: `“Demência é genética e inevitável”; “suplemento caro protege mais que óculos”.`,
+  sin: `Movimento, sono, álcool, cigarro e vínculos já têm ficha em Bem-estar e entram na mesma conta. Não some duas vezes.`,
+  ctx: `A UBS mede pressão, pede exames de sangue e encaminha para visão e audição. Há aparelho auditivo pelo SUS, com fila.`,
+  src: [`livingston24`]
+},
+{
+  id: `cochilo`, b: 2, m: 1, v: `probabile`, c: 2,
+  n: `Cochile à tarde em dia puxado`,
+  a: `Deite 20 a 30 minutos no começo da tarde quando precisar de atenção nas horas seguintes.`,
+  imp: `Grande em vigilância; moderado no geral`, custo: `Baixo`,
+  dose: `20–30 min (Heurística)`, fx: `Logo depois de acordar`,
+  alc: `2`, alct: `vários domínios: atenção, memória, velocidade`, tipo: `Estado: passa em horas`,
+  dur: `Horas`, pop: `Jovens e adultos, em laboratório`,
+  w: 2, r: `pvt`,
+  proto: [
+    `Mínimo: 20 min deitado, com despertador, antes das 15h.`,
+    `Ótimo: quarto escuro e silencioso, e uns 15 min para o sono sair antes de exigir da cabeça.`,
+    `No teste, meça sempre à mesma hora. A linha de base é uma tarde sem cochilo.`
+  ],
+  num: [
+    `Cochilar à tarde melhora o desempenho em d 0,38 (IC 0,30–0,46): vigilância 0,61; memória de procedimentos 0,49; memória de fatos 0,38; velocidade 0,21. Em função executiva, sem diferença (Leong 2022).`,
+    `Idade, duração do cochilo e noite anterior boa ou ruim não mudaram o efeito (Leong 2022).`
+  ],
+  trad: `d = 0,38 leva a pessoa típica do percentil 50 para perto do 65.`,
+  pq: `Muitos experimentos, com resultado parecido. Rebaixam: quem cochila sabe que cochilou, as tarefas são de laboratório e o efeito é medido logo depois.`,
+  rel: `R1 adendo do sono · R4 entre os três itens mais defensáveis`,
+  quem: `Se você tem insônia, pule: o cochilo gasta o sono da noite.`,
+  risco: `Acordar pesado depois de cochilo longo. Sonolência todo dia merece investigação, não despertador.`,
+  sin: `Sono regular. O cochilo remenda um dia ruim, não paga dívida crônica.`,
+  src: [`leong22`]
+},
+{
+  id: `supl-mente`, b: 2, m: 1, v: `indifferens`, cave: true, c: 2,
+  n: `Não compre suplemento para a mente`,
+  a: `Sem deficiência comprovada, creatina, ômega-3, multivitamínico e nootrópico não deixam um adulto jovem mais esperto.`,
+  imp: `Desprezível em adultos jovens`, custo: `Baixo a médio`,
+  dose: `—`, fx: `—`,
+  alc: `1`, alct: `testes isolados de laboratório`, tipo: `Nenhum demonstrado em jovens`,
+  dur: `—`, pop: `Jovens e idosos, conforme o produto`,
+  w: 0, tabt: `PRODUTO POR PRODUTO`,
+  tab: [
+    [`Creatina`, `Memória: 0,03 em jovens. No geral, 0,19 (de −0,07 a 0,46) depois de corrigida a dupla contagem. A agência europeia de alimentos rejeitou a alegação. Tome pelo músculo, se quiser.`],
+    [`Ômega-3`, `Num ECR de 26 semanas com 310 adultos de 25 a 49 anos, só a versão rica em EPA melhorou o desempenho; a rica em DHA, não. Quem pagou foi a fabricante das cápsulas.`],
+    [`Multivitamínico`, `0,06 a 0,07 em gente a partir dos 60 anos [a conferir]. Em jovens, sem teste localizado.`],
+    [`Ginkgo, bacopa, juba-de-leão`, `Nenhum relatório achou número confiável. Ginkgo pode interagir com anticoagulante.`],
+    [`“Nootrópico” de prateleira`, `Estudos pequenos, muitos do próprio fabricante. Promessa de pontos de QI é sinal de golpe.`]
+  ],
+  num: [
+    `Creatina: a metanálise original deu 0,29 em memória; refeita pelos próprios autores sem contar a mesma pessoa várias vezes, 0,19 e não significativo (Prokopidis 2023).`,
+    `Ômega-3 rico em EPA contra placebo: ganho pequeno em precisão (p = 0,044) e em velocidade (p = 0,003) (Patan 2021).`
+  ],
+  pq: `Os efeitos somem em jovens, encolhem quando a conta é refeita ou vêm de estudo pago por quem vende.`,
+  rel: `R1 Indiferente (creatina) e Mito (nootrópicos) · R3 Mito (creatina) e Indiferente (multivitamínico) · R4 sem apoio em jovens`,
+  quem: `Quem tem deficiência de ferro, B12 ou outra é outra história: repor funciona. Veja “Corrija o que falta no corpo”.`,
+  risco: `Produto sem controle de pureza e interação com remédio. Quem usa medicamento contínuo pergunta antes a um farmacêutico.`,
+  mito: `“Creatina, ômega-3 e juba-de-leão turbinam o cérebro”.`,
+  src: [`prokopidis23`, `efsa24`, `patan21`, `vyas24`]
+},
+{
+  id: `estimulantes`, b: 2, m: 1, v: `fabula`, cave: true, c: 3,
+  n: `Não use estimulante sem diagnóstico`,
+  a: `Ritalina, Venvanse e modafinila não deixam gente saudável mais inteligente: o ganho é pequeno, dura horas e tem risco.`,
+  imp: `Pequeno e passageiro; pior qualidade em problema complexo`, custo: `Alto (risco e lei)`,
+  dose: `—`, fx: `—`,
+  alc: `1`, alct: `testes curtos de atenção e memória`, tipo: `Estado: passa em horas`,
+  dur: `Horas`, pop: `Adultos saudáveis e descansados`,
+  w: 0,
+  proto: [
+    `Suspeita de TDAH: procure avaliação. Com diagnóstico, a conta de benefício e risco é outra.`,
+    `Cansaço que não passa: revise o sono antes de pensar em comprimido.`
+  ],
+  dia: [`Se alguém oferecer um comprimido na véspera, então fecho o caderno e vou dormir.`],
+  num: [
+    `Dose única contra placebo, 47 estudos: metilfenidato 0,21 no geral (0,43 em recordação, 0,42 em atenção sustentada); modafinila 0,12; d-anfetamina, nada (Roberts 2020).`,
+    `Num problema complexo, os três remédios testados aumentaram o tempo e o esforço e pioraram o valor da solução (Bowman 2023).`
+  ],
+  trad: `0,21 leva a pessoa típica do percentil 50 para perto do 58, por algumas horas.`,
+  pq: `Dezenas de ECRs, mas com dose única e tarefas curtas. Nenhum relatório achou ensaio que medisse nota de prova.`,
+  rel: `R1 Mito e Cuidado · R3 Mito e Cuidado`,
+  risco: `Taquicardia, ansiedade, insônia, dependência e, em gente predisposta, quadro psicótico. A modafinila pode reduzir o efeito do anticoncepcional hormonal.`,
+  mito: `“Pílula da inteligência”; “passei a noite ligado, então rendi”.`,
+  sin: `Nenhuma. Compete com o sono, que é o que funciona.`,
+  ctx: `Metilfenidato e lisdexanfetamina: receita amarela (lista A3). Modafinila: receita azul (lista B1, desde 2022). A Anvisa atualiza as listas; confira a vigente. Comprar ou passar adiante sem receita é ilegal.`,
+  src: [`roberts20`, `bowman23`, `rdc734`]
+},
+
+/* ───────── II · MEMORIA ───────── */
+{
+  id: `testar-se`, b: 2, m: 2, v: `columna`, c: 3,
+  n: `Teste-se, com intervalos`,
+  a: `Feche o material, diga ou escreva o que lembra, confira e repita dias depois.`,
+  imp: `Grande`, custo: `Baixo`,
+  dose: `3 perguntas por sessão`, fx: `No teste seguinte`,
+  alc: `1–3`, alct: `da lembrança com atraso à prova em sala de aula`, tipo: `Constrói`,
+  dur: `Até 1 ano, com revisão no intervalo certo`, pop: `Estudantes, a maioria universitários`,
+  w: 4, r: `mem`,
+  proto: [
+    `Mínimo: ao fim de cada leitura, 3 perguntas respondidas de cabeça.`,
+    `Ótimo: perguntas suas, conferidas na hora e espaçadas pelo prazo (tabela abaixo).`,
+    `Progressão: troque “o que é?” por “por que funciona?” e “e se mudasse isto?”.`,
+    `Quem já usa repetição espaçada está perto do teto da agenda. O ganho que resta está na pergunta, não no intervalo.`
+  ],
+  tabt: `QUANDO REVISAR`,
+  tab: [
+    [`Lembrar em 1 semana`, `Revise 1 a 3 dias depois.`],
+    [`Lembrar em 1 mês`, `Revise cerca de 1 semana depois (interpolado).`],
+    [`Lembrar em 1 ano`, `Revise 3 a 5 semanas depois.`]
+  ],
+  dia: [
+    `Se eu terminar um capítulo, então conto as 3 ideias principais em voz alta, sem olhar.`,
+    `Se eu ler uma notícia que importa, então explico a alguém no jantar, sem o celular.`
+  ],
+  plantao: `Só perguntas e cartões vencidos. Nada de conteúdo novo, nada de reler.`,
+  falha: `Veja se as perguntas não estão fáceis demais. Pergunta que você sempre acerta não ensina.`,
+  num: [
+    `118 artigos, 15.427 pessoas: testar-se rende g 0,61 (IC 0,58–0,65) contra não se testar e 0,51 (0,47–0,55) contra reler (Adesope 2017).`,
+    `Em sala de aula, 0,67. Com a prova 1 a 6 dias depois, 0,82; de 7 a 42 dias depois, 0,69 (Adesope 2017).`,
+    `Em pergunta diferente da treinada, 0,53, em só 11 comparações (Adesope 2017).`,
+    `Mais de 1.350 pessoas: o melhor intervalo é de 20 a 40% do prazo para lembrar em 1 semana e cai para 5 a 10% para lembrar em 1 ano (Cepeda 2008).`
+  ],
+  trad: `g = 0,51 leva a pessoa típica do percentil 50 para perto do 70.`,
+  pq: `É um dos efeitos mais repetidos da psicologia da aprendizagem, e aparece em sala de aula. Rebaixam: muito laboratório, material curto e poucos testes com problema novo.`,
+  rel: `R1 Pilar · R3 Aposta sólida, sem abrir as fontes`,
+  quem: `Rende mais com dias de intervalo. Nos estudos, dar ou não o gabarito mudou pouco; na vida, confira, senão você treina o erro.`,
+  risco: `Decorar a pergunta em vez da ideia. Acumular milhares de cartões de pouco valor.`,
+  mito: `“Reler e grifar é estudar”; “estudar na véspera funciona” (funciona até amanhã).`,
+  sin: `Explicar a si mesmo e misturar tipos de problema. À IA, peça perguntas, não respostas.`,
+  ctx: `O Anki é gratuito no computador e no Android. Papel e uma caixa de sapato também servem.`,
+  src: [`adesope17`, `cepeda08`, `agarwal21`]
+},
+{
+  id: `explicar`, b: 2, m: 2, v: `probabile`, c: 2,
+  n: `Explique a matéria a si mesmo`,
+  a: `A cada passo, pare e responda com suas palavras: por que isto é assim, e como se liga ao que já sei?`,
+  imp: `Grande`, custo: `Baixo`,
+  dose: `1 “por quê?” por página (Heurística)`, fx: `Na mesma sessão`,
+  alc: `1–2`, alct: `do conteúdo estudado a problemas parecidos`, tipo: `Constrói`,
+  dur: `Pouco estudada`, pop: `Estudantes e adultos`,
+  w: 4, r: `mem`,
+  num: [`64 estudos, quase 6 mil pessoas: quem foi levado a se explicar aprendeu mais, g 0,55 (Bisra 2018).`],
+  trad: `g = 0,55 leva a pessoa típica do percentil 50 para perto do 71.`,
+  pq: `O efeito se repete em matérias e formatos diferentes. Rebaixa: explicar toma tempo, e parte do ganho pode ser só tempo a mais.`,
+  rel: `R1 Aposta sólida · R3 Aposta sólida, os dois sem número. O número foi buscado na conferência.`,
+  risco: `Explicação fluente e errada. Confira depois.`,
+  sin: `Teste-se: explique primeiro, pergunte dias depois.`,
+  src: [`bisra18`]
+},
+{
+  id: `intercalar`, b: 2, m: 2, v: `probabile`, c: 2,
+  n: `Misture tipos de problema`,
+  a: `Depois de entender o básico, alterne tipos de exercício em vez de fazer vinte iguais em fila.`,
+  imp: `Moderado; grande para separar categorias parecidas`, custo: `Baixo`,
+  dose: `1 sessão mista por assunto`, fx: `Dias`,
+  alc: `2`, alct: `casos novos da mesma família`, tipo: `Constrói`,
+  dur: `Dias a semanas`, pop: `Estudantes`,
+  w: 4, r: `mem`,
+  num: [`59 estudos: g 0,42 no geral, 0,67 com pinturas e 0,34 em matemática. Com textos, sem diferença. Com listas de palavras, estudar em bloco é melhor: −0,39 (Brunmair & Richter 2019).`],
+  trad: `g = 0,42 leva a pessoa típica do percentil 50 para perto do 66.`,
+  pq: `O ganho depende do material: aparece quando as categorias se confundem e some, ou vira prejuízo, quando não.`,
+  rel: `R1 Aposta sólida · R3 Aposta sólida, sem abrir a fonte`,
+  quem: `Iniciante absoluto faz primeiro alguns exercícios iguais; depois mistura.`,
+  risco: `Na hora parece que você está indo pior. Julgue pelo teste de dias depois, não pela sensação.`,
+  src: [`brunmair19`]
+},
+{
+  id: `loci`, b: 2, m: 2, v: `probabile`, cond: `Só para listas, nomes e sequências`, c: 2,
+  n: `Use palácio da memória para listas`,
+  a: `Espalhe os itens por um trajeto que você conhece de olhos fechados e percorra-o para lembrar.`,
+  imp: `Grande em listas`, custo: `Médio`,
+  dose: `Um trajeto de 10 lugares`, fx: `Na primeira sessão`,
+  alc: `1`, alct: `listas e sequências`, tipo: `Constrói`,
+  dur: `Depende de revisão`, pop: `Adultos, em laboratório`,
+  w: 4, r: `mem`,
+  proto: [
+    `Mínimo: 10 lugares da sua casa, em ordem fixa. Um item por lugar, numa cena exagerada.`,
+    `Percorra de novo em 1 dia e em 1 semana: o palácio não dispensa revisão.`,
+    `Progressão: guarde os palácios para esqueletos de lista. Raciocínio não cabe em cômodo.`
+  ],
+  num: [
+    `13 ECRs: g 0,65 (IC 0,45–0,85), com alto risco de viés (Twomey & Kroneisen 2021).`,
+    `Metanálise mais nova: d 0,88 (0,47–1,25) em recordar uma sequência logo depois (Ondřej 2025).`
+  ],
+  trad: `g = 0,65 leva a pessoa típica do percentil 50 para perto do 74.`,
+  pq: `O efeito é grande e a técnica é velha como Cícero, mas os estudos são pequenos e frágeis. Para compreender ideias, não há prova.`,
+  rel: `R1 Aposta sólida, para listas · R3 Experimento, de uso restrito`,
+  quem: `Quem usa há anos provavelmente chegou ao platô. O próximo ganho vem de se testar, não de construir mais cômodos.`,
+  sin: `Teste-se: percorrer o palácio de cabeça já é um teste.`,
+  src: [`twomey21`, `ondrej25`]
+},
+{
+  id: `a-mao`, b: 2, m: 2, v: `probabile`, c: 3,
+  n: `Anote à mão quando a aula for densa`,
+  a: `Em aula ou palestra que pede síntese, caderno. Quando precisar do texto literal, teclado.`,
+  imp: `Pequeno`, custo: `Baixo`,
+  dose: `Cada aula densa`, fx: `Na prova seguinte`,
+  alc: `1–2`, alct: `provas do próprio curso`, tipo: `Constrói`,
+  dur: `Até a prova do curso`, pop: `Universitários`,
+  w: 4, r: `mem`,
+  num: [`24 estudos: quem anota e revisa à mão vai melhor, g 0,25. Quem digita registra muito mais, g 0,92 (Flanigan 2024).`],
+  trad: `g = 0,25 leva a pessoa típica do percentil 50 para perto do 60.`,
+  pq: `Resultado consistente em universitários. Rebaixam: o efeito é pequeno, e não dá para separar a caneta da ausência de abas abertas.`,
+  rel: `R1 mito parcialmente verdadeiro · R3 Aposta sólida`,
+  risco: `Caderno bonito e nunca revisado dá a sensação de saber.`,
+  mito: `“Escrever à mão é muito melhor que digitar”. É melhor, pouco.`,
+  src: [`flanigan24`]
+},
+{
+  id: `ia-tutor`, b: 2, m: 2, v: `experimentum`, cave: true, c: 2,
+  n: `Use a IA como tutor, nunca como gabarito`,
+  a: `Tente sozinho, peça pistas em vez de respostas e depois prove que sabe com a conversa fechada.`,
+  imp: `Do dano ao ganho, conforme o uso`, custo: `Baixo`,
+  dose: `10 min de tentativa antes de abrir (Heurística)`, fx: `Semanas`,
+  alc: `1–2`, alct: `prova da matéria, sem a ferramenta`, tipo: `Constrói, se houver travas`,
+  dur: `Desconhecida`, pop: `Adolescentes e universitários`,
+  w: 6, r: `mem`,
+  proto: [
+    `Mínimo: rascunhe a sua resposta antes de abrir a IA.`,
+    `Ótimo: comece com “não me dê a resposta; faça uma pergunta ou dê uma pista por vez”.`,
+    `Sempre: no dia seguinte, refaça sem ela. O que você só faz com a ferramenta é dela, não seu.`
+  ],
+  dia: [
+    `Se eu travar, então escrevo a minha hipótese antes de perguntar.`,
+    `Se a IA só concordar comigo, então peço que ataque o meu argumento mais fraco.`
+  ],
+  plantao: `Cansado, você vai querer o gabarito. Use a IA só para gerar perguntas.`,
+  falha: `Se o teste sem IA piorar, passe 4 semanas estudando sem ela e compare.`,
+  num: [
+    `Quase mil alunos do ensino médio, em matemática: com o chat comum, nota 48% maior no treino e 17% menor na prova sem IA. Com um tutor que só dava pistas, 127% maior no treino e prova igual à de quem nunca usou (Bastani 2025).`,
+    `Em 54 metanálises do tema, quase nove em cada dez têm qualidade criticamente baixa. Numa delas, o efeito cai de 0,84 para 0,08 quando se separa o que a pessoa faz sem a IA (Çetin 2026, preprint).`,
+    `Um tutor de IA desenhado por professores superou a aula ativa de física, sem teste tardio (Kestin 2025) [a conferir].`
+  ],
+  pq: `Há um ECR grande e bem feito, com adolescentes e uma matéria só. As metanálises que prometem muito são quase todas frágeis.`,
+  rel: `R1 Aposta sólida e Cuidado · R3 Experimento e Cuidado`,
+  quem: `Novato corre mais risco: ainda não sabe o que a resposta pronta está escondendo.`,
+  risco: `Ilusão de domínio, erro dito com segurança e bajulação. Confira na fonte o que importa.`,
+  mito: `“A IA dobra o aprendizado”; “a IA apodrece o cérebro”. Nenhuma das duas está provada.`,
+  sin: `Teste-se: a máquina pergunta, você responde.`,
+  src: [`bastani25`, `cetin26`, `kestin25`]
+},
+
+/* ───────── III · INGENIVM ───────── */
+{
+  id: `estudo-formal`, b: 2, m: 3, v: `probabile`, c: 3,
+  n: `Faça um estudo formal, com prova e prazo`,
+  a: `Quando houver espaço na vida, prefira um curso exigente, com avaliação e correção, a vídeos soltos.`,
+  imp: `Pequeno por ano`, custo: `Alto`,
+  dose: `1 ano letivo`, fx: `Anos`,
+  alc: `2`, alct: `testes gerais de raciocínio e conhecimento`, tipo: `Constrói`,
+  dur: `Décadas, com perda ao longo da vida`, pop: `Crianças e jovens, na maior parte`,
+  w: 0,
+  num: [
+    `42 bases de dados, mais de 600 mil pessoas: cada ano a mais de estudo soma de 1,2 a 5,2 pontos de QI, conforme o desenho do estudo (Ritchie & Tucker-Drob 2018).`,
+    `Descontada a inteligência anterior, o ganho medido cai de 2,2 pontos em testes aos 18 anos para 0,5 aos 83. Sem o estudo de maior efeito, a queda é bem menor (Ritchie & Tucker-Drob 2018).`,
+    `A ligação entre estudo e nota parece passar por habilidades específicas, não pela inteligência geral (Ritchie 2015).`
+  ],
+  pq: `Três tipos de estudo quase experimental apontam para o mesmo lado. Rebaixam: quase tudo vem da escola na juventude, e não se sabe se sobe a inteligência geral ou só o desempenho nos testes.`,
+  rel: `R1 Aposta sólida · R3 Pilar`,
+  quem: `Quem estudou menos ganha mais.`,
+  risco: `Dívida, exaustão e diploma sem aprendizado. Trocar sono por curso anula a conta.`,
+  mito: `“O QI é fixo”; “o QI não mede nada”. As duas erram.`,
+  sin: `Teste-se e explique dentro do curso: ele dá o prazo, você dá o método.`,
+  src: [`ritchie18`, `ritchie15`]
+},
+{
+  id: `treino-cerebral`, b: 2, m: 3, v: `fabula`, c: 3,
+  n: `Não treine em aplicativo para subir o QI`,
+  a: `Dual n-back e jogos de treino melhoram o próprio jogo. Troque por algo que você queira aprender.`,
+  imp: `Desprezível fora da tarefa`, custo: `Médio (horas)`,
+  dose: `—`, fx: `—`,
+  alc: `0–1`, alct: `a tarefa treinada e as muito parecidas`, tipo: `Nenhum fora da tarefa`,
+  dur: `—`, pop: `Crianças, adultos e idosos`,
+  w: 0,
+  num: [
+    `87 publicações, 145 comparações: a memória de trabalho melhora logo após o treino; raciocínio, leitura e cálculo, não, quando o outro grupo também faz alguma atividade (Melby-Lervåg 2016).`,
+    `Idosos seguidos por 20 anos: treino de velocidade com sessões de reforço, 25% menos demência (HR 0,75; IC 0,59–0,95). No braço de velocidade inteiro, sem diferença (0,87; 0,72–1,05) (Coe 2026).`
+  ],
+  pq: `As metanálises com bom grupo de controle concordam. O achado dos 20 anos vem de um subgrupo, sem correção para múltiplas comparações, e uma autora tem ações da empresa do programa.`,
+  rel: `R1 Indiferente para o QI, Experimento após os 65 · R3 Mito para o QI, Aposta sólida após os 65`,
+  quem: `Depois dos 65, treino de velocidade com reforço é um experimento razoável. Antes disso, não.`,
+  mito: `“Dual n-back aumenta o QI”; “palavras cruzadas previnem demência”.`,
+  src: [`melby16`, `coe26`]
+},
+
+/* ───────── IV · IVDICIVM ───────── */
+{
+  id: `previsoes`, b: 2, m: 4, v: `probabile`, c: 3,
+  n: `Preveja com números e confira depois`,
+  a: `Troque “acho que vai dar certo” por uma porcentagem, anote e veja o que aconteceu.`,
+  imp: `Pequeno`, custo: `Baixo`,
+  dose: `1 a 5 previsões por semana`, fx: `Meses`,
+  alc: `3`, alct: `eventos reais, com resultado conhecido depois`, tipo: `Constrói`,
+  dur: `O ano inteiro do torneio`, pop: `Voluntários motivados, prevendo política mundial`,
+  w: 12, r: `brier`,
+  proto: [
+    `Mínimo: uma por semana, com prazo curto: entrega, conversa, gasto do mês.`,
+    `Ótimo: comece pela taxa-base (“de dez vezes parecidas, quantas deram certo?”) e só depois ajuste pelo caso.`,
+    `Use a escala toda. Quem só diz 50% nunca erra e nunca aprende.`,
+    `Registre em Testar. O app calcula o escore de Brier: 0 é perfeito, e chutar 50% em tudo dá 0,25.`
+  ],
+  dia: [
+    `Se eu disser “com certeza”, então escrevo uma porcentagem.`,
+    `Se uma previsão vencer, então marco o que houve antes de explicar por que errei.`
+  ],
+  plantao: `Uma previsão só, sobre a própria semana.`,
+  falha: `Suas perguntas podem estar óbvias ou sem prazo. Reescreva com data e resultado que se possa checar.`,
+  num: [
+    `Menos de uma hora de treino melhorou a precisão em 6 a 11% contra o grupo de controle, em quatro anos de torneio (Chang 2016).`,
+    `Praticar e ter mais facilidade cognitiva ajudaram, cada um por sua conta (Chang 2016).`
+  ],
+  pq: `Experimento randomizado, com desfecho que não depende da opinião de ninguém. Rebaixam: gente selecionada e motivada, prevendo geopolítica, não a própria vida.`,
+  rel: `R1 Aposta sólida · R3 Experimento, sem abrir a fonte`,
+  risco: `Virar contador de si mesmo. Se medir estragar o jantar, pare.`,
+  sin: `Imaginar que deu errado, antes de decidir; e treino de vieses.`,
+  src: [`chang16`, `mellers14`]
+},
+{
+  id: `vieses`, b: 2, m: 4, v: `probabile`, c: 3,
+  n: `Treine vieses com casos e correção`,
+  a: `Resolva casos em que a intuição erra e confira na hora. Decorar o nome do viés não basta.`,
+  imp: `Pequeno`, custo: `Baixo`,
+  dose: `1 sessão com exercícios`, fx: `Na hora`,
+  alc: `1–3`, alct: `de exercícios parecidos a um caso real de negócios`, tipo: `Constrói`,
+  dur: `Semanas; além disso, pouco estudada`, pop: `Estudantes`,
+  w: 8, r: `aot`,
+  proto: [
+    `Mínimo: um caso por semana, com a resposta escrita antes de ver a correção.`,
+    `Ótimo: aplique a uma decisão sua: que evidência me faria mudar de ideia? Fui atrás dela?`,
+    `Progressão: mude de assunto (dinheiro, briga, compra) para o princípio não ficar preso a um exemplo.`
+  ],
+  dia: [`Se eu concordar na hora com uma manchete, então escrevo uma razão para ela estar errada.`],
+  num: [
+    `Análise principal com 41 ECRs de ensino: g 0,26 (IC 0,14–0,39), com resultados bem variados (Swaryandini 2025).`,
+    `290 pós-graduandos: quem treinou antes teve 19% menos chance de escolher a saída enviesada num caso que não avisava ser teste (Sellier 2019).`
+  ],
+  trad: `g = 0,26 leva a pessoa típica do percentil 50 para perto do 60.`,
+  pq: `Dezenas de ECRs, efeito pequeno e real. Fora da sala de aula, poucos estudos. O de Sellier circula com 19% na página da revista e 29% em outras versões do texto; aqui vale o da revista.`,
+  rel: `R1 Aposta sólida · R3 Aposta sólida`,
+  risco: `Usar a lista de vieses para ganhar discussão. O viés mais fácil de ver é o dos outros.`,
+  mito: `“Conhecer os vieses nos livra deles”; “gente inteligente não cai”.`,
+  src: [`swaryandini25`, `sellier19`]
+},
+{
+  id: `pre-mortem`, b: 2, m: 4, v: `experimentum`, c: 1,
+  n: `Antes de decidir, imagine que deu errado`,
+  a: `Gaste 5 minutos listando por que a decisão fracassou, qual é a taxa-base e qual é o melhor argumento contra.`,
+  imp: `Desconhecido`, custo: `Baixo`,
+  dose: `5 min por decisão grande`, fx: `Na hora`,
+  alc: `3`, alct: `decisões reais, se funcionar`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `Sem ensaio localizado`,
+  w: 12, r: `brier`,
+  proto: [
+    `Escreva: “passaram seis meses e foi um desastre; o que aconteceu?”`,
+    `De dez pessoas na mesma situação, quantas se deram bem?`,
+    `Qual é o melhor argumento de quem faria o contrário?`,
+    `Para testar, registre cada decisão como previsão, com prazo e porcentagem.`
+  ],
+  num: [`Nenhum relatório achou ensaio com número [lacuna]. Entra pelo raciocínio: custa 5 minutos e obriga a olhar para o que você preferia não ver.`],
+  pq: `Falta teste direto. O parente mais próximo com evidência é o treino de vieses.`,
+  rel: `R1 Experimento · R3 Experimento`,
+  risco: `Paralisia. É uma lista de 5 minutos, não um inquérito.`,
+  src: []
+},
+
+/* ───────── V · STVDIVM ───────── */
+{
+  id: `dialogo`, b: 2, m: 5, v: `experimentum`, c: 2,
+  n: `Discuta para descobrir onde você erra`,
+  a: `Escolha uma opinião firme, procure quem discorda de boa-fé e pergunte o que faria você mudar de ideia.`,
+  imp: `Moderado, em autorrelato`, custo: `Baixo`,
+  dose: `1 conversa por semana`, fx: `Dias`,
+  alc: `1–2`, alct: `o que a pessoa diz de si, em questionário`, tipo: `Constrói`,
+  dur: `2 semanas medidas`, pop: `Adultos, por questionário`,
+  w: 8, r: `aot`,
+  proto: [
+    `Mínimo: repita o argumento do outro até ele dizer “é isso”. Só então responda.`,
+    `Sem ninguém por perto: peça à IA perguntas sobre os limites do que você sabe, sem elogio e sem concordar.`,
+    `Progressão: anote uma opinião revista por mês. Zero em três meses também é um dado.`
+  ],
+  dia: [`Se eu sentir vontade de ganhar, então faço mais uma pergunta antes de responder.`],
+  num: [
+    `Um diálogo guiado por IA aumentou a humildade intelectual, e o ganho se manteve por duas semanas (Mahjabin & Baten 2026, preprint).`,
+    `41 ECRs, 4.496 pessoas: a curiosidade sobe em g 0,57; corrigido o viés, 0,49. Em 80% dos estudos, a medida é o que a pessoa diz de si (Schutte & Malouff 2023).`
+  ],
+  pq: `Um preprint e uma metanálise quase toda em autorrelato. Dizer-se humilde não é o mesmo que ser.`,
+  rel: `R1 Experimento · R3 Experimento`,
+  risco: `Virar advogado do diabo profissional. Discordar por esporte não é humildade.`,
+  src: [`mahjabin26`, `schutte23`]
+},
+{
+  id: `filosofia`, b: 2, m: 5, v: `experimentum`, c: 1,
+  n: `Desmonte argumentos como filósofo`,
+  a: `Leia um texto difícil separando premissas de conclusão e procure um contraexemplo para cada premissa.`,
+  imp: `Incerto: há diferença, falta provar a causa`, custo: `Médio`,
+  dose: `1 texto por semana (Heurística)`, fx: `Meses`,
+  alc: `2`, alct: `provas de raciocínio verbal e lógico`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `Formandos dos Estados Unidos`,
+  w: 12, r: `aot`,
+  num: [`Entre mais de 600 mil formandos, quem fez filosofia terminou com notas mais altas em raciocínio verbal e lógico, mesmo descontada a vantagem de entrada (Prinzing & Vazquez 2025).`],
+  pq: `A amostra é enorme, mas ninguém sorteou quem faria filosofia, e quem escolhe o curso já chega diferente.`,
+  rel: `R1 não avaliou · R3 Experimento`,
+  sin: `Discutir para descobrir onde você erra: o texto é um adversário que não se ofende.`,
+  src: [`prinzing25`]
+},
+{
+  id: `repertorio`, b: 2, m: 5, v: `experimentum`, c: 1,
+  n: `Leia não ficção para ter repertório`,
+  a: `Leia devagar um livro inteiro sobre algo que você não domina e conte de cabeça o que ficou de cada capítulo.`,
+  imp: `Desconhecido`, custo: `Médio`,
+  dose: `20 min por dia (Heurística)`, fx: `Meses`,
+  alc: `2`, alct: `conhecimento geral, se funcionar`, tipo: `Constrói`,
+  dur: `Depende de revisão`, pop: `Sem ensaio com adultos localizado`,
+  w: 12, r: `mem`,
+  num: [`Nenhum relatório abriu ensaio com adultos [lacuna]. O que existe liga leitura a vocabulário e conhecimento, sem provar a causa.`],
+  pq: `Quase todo raciocínio gasta conhecimento acumulado, e ler é o jeito mais barato de acumular. Isso é um argumento, não um ensaio.`,
+  rel: `R1 Aposta sólida, não verificada · R3 Experimento`,
+  mito: `“Leitura dinâmica triplica a velocidade sem perder compreensão”.`,
+  sin: `Teste-se ao fim de cada capítulo. A leitura por prazer já tem ficha em Bem-estar; aqui o alvo é outro.`,
+  ctx: `Biblioteca pública é grátis e empresta.`,
+  src: []
+},
+{
+  id: `escrever`, b: 2, m: 5, v: `experimentum`, c: 2,
+  n: `Escreva para aprender`,
+  a: `Uma página por semana: a tese, o melhor argumento a favor, a sua objeção e o que você ainda não entendeu.`,
+  imp: `Moderado em alunos da escola; incerto em adultos`, custo: `Baixo`,
+  dose: `1 página por semana`, fx: `Semanas`,
+  alc: `1–2`, alct: `prova sobre a matéria escrita`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `Alunos do 1º ano ao fim do ensino médio`,
+  w: 8, r: `mem`,
+  num: [`56 experimentos na educação básica: escrever sobre a matéria melhora o aprendizado em 0,30 (IC 0,20–0,41) (Graham 2020).`],
+  trad: `0,30 leva a pessoa típica do percentil 50 para perto do 62.`,
+  pq: `Boa evidência, mas de escola. Para adultos é extrapolação, e por isso o selo desce um degrau.`,
+  rel: `R1 Aposta sólida · R3 não avaliou`,
+  sin: `Explicar a si mesmo: escrever é explicar sem poder pular a parte difícil.`,
+  src: [`graham20`]
+},
+{
+  id: `fichario`, b: 2, m: 5, v: `experimentum`, cond: `Tradição, nunca testada`, c: 1,
+  n: `Mantenha um fichário de ideias`,
+  a: `Reescreva cada ideia com suas palavras e ligue-a a outra que já está no arquivo. Não colecione grifos.`,
+  imp: `Desconhecido`, custo: `Médio`,
+  dose: `3 fichas por semana (Heurística)`, fx: `Desconhecido`,
+  alc: `—`, alct: `ninguém mediu`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `Ninguém testou`,
+  w: 0,
+  falha: `Se em 8 semanas nenhum texto, conversa ou decisão saiu das fichas, o arquivo virou coleção. Pare.`,
+  num: [`Nenhum ensaio [lacuna]. É tradição de gente que escreveu muito, o que prova que dá para escrever muito com fichas, não que as fichas fizeram isso.`],
+  pq: `Sem teste, o teto é Experimento. O risco conhecido é arrumar o arquivo em vez de pensar.`,
+  rel: `R1 Experimento, tradição · R3 Experimento, tradição`,
+  src: []
+},
+
+/* ───────── VI · INVENTIO ───────── */
+{
+  id: `criatividade`, b: 2, m: 6, v: `experimentum`, c: 2,
+  n: `Treine técnicas de criatividade`,
+  a: `Diante de um problema aberto, reformule-o de três jeitos, empreste uma solução de outra área e só então julgue.`,
+  imp: `Pequeno a moderado, corrigido o viés`, custo: `Médio`,
+  dose: `1 problema real por semana (Heurística)`, fx: `2–8 semanas`,
+  alc: `1–2`, alct: `testes de criatividade; no trabalho, incerto`, tipo: `Constrói`,
+  dur: `Cai com o tempo`, pop: `Crianças, estudantes e profissionais`,
+  w: 8, r: `ide`,
+  num: [
+    `169 estudos: 0,53 no bruto, 0,29 a 0,32 depois de corrigir o viés de publicação (Sio & Lortie-Forgues 2024).`,
+    `Em empresas, 0,86 logo após o curso e 0,40 mais tarde; no trabalho de verdade, 0,34 e não significativo (McKay 2024) [a conferir].`
+  ],
+  trad: `0,30 leva a pessoa típica do percentil 50 para perto do 62.`,
+  pq: `Cinquenta anos de estudos fracos, com viés forte. Os próprios autores dizem que os defeitos devem ter inflado a média.`,
+  rel: `R1 Aposta sólida · R3 Aposta sólida. Rebaixada aqui pela qualidade dos estudos.`,
+  risco: `Curso caro que promete salto criativo. Confundir muitas ideias com ideia boa.`,
+  src: [`siolf24`, `mckay24`]
+},
+{
+  id: `pausa`, b: 2, m: 6, v: `probabile`, c: 3,
+  n: `Travou? Largue, caminhe e volte`,
+  a: `Depois de tentar a sério, faça algo leve por 5 a 15 minutos, de preferência andando, e retome.`,
+  imp: `Pequeno`, custo: `Baixo`,
+  dose: `5–15 min`, fx: `Na hora`,
+  alc: `1`, alct: `problemas de laboratório`, tipo: `Estado: passa em minutos`,
+  dur: `Minutos`, pop: `Adultos, muitos deles universitários`,
+  w: 4, r: `ide`,
+  proto: [
+    `Mínimo: tente primeiro. Quanto mais preparo antes da pausa, maior o ganho.`,
+    `Na pausa, tarefa leve: andar, lavar louça, tomar banho. Responder mensagem ocupa a cabeça e não conta.`,
+    `Volte com papel na mão.`
+  ],
+  dia: [`Se eu ler a mesma linha três vezes, então levanto e dou uma volta no quarteirão.`],
+  num: [
+    `117 estudos, 3.606 pessoas: a pausa melhora a solução em d 0,29 (IC 0,21–0,39). Com tarefa leve, 0,52; em repouso, 0,46; com tarefa pesada, 0,24 (Sio & Ormerod 2009).`,
+    `Quatro experimentos, 176 pessoas: andando, 81% foram mais criativas que sentadas, e parte do efeito durou depois de sentar. Em enigma de resposta única, só 23% melhoraram (Oppezzo & Schwartz 2014).`
+  ],
+  trad: `d = 0,29 leva a pessoa típica do percentil 50 para perto do 61.`,
+  pq: `Muitos experimentos, sem sinal de viés de publicação. Rebaixam: estudos pequenos e problemas de laboratório.`,
+  rel: `R1 Aposta sólida (pausa) e Experimento (caminhar) · R3 sem abrir as fontes`,
+  risco: `A pausa vira fuga quando você não tentou antes.`,
+  sin: `A caminhada ao ar livre do kit de Bem-estar já serve: leve um problema junto.`,
+  src: [`sioorm09`, `oppezzo14`]
+},
+{
+  id: `ia-ideias`, b: 2, m: 6, v: `experimentum`, cave: true, c: 2,
+  n: `Rascunhe antes de pedir ideias à IA`,
+  a: `Escreva as suas primeiro. Depois use a IA para ampliar e termine sem ela.`,
+  imp: `Pequeno a moderado em cada texto`, custo: `Baixo`,
+  dose: `5 ideias suas antes (Heurística)`, fx: `Na hora`,
+  alc: `1`, alct: `histórias muito curtas`, tipo: `Estado: vale enquanto a ferramenta está aberta`,
+  dur: `Sem ela, desconhecida`, pop: `Adultos, on-line`,
+  w: 4, r: `ide`,
+  num: [`Com ideias da IA, as histórias foram avaliadas como mais criativas, sobretudo as de quem partia de menos, e ficaram mais parecidas entre si (Doshi & Hauser 2024).`],
+  pq: `Um ECR bom, com textos muito curtos. Ele não mediu se a pessoa fica mais criativa depois, sem a IA.`,
+  rel: `R1 Experimento e Cuidado · R3 Experimento e Cuidado`,
+  risco: `Todo mundo com a mesma ideia boa.`,
+  src: [`doshi24`]
+},
+{
+  id: `errar`, b: 2, m: 6, v: `experimentum`, c: 1,
+  n: `Erre de propósito e corrija`,
+  a: `Ao estudar um conceito, escreva uma versão errada e plausível e, logo abaixo, a correção.`,
+  imp: `Moderado, num estudo só`, custo: `Baixo`,
+  dose: `1 erro por conceito`, fx: `Na mesma sessão`,
+  alc: `1`, alct: `ideias sobre o tema estudado`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `136 universitários`,
+  w: 4, r: `mem`,
+  num: [`Quem inventou e corrigiu erros teve ideias mais criativas sobre o tema do que quem trocou palavras por sinônimos, d 0,44 a 0,75 (Wong 2026).`],
+  pq: `Um estudo recente, medido na hora. A autora já achara ganho em aprendizado com a mesma técnica; falta alguém de fora repetir.`,
+  rel: `R1 não avaliou · R3 Experimento`,
+  risco: `Nunca deixe o erro sem a correção ao lado, senão é ele que fica.`,
+  sin: `Teste-se: a versão errada vira uma boa pergunta.`,
+  src: [`wong26`]
+},
+
+/* ───────── VII · SAPIENTIA ───────── */
+{
+  id: `terceira-pessoa`, b: 2, m: 7, v: `probabile`, c: 3,
+  n: `Escreva o conflito em terceira pessoa`,
+  a: `À noite, conte o atrito do dia usando o seu nome e “ele” ou “ela”, e pergunte o que essa pessoa não está vendo.`,
+  imp: `Pequeno a moderado`, custo: `Baixo`,
+  dose: `5 min por dia, por 1 semana`, fx: `1–4 semanas`,
+  alc: `2`, alct: `conflitos novos da própria vida`, tipo: `Constrói`,
+  dur: `Medida até cerca de 1 semana depois`, pop: `555 adultos dos Estados Unidos e do Canadá`,
+  w: 4, r: `sab`,
+  proto: [
+    `Mínimo: 3 frases. “Fulano se irritou porque… O outro talvez… O que ainda não se sabe é…”, com o seu nome no lugar de Fulano.`,
+    `Ótimo: um mês, sempre com o conflito mais importante do dia.`,
+    `Progressão: use antes de responder a uma mensagem atravessada.`
+  ],
+  dia: [
+    `Se uma conversa ficar rodando na cabeça, então escrevo a cena em terceira pessoa antes de dormir.`,
+    `Se eu for responder de cabeça quente, então pergunto o que ele deveria fazer.`
+  ],
+  plantao: `Uma frase, e só em dia de conflito.`,
+  falha: `Se virou repassar a mesma raiva, pare e troque por “Aconselhe-se como a um amigo”.`,
+  num: [
+    `149 pessoas, um mês: em terceira pessoa, o raciocínio sábio cresceu; em primeira, não. Subiram a humildade, a perspectiva do outro e a busca de solução (r de 0,18 a 0,21) (Grossmann 2021).`,
+    `406 pessoas, uma semana: o ganho se repetiu, mas a vantagem sobre os dois grupos de controle passou raspando (p = 0,045) (Grossmann 2021).`
+  ],
+  pq: `Dois experimentos pré-registrados, com os textos pontuados por avaliadores. Rebaixam: uma equipe só, seguimento curto e nenhuma medida de como a pessoa age. Os autores pedem replicação.`,
+  rel: `R1 Aposta sólida · R3 Aposta sólida`,
+  quem: `Rende em conflito com gente. Em sofrimento intenso ou trauma, procure um profissional, não um pronome.`,
+  risco: `Ruminação disfarçada de reflexão.`,
+  mito: `“A sabedoria vem com a idade”; “o sofrimento ensina”.`,
+  sin: `A escrita expressiva já tem ficha em Bem-estar. Aquela desabafa; esta tenta enxergar.`,
+  src: [`grossmann21`, `bahar26`]
+},
+{
+  id: `conselho`, b: 2, m: 7, v: `experimentum`, c: 2,
+  n: `Aconselhe-se como a um amigo`,
+  a: `Antes de decidir algo seu, escreva o que você diria a um amigo na mesma situação.`,
+  imp: `Desconhecido`, custo: `Baixo`,
+  dose: `1 min por decisão`, fx: `Na hora`,
+  alc: `2`, alct: `conflitos imaginados, bem parecidos com os reais`, tipo: `Estado: vale na hora`,
+  dur: `Só na hora`, pop: `693 adultos, de 20 a 80 anos`,
+  w: 4, r: `sab`,
+  num: [`Três experimentos: pensamos com mais sabedoria sobre o problema dos outros do que sobre o nosso, e tomar distância apaga a diferença. Jovens e idosos empataram (Grossmann & Kross 2014).`],
+  pq: `Resultado limpo, com cenas imaginadas de traição e medido na mesma hora. Não se viu se a decisão real melhora.`,
+  rel: `R1 Aposta sólida · R3 Experimento`,
+  risco: `Conselho bom que você não segue. Escreva também o primeiro passo.`,
+  sin: `Diário em terceira pessoa: este é o atalho de um minuto; aquele, o treino.`,
+  src: [`grossmannkross14`]
+},
+{
+  id: `exame`, b: 2, m: 7, v: `experimentum`, cond: `Tradição, nunca testada`, c: 1,
+  n: `Faça o exame do dia`,
+  a: `Antes de dormir, três perguntas: o que fiz mal, o que fiz bem, o que ficou por fazer?`,
+  imp: `Desconhecido`, custo: `Baixo`,
+  dose: `5 min por noite (Heurística)`, fx: `Desconhecido`,
+  alc: `—`, alct: `ninguém mediu`, tipo: `Constrói`,
+  dur: `Desconhecida`, pop: `Ninguém testou em ensaio`,
+  w: 4, r: `sab`,
+  num: [`Nenhum ensaio localizado [lacuna]. Sêneca fazia toda noite e recomendava. Boa companhia, má estatística.`],
+  pq: `Sem teste, o teto é Experimento. O parente com evidência é o diário em terceira pessoa: se for escolher um, fique com ele.`,
+  rel: `R1 Experimento, tradição · R3 Experimento, tradição`,
+  risco: `Virar tribunal noturno. Se duas noites seguidas só responderem à primeira pergunta, pare.`,
+  src: []
+}
+);
+
+/* O que as fichas de Bem-estar fazem pela mente (o selo aqui vale só para a mente) */
+const MENTE = {
+  'sono-regular': { p: 1, v: `columna`, cond: `se você dorme mal`, t: `Nada derruba a mente como noite curta. Uma noite em claro custa 0,78 em atenção simples e quase nada em raciocínio (Lim & Dinges 2010). Duas semanas com 6 horas ou menos por noite equivalem a até duas noites em claro (Van Dongen 2003), e a pessoa mal percebe a queda.`, s: [`lim10`, `vandongen03`] },
+  'mexa-se': { p: 1, v: `probabile`, cond: `logo depois da sessão`, t: `Uma sessão melhora atenção, memória e velocidade em 0,33 (IC 0,24–0,42), sobretudo logo depois (Chang 2025); só em adultos jovens, 0,13 (Garrett 2024). Treinar por semanas é outra conta. Em saudáveis, 0,22 vira 0,05 (de −0,09 a 0,14) quando se corrige o viés (Ciria 2023); somando doentes e idosos, 0,42 vira 0,30 (Singh 2025) [a conferir]. Mova-se pelo humor e pelo corpo; se você é saudável, a mente ganha só um empurrão passageiro.`, s: [`chang25`, `garrett24`, `ciria23`, `singh25`] },
+  'celular': { p: 1, v: `probabile`, cond: `se o uso é pesado`, t: `Duas semanas sem internet móvel melhoraram a atenção sustentada, medida em teste (Castelo 2025). O aparelho parado na mesa pesa pouco ou nada (Parry 2024) [a conferir]. O problema é usar, não ver.`, s: [`castelo25`, `parry24`] },
+  'mindfulness': { p: 1, v: `experimentum`, t: `Contra outra atividade, o ganho cognitivo é de 0,07 e não significativo (Whitfield 2022). Outra metanálise acha 0,19 a 0,39 em precisão executiva, sem efeito em velocidade nem em memória de episódios (Zainal & Newman 2024). Medite pelo estresse, não pelo QI.`, s: [`whitfield22`, `zainal24`] },
+  'aprender': { p: 1, v: `indifferens`, cond: `para o QI`, t: `Idioma, xadrez e instrumento rendem no próprio domínio. Nenhum relatório achou prova de que elevem a inteligência geral, e quem já vai bem nos testes escolhe mais essas atividades, o que engana a conta. Aprenda porque quer saber.`, s: [] },
+  'comida': { p: 1, v: `indifferens`, cond: `para a mente`, t: `Em 604 adultos, 3 anos de dieta MIND não superaram a dieta de controle em cognição: diferença de 0,035 (de −0,022 a 0,092) (Barnes 2023). Coma bem pelo humor e pelo coração.`, s: [`barnes23`] },
+  'plantao': { v: `columna`, cond: `se você dorme mal`, t: `Depois de uma noite em claro, a atenção simples cai 0,78 e o raciocínio quase não muda (Lim & Dinges 2010). O perigo é esse: você se sente lúcido e erra por distração.`, s: [`lim10`] },
+  'musica': { v: `indifferens`, cond: `para o QI`, t: `Ouvir Mozart não aumenta o QI, e nenhum relatório achou prova de que tocar um instrumento eleve a inteligência geral. Música não precisa desse álibi.`, s: [] }
+};
+
+/* Tribunal dos mitos da mente */
+const MITOS2 = [
+  { q: `Usamos só 10% do cérebro`, v: `falso`, t: `Neuromito clássico. O cérebro inteiro trabalha ao longo do dia, até durante o sono. Não há um pedaço encostado à espera de uso.`, s: [] },
+  { q: `Dual n-back e aplicativos de treino aumentam o QI`, v: `falso`, t: `A pessoa melhora no jogo e em tarefas muito parecidas. Raciocínio, leitura e cálculo não mudam quando o outro grupo também faz alguma atividade.`, s: [`melby16`] },
+  { q: `O QI é fixo`, v: `falso`, t: `Cada ano a mais de estudo soma de 1 a 5 pontos. O contrário, “o QI não mede nada”, também é falso: a nota acompanha o desempenho na escola e no trabalho.`, s: [`ritchie18`] },
+  { q: `Com 10 mil horas, qualquer um fica excelente em qualquer coisa`, v: `falso`, t: `Prática explica parte da diferença entre pessoas: mais em jogos e música, quase nada em profissões [a conferir]. O número redondo veio de um best-seller, não de uma lei.`, s: [`macnamara14`] },
+  { q: `Acreditar que a inteligência cresce faz a inteligência crescer`, v: `falso`, t: `Nas intervenções de mentalidade de crescimento, o efeito médio nas notas é de 0,05; nos seis melhores estudos, 0,02 [a conferir].`, s: [`macnamara23`] },
+  { q: `Cada um tem o seu estilo de aprendizagem`, v: `falso`, t: `Preferência existe. O que não aparece é ganho quando se ensina cada um no “seu” estilo.`, s: [`pashler08`] },
+  { q: `Existem oito inteligências independentes`, v: `falso`, t: `As notas de testes diferentes andam juntas, o contrário do que a teoria prevê. Talentos variam; a independência é que não se sustenta.`, s: [`waterhouse23`] },
+  { q: `Leitura dinâmica triplica a velocidade sem perder compreensão`, v: `falso`, t: `Velocidade e compreensão se trocam uma pela outra. Quem lê muito rápido está passando os olhos, o que às vezes basta.`, s: [`rayner16`] },
+  { q: `Reler e grifar é estudar`, v: `falso`, t: `Reler dá a sensação de saber. Com o mesmo material, testar-se rende meio desvio-padrão a mais.`, s: [`adesope17`] },
+  { q: `Ritalina, Venvanse e modafinila deixam gente saudável mais inteligente`, v: `falso`, t: `Dão um empurrão pequeno por algumas horas. Em problema difícil, mais esforço e solução pior.`, s: [`roberts20`, `bowman23`] },
+  { q: `Creatina, ômega-3 e juba-de-leão turbinam o cérebro`, v: `falso`, t: `Em jovens, a creatina fica em 0,03. O ômega-3 tem um ensaio positivo, pago pela fabricante. Da juba-de-leão, nenhum relatório achou número confiável.`, s: [`prokopidis23`, `efsa24`, `patan21`] },
+  { q: `Conhecer os vieses nos livra deles`, v: `falso`, t: `Saber o nome não muda a decisão. Treino com casos e correção muda um pouco: 0,26.`, s: [`swaryandini25`] },
+  { q: `Brainstorming em grupo gera mais e melhores ideias`, v: `falso`, t: `Pessoas pensando sozinhas e juntando as listas depois costumam produzir mais [a conferir]. Em grupo, um fala e os outros esquecem o que iam dizer.`, s: [] },
+  { q: `Ouvir Mozart aumenta o QI`, v: `falso`, t: `O estudo original achou um ganho de minutos, numa tarefa espacial. O resto foi venda de CD para bebê.`, s: [] },
+  { q: `Dormir cinco horas é questão de costume`, v: `falso`, t: `Você se acostuma com a sensação, não com o prejuízo: duas semanas com 6 horas ou menos equivalem a até duas noites em claro.`, s: [`vandongen03`] },
+  { q: `Escrever à mão é muito melhor que digitar`, v: `parcial`, t: `É melhor, pouco: 0,25 em 24 estudos com universitários. Em volume, quem digita ganha de longe.`, s: [`flanigan24`] },
+  { q: `O celular na mesa, mesmo desligado, rouba inteligência`, v: `parcial`, t: `A mera presença tem efeito pequeno, só em memória de trabalho [a conferir]. Usar o aparelho é outra conversa.`, s: [`parry24`] },
+  { q: `A IA está nos deixando burros`, v: `parcial`, t: `Como gabarito, sim: 17% a menos na prova sem ela. Como tutor que só dá pistas, a perda some. Dano ao cérebro ninguém mostrou.`, s: [`bastani25`] },
+  { q: `Gente inteligente cai menos em vieses e em notícia falsa`, v: `parcial`, t: `Inteligência não imuniza. Conta também a disposição de mudar de ideia diante de evidência: no Brasil, quem tem mais dela acredita menos em conspiração.`, s: [`bonafe25`] },
+  { q: `Xadrez e música deixam a pessoa mais inteligente`, v: `sem`, t: `Quem já vai bem nos testes tende a escolher xadrez e música. Nenhum relatório abriu ensaio que mostrasse ganho geral. Jogue pelo xadrez.`, s: [] },
+  { q: `Falar duas línguas turbina o cérebro`, v: `sem`, t: `A vantagem em testes gerais é disputada, e nenhum relatório abriu fonte que a sustentasse. A vantagem certa é falar duas línguas.`, s: [] },
+  { q: `Gênio e loucura andam juntos`, v: `sem`, t: `Nenhum relatório abriu fonte que sustentasse isso na população geral. A história é boa, e história boa costuma vencer estatística.`, s: [] },
+  { q: `A sabedoria vem com a idade, e o sofrimento ensina`, v: `sem`, t: `Ao pensar em conflitos de casal, adultos de 20 a 40 anos e de 60 a 80 empataram. Experiência sem reflexão é só tempo passado.`, s: [`grossmannkross14`] },
+  { q: `Palavras cruzadas previnem demência`, v: `sem`, t: `Quem faz palavra cruzada já é diferente de quem não faz. No maior ensaio de treino cognitivo, treinar memória ou raciocínio não mudou o risco em 20 anos.`, s: [`coe26`] }
+];
+
+/* Kits da mente */
+const KITS2 = [
+  {
+    id: `kit-ma`, t: `~15 min por dia`, sub: `O básico da mente`,
+    lead: `Memória, julgamento e sabedoria em três hábitos. As doses são heurísticas. Se você já faz o kit de Bem-estar, some só os 10 minutos de perguntas.`,
+    items: [
+      [`10 min de perguntas respondidas de cabeça sobre o que você leu, com intervalos`, [`testar-se`]],
+      [`3 min para contar o conflito do dia em terceira pessoa (sem conflito, pule)`, [`terceira-pessoa`]],
+      [`2 min para uma previsão com porcentagem e prazo`, [`previsoes`]],
+      [`Sai da rotina: reler, grifar e aplicativo de treino cerebral`, [`treino-cerebral`]],
+      [`Medir: uma régua por prática, em Testar`, []]
+    ]
+  },
+  {
+    id: `kit-mb`, t: `~45 min por dia`, sub: `Com leitura e escrita`,
+    lead: `Para fases com espaço. Se virar dever de casa, volte ao de 15 min.`,
+    items: [
+      [`Tudo do kit de 15 min`, []],
+      [`20 min de um livro de não ficção, contando de cabeça o que ficou`, [`repertorio`, `explicar`]],
+      [`10 min de escrita: uma página por semana ou um caso de viés`, [`escrever`, `vieses`]],
+      [`A caminhada do kit de Bem-estar, com um problema no bolso`, [`pausa`, `mexa-se`]],
+      [`1 conversa por semana com quem discorda de você`, [`dialogo`]],
+      [`Sai da rotina: rolagem no celular`, [`celular`]]
+    ]
+  },
+  {
+    id: `kit-mc`, t: `Semana de plantão ou prova`, sub: `O que segura a cabeça de pé`,
+    lead: `Nada novo entra. Proteja o que já está na memória e a atenção que resta.`,
+    items: [
+      [`Sono primeiro; cochilo de 20–30 min no começo da tarde`, [`sono-regular`, `cochilo`]],
+      [`Só perguntas e cartões vencidos`, [`testar-se`]],
+      [`IA só para gerar perguntas, nunca respostas`, [`ia-tutor`]],
+      [`Uma frase em terceira pessoa, em dia de conflito`, [`terceira-pessoa`]],
+      [`Zero comprimido emprestado, zero suplemento novo`, [`estimulantes`, `supl-mente`]],
+      [`Pause sem culpa: leitura extra, escrita e cartões atrasados`, []]
+    ]
+  }
+];
+
+/* Réguas: o que cada competência usa no lugar do WHO-5 */
+const REGUAS = {
+  pvt: {
+    n: `Atenção`, o: `tempo de reação`, tempo: `3 min`, menor: true, passo: 20,
+    ok: `Tempo de reação cai 20 ms ou mais (Heurística)`,
+    base: `Escolha a hora em que você vai medir sempre e faça a primeira agora.`,
+    como: `Um contador aparece em momentos imprevisíveis. Toque na tela assim que ele surgir, durante 3 minutos.`,
+    nota: `Segue o PVT-B, teste de vigilância usado em estudos de sono (passar de 355 ms conta como lapso). A versão de 3 minutos mede menos bem que a de 10, e a tela acrescenta atraso. Compare você com você, no mesmo aparelho e à mesma hora.`,
+    src: [`basner11`, `pvt22`]
+  },
+  mem: {
+    n: `Memória`, o: `acertos 7 dias depois`, tempo: `5 min`, passo: 10,
+    ok: `Acertos 7 dias depois sobem 10 pontos ou mais (Heurística)`,
+    base: `Use algo que você estudou há uns 7 dias, do jeito de sempre.`,
+    como: `Sete dias depois de estudar, responda perguntas sem consultar. Informe quantas fez e quantas acertou.`,
+    nota: `Use perguntas novas a cada vez, de dificuldade parecida. Menos de 5 perguntas diz pouco; 10 ou mais é melhor.`,
+    src: [`cepeda08`]
+  },
+  brier: {
+    n: `Previsões`, o: `escore de Brier`, tempo: `1 min`, menor: true, passo: 0.1,
+    ok: `Escore de Brier cai 10% ou mais entre as primeiras e as últimas 4 semanas`,
+    base: `Nada a medir agora. Registre previsões a partir de hoje: o app compara as primeiras 4 semanas com as últimas.`,
+    como: `Registre previsões com porcentagem e prazo. Quando vencerem, marque o que houve; o app faz a conta.`,
+    nota: `0 é perfeito; chutar 50% em tudo dá 0,25. O escore precisa de volume: mire 20 previsões por mês, e nunca menos de 5 em cada ponta do teste.`,
+    src: [`chang16`]
+  },
+  aot: {
+    n: `Abertura à evidência`, o: `escala AOT-E`, tempo: `2 min`, passo: 10,
+    ok: `Pontuação da AOT-E sobe 10 pontos ou mais (Heurística)`,
+    base: `Responda sem pensar muito, pelo que você faz de verdade.`,
+    como: `Oito frases sobre crenças e evidências. Arraste até o quanto você concorda.`,
+    nota: `AOT-E em português, adaptada por Bonafé-Pontes e colegas (718 brasileiros; alfa 0,85), reproduzida sob licença CC BY 4.0. Mede o que você diz que faz, não o que faz.`,
+    src: [`bonafe25`]
+  },
+  sab: {
+    n: `Raciocínio sábio`, o: `cinco perguntas sobre um conflito`, tempo: `2 min`, passo: 10,
+    ok: `Pontuação do raciocínio sábio sobe 10 pontos ou mais (Heurística)`,
+    base: `Escolha um conflito que já aconteceu, antes de começar a prática.`,
+    como: `Pense no conflito mais difícil dos últimos 7 dias e responda pelo que você fez, não pelo que gostaria de ter feito.`,
+    nota: `Régua caseira, inspirada no que os estudos de raciocínio sábio pontuam. Não é a escala SWIS e não foi validada. Serve para comparar você com você.`,
+    src: [`grossmann21`]
+  },
+  ide: {
+    n: `Ideias`, o: `usos originais e úteis`, tempo: `3 min`, passo: 2,
+    ok: `Duas ideias boas a mais, em média (Heurística)`,
+    base: `São 3 minutos, com um objeto comum e a sua imaginação do jeito que ela está hoje.`,
+    como: `Em 2 minutos, escreva usos diferentes para um objeto comum. Depois, marque só os originais e úteis.`,
+    nota: `Cada medida traz outro objeto. Peça a outra pessoa para marcar as boas: juiz em causa própria é generoso.`,
+    src: [`oppezzo14`]
+  }
+};
+P.forEach(p => { if (p.b === 2 && p.r && !p.ok) p.ok = REGUAS[p.r].ok; });
+
+/* Dias por semana que a ficha pede, para o teste não cobrar por dia uma prática semanal. Fora daqui, a prática é diária. */
+const FQ = {
+  'mexa-se': 3, natureza: 2, gratidao: 1, saborear: 2, forcas: 1, regulacao: 2, vinculos: 1, grupos: 1, voluntariado: 1, proposito: 1, metas: 0.25, burnout: 1, awe: 1, dinheiro: 1, hobbies: 1, musica: 1,
+  cochilo: 3, 'testar-se': 3, explicar: 3, intercalar: 1, loci: 1, 'a-mao': 1, 'ia-tutor': 1, previsoes: 1, vieses: 1, 'pre-mortem': 1, dialogo: 1, filosofia: 1, repertorio: 5, escrever: 1, criatividade: 1, pausa: 2, 'ia-ideias': 1, errar: 1, 'terceira-pessoa': 5, conselho: 1, exame: 5
+};
+
+/* AOT-E · versão brasileira (Bonafé-Pontes et al. 2025, CC BY 4.0); inv = pontuação invertida */
+const AOT = [
+  { q: `Devemos sempre considerar novas possibilidades` },
+  { q: `As pessoas sempre deveriam levar em consideração as evidências que são contrárias às suas crenças` },
+  { q: `É importante manter suas crenças mesmo quando são encontradas evidências contra elas`, inv: true },
+  { q: `Certas crenças são importantes demais para serem alteradas, mesmo que existam bons argumentos contra elas`, inv: true },
+  { q: `Deve-se desconsiderar evidências que contradigam crenças pessoais`, inv: true },
+  { q: `Crenças devem sempre ser revisadas em resposta a novas informações ou evidências` },
+  { q: `Se eu sei que algo é certo, ninguém pode me convencer do contrário`, inv: true },
+  { q: `Eu acredito que manter seus ideais e princípios é mais importante que ter a mente aberta`, inv: true }
+];
+const SABIO = {
+  q: [
+    `Admiti que me faltava informação`,
+    `Considerei que a situação podia mudar com o tempo`,
+    `Tentei entender como o outro via o caso`,
+    `Procurei uma saída que servisse aos dois lados`,
+    `Olhei a cena como alguém de fora olharia`
+  ],
+  op: [`Nada`, `Quase nada`, `Um pouco`, `Razoavelmente`, `Bastante`, `Totalmente`]
+};
+const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, `caixa de sapato`, `lençol velho`, `pneu`, `colher`, `guarda-chuva quebrado`, `prendedor de roupa`, `rolha`, `cadeira sem uma perna`, `barbante`, `meia sem par`, `lata vazia`, `jornal`];
+</script>
+<script>
 (function () {
   'use strict';
   document.documentElement.lang = 'pt-BR';
@@ -1896,10 +2902,25 @@ const WHO5 = {
     cave: { la: 'CAVE', pt: 'Cuidado', s: 'Risco, contraindicação ou excesso prejudicial.', crit: 'Selo extra, combinável com os outros: dano plausível, contraindicação ou excesso prejudicial.' }
   };
   const ORDER = ['columna', 'probabile', 'experimentum', 'indifferens', 'fabula', 'cave'];
-  const MODS = [null,
+  const MODS1 = [null,
     { n: 'I', la: 'Corpus', pt: 'Corpo' }, { n: 'II', la: 'Mens', pt: 'Mente' }, { n: 'III', la: 'Vincula', pt: 'Vínculos' },
     { n: 'IV', la: 'Propositum', pt: 'Sentido' }, { n: 'V', la: 'Attentio', pt: 'Atenção' }, { n: 'VI', la: 'Opes', pt: 'Recursos' },
     { n: 'VII', la: 'Otium', pt: 'Lazer' }];
+  const MODS2 = [null,
+    { n: 'I', la: 'Vigor', pt: 'Base' }, { n: 'II', la: 'Memoria', pt: 'Memória' }, { n: 'III', la: 'Ingenivm', pt: 'Inteligência' },
+    { n: 'IV', la: 'Ivdicivm', pt: 'Julgamento' }, { n: 'V', la: 'Stvdivm', pt: 'Vida intelectual' }, { n: 'VI', la: 'Inventio', pt: 'Criatividade' },
+    { n: 'VII', la: 'Sapientia', pt: 'Sabedoria' }];
+  /* As duas partes do app: 1 bem-estar, 2 mente */
+  const LIVROS = {
+    1: { marca: ['ARS', 'VIRTVTIS'], pt: 'Viver bem', lema: 'Hábitos de bem-estar, com a evidência à vista.', base: 'síntese de 3 levantamentos · out/2026', mods: MODS1, kits: KITS, mitos: MITOS },
+    2: { marca: ['CVLTVRA', 'ANIMI'], pt: 'Pensar melhor', lema: 'Cultivo da mente, com a evidência à vista.', base: 'síntese de 4 levantamentos · dez/2026', mods: MODS2, kits: KITS2, mitos: MITOS2 }
+  };
+  const livroDe = p => p.b || 1;
+  const modDe = p => LIVROS[livroDe(p)].mods[p.m];
+  const doLivro = () => P.filter(p => livroDe(p) === ui.bk);
+  /* na parte da mente, o Pilar fala de uma competência e exige alcance */
+  const V2 = { columna: { s: 'Faça: a evidência de que melhora esta parte da mente é forte.', crit: 'Alcance 2 ou 3, com confiança moderada ou alta e impacto ao menos moderado; ou confiança alta, impacto pequeno, custo baixo e grande benefício colateral.' } };
+  const diz = (v, k, b) => ((b || ui.bk) === 2 && V2[v] && V2[v][k]) || V[v][k];
   const CONF = ['', 'muito baixa', 'baixa', 'moderada', 'alta'];
   const MYTHV = { falso: 'FALSO', parcial: 'PARCIALMENTE VERDADEIRO', sem: 'SEM EVIDÊNCIA', verdadeiro: 'VERDADEIRO' };
   const byId = {};
@@ -1944,22 +2965,33 @@ const WHO5 = {
   /* ───────── armazenamento ───────── */
   const store = (function () {
     const K_LOCAL = 'arsv:dados', K_CACHE = 'arsv:cache';
-    const api = { mode: 'local', ready: false, pending: null, downloads: null, hasClaude: false, data: { who5: [], exps: {} } };
+    const api = { mode: 'local', ready: false, pending: null, downloads: null, hasClaude: false, data: { who5: [], exps: {}, med: [], prev: [] } };
     let col = null, onChange = function () {}, resolveReady;
     const whenReady = new Promise(r => { resolveReady = r; });
     const chains = new Map();
     const read = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* armazenamento indisponível */ } };
     const drop = k => { try { localStorage.removeItem(k); } catch (e) { /* idem */ } };
-    const validExp = e => e && typeof e.id === 'string' && /^e[a-z0-9]{4,20}$/.test(e.id) && byId[e.p] && e.base && typeof e.base.s === 'number';
+    const validExp = e => e && typeof e.id === 'string' && /^e[a-z0-9]{4,20}$/.test(e.id) && byId[e.p] && (e.r === 'brier' || (e.base && typeof e.base.s === 'number'));
     function norm(d) {
-      const out = { who5: [], exps: {} };
+      const out = { who5: [], exps: {}, med: [], prev: [] };
       if (d && Array.isArray(d.who5)) out.who5 = d.who5.filter(x => x && typeof x.s === 'number' && typeof x.d === 'string').map(x => ({ d: x.d, s: x.s, c: x.c || '' }));
       if (d && d.exps && typeof d.exps === 'object') Object.keys(d.exps).forEach(k => { const e = d.exps[k]; if (validExp(e)) out.exps[e.id] = e; });
+      if (d && Array.isArray(d.med)) out.med = d.med.filter(x => x && REGUAS[x.r] && typeof x.s === 'number' && typeof x.d === 'string').map(x => { const y = { r: x.r, d: x.d, s: x.s, c: x.c || '' }; if (x.x) y.x = x.x; return y; });
+      if (d && Array.isArray(d.prev)) out.prev = d.prev.filter(x => x && typeof x.id === 'string' && typeof x.q === 'string' && typeof x.p === 'number' && typeof x.m === 'string' && typeof x.t === 'string').map(x => ({ id: x.id, q: x.q, p: x.p, m: x.m, t: x.t, r: x.r === 0 || x.r === 1 ? x.r : null, f: x.f || null }));
       return out;
     }
-    const hasAny = d => d.who5.length > 0 || Object.keys(d.exps).length > 0;
+    const hasAny = d => d.who5.length > 0 || Object.keys(d.exps).length > 0 || d.med.length > 0 || d.prev.length > 0;
+    /* o que foi registrado enquanto a conta ainda conectava */
+    let antes = null;
+    function desde(a, b) {
+      const q = JSON.stringify, novos = k => { const tem = new Set(a[k].map(q)); return b[k].filter(x => !tem.has(q(x))); };
+      const out = { who5: novos('who5'), exps: {}, med: novos('med'), prev: novos('prev') };
+      Object.keys(b.exps).forEach(k => { if (!a.exps[k]) out.exps[k] = b.exps[k]; });
+      return out;
+    }
     function settle(mode, data) {
+      if (!api.ready && antes) data = merge(data, desde(antes, api.data));
       api.mode = mode; api.data = data;
       if (!api.ready) { api.ready = true; resolveReady(); }
       onChange();
@@ -1967,6 +2999,7 @@ const WHO5 = {
     api.init = function (cb) {
       onChange = cb;
       api.data = norm(read(K_CACHE) || read(K_LOCAL));
+      antes = JSON.parse(JSON.stringify(api.data));
       onChange();
       const cl = window.claude;
       if (!cl || typeof cl.use !== 'function') { settle('local', norm(read(K_LOCAL))); return; }
@@ -1979,12 +3012,17 @@ const WHO5 = {
         try { col = db.collection('data/users/' + uid); } catch (e) { settle('local', norm(read(K_LOCAL))); return; }
         let first = true;
         col.onSnapshot(function (snap) {
-          const next = { who5: [], exps: {} };
+          const next = { who5: [], exps: {}, med: [], prev: [] };
           snap.docs.forEach(doc => {
             const d = doc.data(); if (!d) return;
             if (doc.id === 'who5') next.who5 = norm({ who5: d.entries }).who5;
+            else if (doc.id === 'med') next.med = norm({ med: d.entries }).med;
+            else if (doc.id === 'prev') next.prev = norm({ prev: d.entries }).prev;
             else if (d.kind === 'exp' && validExp(d)) next.exps[doc.id] = JSON.parse(JSON.stringify(d));
           });
+          /* com gravação em curso, vale o que está na tela */
+          ['who5', 'med', 'prev'].forEach(k => { if (emCurso.has(k)) next[k] = api.data[k]; });
+          emCurso.forEach((n, id) => { if (id[0] !== 'e') return; if (api.data.exps[id]) next.exps[id] = api.data.exps[id]; else delete next.exps[id]; });
           if (first) {
             first = false;
             const loc = norm(read(K_LOCAL));
@@ -1995,21 +3033,31 @@ const WHO5 = {
         }, function () { col = null; settle('local', norm(read(K_LOCAL))); });
       }).catch(() => settle('local', norm(read(K_LOCAL))));
     };
+    const emCurso = new Map();
     function queue(id, fn) {
+      emCurso.set(id, (emCurso.get(id) || 0) + 1);
       const prev = chains.get(id) || Promise.resolve();
-      const p = prev.then(fn).catch(err => {
+      const p = prev.then(fn).then(() => true, err => {
         console.warn('Ars Virtutis', err);
         toast(err && err.code === 'quota_exceeded' ? 'O espaço de dados deste app acabou; exporte e remova testes antigos.' : 'Não consegui salvar na sua conta agora. Tente de novo em instantes.');
-      });
+        return false;
+      }).then(ok => { const n = emCurso.get(id) - 1; if (n > 0) emCurso.set(id, n); else emCurso.delete(id); return ok; });
       chains.set(id, p);
       return p;
     }
     const expBody = e => Object.assign({ kind: 'exp' }, JSON.parse(JSON.stringify(e)));
     api.saveWho5 = async function () {
       await whenReady;
-      if (api.mode === 'conta' && col) return queue('who5', () => col.doc('who5').set({ entries: api.data.who5.slice() }));
+      if (api.mode === 'conta' && col) { const v = api.data.who5.slice(); return queue('who5', () => col.doc('who5').set({ entries: v })); }
       write(K_LOCAL, api.data);
     };
+    const saveLista = nome => async function () {
+      await whenReady;
+      if (api.mode === 'conta' && col) { const v = JSON.parse(JSON.stringify(api.data[nome])); return queue(nome, () => col.doc(nome).set({ entries: v })); }
+      write(K_LOCAL, api.data);
+    };
+    api.saveMed = saveLista('med');
+    api.savePrev = saveLista('prev');
     api.saveExp = async function (e) {
       await whenReady;
       if (api.mode === 'conta' && col) return queue(e.id, () => col.doc(e.id).set(expBody(e)));
@@ -2021,11 +3069,15 @@ const WHO5 = {
       write(K_LOCAL, api.data);
     };
     function merge(base, inc) {
-      const out = { who5: base.who5.slice(), exps: Object.assign({}, base.exps) };
+      const out = { who5: base.who5.slice(), exps: Object.assign({}, base.exps), med: base.med.slice(), prev: base.prev.slice() };
       const key = x => x.d + '|' + x.s + '|' + (x.c || '');
       const have = new Set(out.who5.map(key));
       inc.who5.forEach(x => { if (!have.has(key(x))) { out.who5.push(x); have.add(key(x)); } });
       Object.keys(inc.exps).forEach(k => { if (!out.exps[k]) out.exps[k] = inc.exps[k]; });
+      const mk = x => x.r + '|' + x.d + '|' + x.s;
+      const temMed = new Set(out.med.map(mk));
+      inc.med.forEach(x => { if (!temMed.has(mk(x))) { out.med.push(x); temMed.add(mk(x)); } });
+      inc.prev.forEach(x => { const i = out.prev.findIndex(y => y.id === x.id); if (i < 0) out.prev.push(x); else if (out.prev[i].r == null && x.r != null) out.prev[i] = x; });
       out.who5.sort((a, b) => (a.d < b.d ? -1 : 1));
       return out;
     }
@@ -2036,27 +3088,38 @@ const WHO5 = {
       onChange();
       await whenReady;
       if (api.mode === 'conta' && col) {
-        await queue('who5', () => col.doc('who5').set({ entries: api.data.who5.slice() }));
-        for (const k of Object.keys(inc.exps)) await queue(k, () => col.doc(k).set(expBody(api.data.exps[k])));
+        const d = JSON.parse(JSON.stringify(api.data)), w = [];
+        ['who5', 'med', 'prev'].forEach(k => { if (inc[k].length) w.push(queue(k, () => col.doc(k).set({ entries: d[k] }))); });
+        Object.keys(inc.exps).forEach(k => w.push(queue(k, () => col.doc(k).set(expBody(d.exps[k])))));
+        if ((await Promise.all(w)).indexOf(false) >= 0) return -1;
       } else write(K_LOCAL, api.data);
-      return inc.who5.length + Object.keys(inc.exps).length;
+      return inc.who5.length + Object.keys(inc.exps).length + inc.med.length + inc.prev.length;
     };
     api.acceptPending = async function () {
       const p = api.pending; if (!p) return;
       api.pending = null;
-      await api.importAll(p);
+      if ((await api.importAll(p)) < 0) { api.pending = p; onChange(); return; }
       drop(K_LOCAL);
       toast('Dados levados para a sua conta.');
     };
     api.dismissPending = function () { api.pending = null; onChange(); };
-    api.exportJson = () => JSON.stringify({ app: 'Ars Virtutis', versao: 1, exportado: nowIso(), who5: api.data.who5, exps: api.data.exps }, null, 2);
+    api.exportJson = () => JSON.stringify({ app: 'Ars Virtutis', versao: 2, exportado: nowIso(), who5: api.data.who5, exps: api.data.exps, med: api.data.med, prev: api.data.prev }, null, 2);
     return api;
   })();
 
   /* ───────── estado de interface ───────── */
-  const ui = { tab: 'praticas', fv: 'all', fm: 0 };
-  try { const u = JSON.parse(localStorage.getItem('arsv:ui') || 'null'); if (u) { if (u.fv) ui.fv = u.fv; if (typeof u.fm === 'number') ui.fm = u.fm; } } catch (e) { /* sem preferências salvas */ }
-  function saveUi() { try { localStorage.setItem('arsv:ui', JSON.stringify({ fv: ui.fv, fm: ui.fm })); } catch (e) { /* idem */ } }
+  const ui = { tab: 'praticas', bk: 1, f: { 1: { v: 'all', m: 0 }, 2: { v: 'all', m: 0 } } };
+  try {
+    const u = JSON.parse(localStorage.getItem('arsv:ui') || 'null');
+    if (u) {
+      if (u.fv) ui.f[1].v = u.fv;
+      if (typeof u.fm === 'number') ui.f[1].m = u.fm;
+      if (u.fv2) ui.f[2].v = u.fv2;
+      if (typeof u.fm2 === 'number') ui.f[2].m = u.fm2;
+      if (u.bk === 2) ui.bk = 2;
+    }
+  } catch (e) { /* sem preferências salvas */ }
+  function saveUi() { try { localStorage.setItem('arsv:ui', JSON.stringify({ fv: ui.f[1].v, fm: ui.f[1].m, fv2: ui.f[2].v, fm2: ui.f[2].m, bk: ui.bk })); } catch (e) { /* idem */ } }
 
   /* ───────── camadas (ficha e modal) ───────── */
   const focusStack = [];
@@ -2075,7 +3138,8 @@ const WHO5 = {
     if (f && document.contains(f) && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
   }
   const closeSheet = () => hideLayer($('#sheet'));
-  const closeModal = () => hideLayer($('#modal'));
+  let limpaModal = null; /* para o cronômetro de uma medida quando a janela fecha */
+  const closeModal = () => { if (limpaModal) { const f = limpaModal; limpaModal = null; f(); } hideLayer($('#modal')); };
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!$('#modal').hidden) closeModal(); else if (!$('#sheet').hidden) closeSheet();
@@ -2090,11 +3154,11 @@ const WHO5 = {
     const p = byId[id]; if (!p) return;
     const L = $('#sheet');
     L.className = 'layer v-' + p.v; L.textContent = '';
-    const m = MODS[p.m];
+    const m = modDe(p);
     const inn = h('div', { class: 'in' });
     inn.append(layerTop(m.n + ' · ' + m.la.toUpperCase() + ' · ' + m.pt, closeSheet));
     const head = h('div', { class: 'sh-head' }, seals(p), h('h2', { class: 'sh-title', id: 'sh-title' }, p.n),
-      h('p', { class: 'sh-verdict' }, V[p.v].pt + '. ' + V[p.v].s));
+      h('p', { class: 'sh-verdict' }, V[p.v].pt + '. ' + diz(p.v, 's', livroDe(p))));
     if (p.cond) head.append(h('span', { class: 'sh-cond' }, p.cond));
     inn.append(head);
     const facts = h('dl', { class: 'facts' });
@@ -2104,9 +3168,15 @@ const WHO5 = {
     fact('CUSTO', p.custo);
     if (p.dose && p.dose !== '—') fact('DOSE MÍNIMA', p.dose);
     if (p.fx && p.fx !== '—') fact('TEMPO ATÉ EFEITO', p.fx);
+    if (p.alc) {
+      fact('ALCANCE', p.alc === '—' ? '' : h('b', null, (p.alc.length > 1 ? 'Níveis ' : 'Nível ') + p.alc.replace('–', ' a ') + ' de 3'), p.alc === '—' ? '' : ' · ', p.alct);
+      fact('GANHO', p.tipo);
+      if (p.dur && p.dur !== '—') fact('DURAÇÃO', p.dur);
+      fact('AMOSTRA', p.pop);
+    }
     inn.append(facts, h('p', { class: 'sh-lead' }, p.a));
     if (p.proto) inn.append(sec('FAÇA ASSIM', ul(p.proto)));
-    if (p.tab) inn.append(sec('SUPLEMENTO POR SUPLEMENTO', h('div', { class: 'tbl' }, h('table', { class: 'supp' },
+    if (p.tab) inn.append(sec(p.tabt || 'SUPLEMENTO POR SUPLEMENTO', h('div', { class: 'tbl' }, h('table', { class: 'supp' },
       h('tbody', null, p.tab.map(r => h('tr', null, h('th', { scope: 'row' }, r[0]), h('td', null, r[1]))))))));
     if (p.dia || p.plantao) {
       const s = sec('NO SEU DIA', p.dia ? ul(p.dia) : null);
@@ -2116,6 +3186,7 @@ const WHO5 = {
     if (p.w) {
       const box = h('div', { class: 'testbox' },
         h('div', { class: 'kv' }, h('span', null, 'Janela: ', h('b', null, p.w + (p.w === 1 ? ' semana' : ' semanas'))), h('span', null, 'Funcionou se: ', h('b', null, p.ok))));
+      if (p.r) box.append(h('p', { style: 'margin:0;font-size:15px' }, h('b', null, 'Régua: ' + REGUAS[p.r].n + '. '), REGUAS[p.r].como));
       if (p.falha) box.append(h('p', { style: 'margin:0;font-size:15px' }, 'Se não funcionar: ' + p.falha));
       const act = activeFor(p.id);
       box.append(h('div', { class: 'row' }, act
@@ -2130,7 +3201,14 @@ const WHO5 = {
     }
     if (p.pq) {
       const s = sec('POR QUE ESSA CONFIANÇA', h('p', null, p.pq));
-      if (p.rel) s.append(h('p', { class: 'rel' }, h('b', null, 'Vereditos dos três relatórios: '), p.rel));
+      if (p.rel) s.append(h('p', { class: 'rel' }, h('b', null, livroDe(p) === 2 ? 'Vereditos dos levantamentos: ' : 'Vereditos dos três relatórios: '), p.rel));
+      inn.append(s);
+    }
+    const am = MENTE[p.id];
+    if (am) {
+      const s = sec('PARA A MENTE', h('div', { class: 'seals' }, seal(am.v), am.cond ? h('span', { class: 'small-t' }, am.cond) : null), h('p', { style: 'margin-top:8px' }, am.t));
+      s.className = 'sec mentebox v-' + am.v; s.id = 'sh-mente';
+      if (am.s.length) s.append(h('p', { class: 'srcline' }, 'Fontes: ', srcLinks(am.s)));
       inn.append(s);
     }
     if (p.quem) inn.append(sec('PARA QUEM FUNCIONA MAIS OU MENOS', h('p', null, p.quem)));
@@ -2146,22 +3224,40 @@ const WHO5 = {
   /* ───────── PRÁTICAS ───────── */
   function card(p) {
     const b = h('button', { class: 'tab v-' + p.v, type: 'button', 'aria-haspopup': 'dialog', onclick: () => openSheet(p.id) });
-    b.append(h('span', { class: 'tab-top' }, seals(p), h('span', { class: 'modn', title: MODS[p.m].pt }, MODS[p.m].n)));
+    b.append(h('span', { class: 'tab-top' }, seals(p), h('span', { class: 'modn', title: modDe(p).pt }, modDe(p).n)));
     b.append(h('span', { class: 'nm' }, p.n));
     if (p.cond) b.append(h('span', { class: 'cond' }, p.cond));
     b.append(h('span', { class: 'ac' }, p.a));
     const meta = h('span', { class: 'meta' }, h('span', null, dots(p.c), ' ', CONF[p.c]));
     if (p.dose && p.dose !== '—') meta.append(h('span', null, 'Dose: ', h('b', null, p.dose)));
     if (p.w) meta.append(h('span', null, 'Teste: ', h('b', null, p.w + ' sem')));
+    if (p.alc && p.alc !== '—') meta.append(h('span', null, 'Alcance: ', h('b', null, p.alc)));
     b.append(meta);
     return b;
   }
-  function renderStamp() {
-    const n = v => P.filter(p => p.v === v).length;
-    $('#stamp').textContent = P.length + ' práticas · ' + n('columna') + ' pilares · síntese de 3 levantamentos · out/2026';
+  function renderLivro() {
+    const L = LIVROS[ui.bk], box = $('#liber'), mk = $('#mark');
+    box.textContent = '';
+    [1, 2].forEach(n => box.append(h('button', { type: 'button', id: 'liber-' + n, 'aria-pressed': ui.bk === n ? 'true' : 'false', onclick: () => setLivro(n) },
+      h('b', null, LIVROS[n].marca.join(' ')), h('span', null, LIVROS[n].pt))));
+    mk.textContent = ''; mk.append(L.marca[0], h('span', { class: 'ip' }, '·'), L.marca[1]);
+    $('#tagline').textContent = L.lema;
+    const ps = doLivro();
+    $('#stamp').textContent = ps.length + ' práticas · ' + ps.filter(p => p.v === 'columna').length + ' pilares · ' + L.base;
+    document.querySelectorAll('[data-l]').forEach(el => { el.hidden = el.dataset.l !== String(ui.bk); });
+  }
+  function setLivro(n) {
+    if (ui.bk === n) return;
+    ui.bk = n; saveUi(); renderParte();
+    window.scrollTo(0, 0);
+    const b = $('#liber-' + n); if (b) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+  }
+  function renderParte() {
+    renderLivro(); renderToday(); renderChips(); renderGroups(); renderAdendos(); renderKits(); renderMyths(); renderGuia();
+    if (ui.tab === 'testar') renderTestar();
   }
   function renderToday() {
-    const pool = P.filter(p => p.v === 'columna' || p.v === 'probabile');
+    const pool = doLivro().filter(p => p.v === 'columna' || p.v === 'probabile');
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
     const p = pool[day % pool.length];
     const el = $('#today');
@@ -2169,27 +3265,45 @@ const WHO5 = {
     el.append(h('span', { class: 'eyebrow' }, 'LEMBRETE DE HOJE · ' + V[p.v].la), h('span', { class: 'nm' }, p.n), h('span', { class: 'ac' }, p.a));
     el.onclick = () => openSheet(p.id);
   }
+  function renderAdendos() {
+    const box = $('#adendos'); box.textContent = '';
+    if (ui.bk !== 2) return;
+    const ids = Object.keys(MENTE).filter(k => MENTE[k].p);
+    box.append(h('section', { class: 'vgroup adendos' },
+      h('div', { class: 'vhead' }, h('div', null, h('h2', null, 'TAMBÉM CONTAM'), h('p', null, 'O que as fichas de Bem-estar fazem pela mente.')), h('span', { class: 'n' }, ids.length + ' adendos')),
+      h('div', { class: 'list' }, ids.map(k => {
+        const m = MENTE[k], p = byId[k];
+        const b = h('button', { class: 'tab v-' + m.v, type: 'button', 'aria-haspopup': 'dialog', onclick: () => { openSheet(k); const s = $('#sh-mente'); if (s) s.scrollIntoView(); } },
+          h('span', { class: 'seals' }, seal(m.v)), h('span', { class: 'nm' }, p.n));
+        if (m.cond) b.append(h('span', { class: 'cond' }, m.cond));
+        b.append(h('span', { class: 'ac' }, m.t));
+        return b;
+      }))));
+  }
   function renderChips() {
+    const F = ui.f[ui.bk], ps = doLivro();
+    const muda = () => { saveUi(); renderChips(); renderGroups(); };
     const cv = $('#chips-v'); cv.textContent = '';
-    const opts = [['all', 'Todas', P.length]].concat(ORDER.map(v => [v, V[v].pt, P.filter(p => p.v === v).length]).filter(o => o[2] > 0));
+    const opts = [['all', 'Todas', ps.length]].concat(ORDER.map(v => [v, V[v].pt, ps.filter(p => p.v === v).length]).filter(o => o[2] > 0));
     opts.forEach(o => cv.append(h('button', {
-      class: 'chip' + (o[0] !== 'all' ? ' v-' + o[0] : ''), type: 'button', 'aria-pressed': ui.fv === o[0] ? 'true' : 'false',
-      onclick: () => { ui.fv = o[0]; saveUi(); renderChips(); renderGroups(); }
+      class: 'chip' + (o[0] !== 'all' ? ' v-' + o[0] : ''), type: 'button', 'aria-pressed': F.v === o[0] ? 'true' : 'false',
+      onclick: () => { F.v = o[0]; muda(); }
     }, o[0] !== 'all' ? h('span', { class: 'dot' }) : null, o[1], h('span', { class: 'ct' }, String(o[2])))));
     const cm = $('#chips-m'); cm.textContent = '';
-    [[0, 'Todas as áreas']].concat(MODS.slice(1).map((m, i) => [i + 1, m.n + ' · ' + m.pt])).forEach(o => cm.append(h('button', {
-      class: 'chip', type: 'button', 'aria-pressed': ui.fm === o[0] ? 'true' : 'false',
-      onclick: () => { ui.fm = o[0]; saveUi(); renderChips(); renderGroups(); }
+    [[0, 'Todas as áreas']].concat(LIVROS[ui.bk].mods.slice(1).map((m, i) => [i + 1, m.n + ' · ' + m.pt])).forEach(o => cm.append(h('button', {
+      class: 'chip', type: 'button', 'aria-pressed': F.m === o[0] ? 'true' : 'false',
+      onclick: () => { F.m = o[0]; muda(); }
     }, o[1])));
   }
   function renderGroups() {
     const box = $('#groups'); box.textContent = '';
+    const F = ui.f[ui.bk], ps = doLivro();
     ORDER.forEach(v => {
-      if (ui.fv !== 'all' && ui.fv !== v) return;
-      const items = P.filter(p => p.v === v && (ui.fm === 0 || p.m === ui.fm));
+      if (F.v !== 'all' && F.v !== v) return;
+      const items = ps.filter(p => p.v === v && (F.m === 0 || p.m === F.m));
       if (!items.length) return;
       box.append(h('section', { class: 'vgroup v-' + v },
-        h('div', { class: 'vhead' }, h('div', null, h('h2', null, icon(v), V[v].la, ' · ', V[v].pt), h('p', null, V[v].s)),
+        h('div', { class: 'vhead' }, h('div', null, h('h2', null, icon(v), V[v].la, ' · ', V[v].pt), h('p', null, diz(v, 's'))),
           h('span', { class: 'n' }, items.length + (items.length === 1 ? ' prática' : ' práticas'))),
         h('div', { class: 'list' }, items.map(card))));
     });
@@ -2214,7 +3328,7 @@ const WHO5 = {
   /* ───────── KITS e MITOS ───────── */
   function renderKits() {
     const box = $('#kit-list'); box.textContent = '';
-    KITS.forEach(k => {
+    LIVROS[ui.bk].kits.forEach(k => {
       const ol = h('ol');
       k.items.forEach(it => {
         const li = h('li', null, h('span', null, it[0]));
@@ -2229,7 +3343,7 @@ const WHO5 = {
   }
   function renderMyths() {
     const box = $('#myths'); box.textContent = '';
-    MITOS.forEach(m => {
+    LIVROS[ui.bk].mitos.forEach(m => {
       const a = h('article', { class: 'myth' }, h('span', { class: 'verd ' + m.v }, MYTHV[m.v]), h('p', { class: 'q' }, '“' + m.q + '”'), h('p', null, m.t));
       if (m.s.length) a.append(h('p', { class: 'srcline' }, 'Fontes: ', srcLinks(m.s)));
       box.append(a);
@@ -2240,7 +3354,7 @@ const WHO5 = {
   function renderGuia() {
     const lg = $('#legend'); lg.textContent = '';
     ORDER.forEach(v => lg.append(h('div', { class: 'it v-' + v }, h('span', { class: 'ic' }, icon(v)),
-      h('div', null, h('b', null, V[v].la), ' ', h('span', { class: 'pt' }, V[v].pt), h('p', null, V[v].s + ' ' + V[v].crit)))));
+      h('div', null, h('b', null, V[v].la), ' ', h('span', { class: 'pt' }, V[v].pt), h('p', null, diz(v, 's') + ' ' + diz(v, 'crit'))))));
     const sm = $('#src-meta'); sm.textContent = '';
     sm.append('Fontes: ', srcLinks(['bartels15', 'brown20', 'sheldon21', 'luhmann12', 'sheldon12', 'huta10', 'gollwitzer06', 'lally10', 'fang22', 'mauss11', 'topp15']));
   }
@@ -2273,8 +3387,8 @@ const WHO5 = {
         let obj;
         try { obj = JSON.parse(ta.value); } catch (e) { toast('Esse texto não é um JSON válido.'); return; }
         const n = await store.importAll(obj);
-        toast(n ? n + ' registros importados.' : 'Nada novo para importar.');
-        if (n) { box.hidden = true; renderAll(); }
+        toast(n > 0 ? n + ' registros importados.' : n < 0 ? 'Parte dos dados não foi salva. Importe de novo em instantes.' : 'Nada novo para importar.');
+        if (n > 0) { box.hidden = true; renderAll(); }
       });
       box.append(h('p', { class: 'small-t muted', style: 'margin:0 0 6px' }, 'Cole o texto exportado. Registros repetidos são ignorados.'), ta, h('div', { class: 'row', style: 'margin-top:8px' }, go));
     }
@@ -2312,9 +3426,60 @@ const WHO5 = {
     const done = e.ticks.filter(t => t >= e.start && t <= endD).length;
     return { days: days, done: Math.min(done, days) };
   }
+  /* aviso quando a prática foi marcada menos da metade do que a ficha pede */
+  function avisoAdesao(e) {
+    const a = adherence(e), fq = FQ[e.p];
+    if (!fq) return a.done / a.days >= 0.5 ? null : a.done ? ' Você marcou a prática em só ' + Math.round(a.done / a.days * 100) + '% dos dias, então o teste diz pouco sobre ela.' : ' Você não marcou a prática em nenhum dia, então o teste diz pouco sobre ela.';
+    const alvo = Math.max(1, Math.round(fq * a.days / 7));
+    if (a.done >= alvo / 2) return null;
+    return (a.done ? ' Você marcou a prática em ' + a.done + (a.done === 1 ? ' dia' : ' dias') : ' Você não marcou a prática em nenhum dia') + '; o esperado era perto de ' + alvo + '. O teste diz pouco sobre ela.';
+  }
   function lastScore(e) {
     if (e.checks && e.checks.length) return e.checks[e.checks.length - 1].s;
     return e.base.s;
+  }
+
+  /* réguas: cada teste usa a da sua competência; os antigos, sem campo r, seguem no WHO-5 */
+  const reguaDe = e => e.r || 'who5';
+  const media = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const num1 = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
+  function fmtS(r, s) {
+    if (r === 'pvt') return Math.round(s) + ' ms';
+    if (r === 'mem') return Math.round(s) + '%';
+    if (r === 'brier') return s.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (r === 'ide') return num1(s) + (Math.round(s * 10) === 10 ? ' ideia boa' : ' ideias boas');
+    return Math.round(s) + ' de 100';
+  }
+  const medidas = r => store.data.med.filter(x => x.r === r).sort((a, b) => (a.d < b.d ? -1 : 1));
+  function addMed(r, s, c, x) {
+    const m = { r: r, d: nowIso(), s: s, c: c || '' };
+    if (x) m.x = x;
+    store.data.med.push(m);
+    store.saveMed();
+  }
+  function ganho(r, a, b) { /* positivo = melhorou */
+    if (r === 'brier') return a > 0 ? (a - b) / a : 0;
+    return r !== 'who5' && REGUAS[r].menor ? a - b : b - a;
+  }
+  function vereditoDe(r, a, b) {
+    if (r === 'who5') return verdictOf(b - a);
+    const g = ganho(r, a, b);
+    return g >= REGUAS[r].passo ? 'funcionou' : g > 0 ? 'inconclusivo' : 'nao';
+  }
+  /* média da medida nova com até 2 anteriores dos últimos 21 dias */
+  function baseCom(r, s) {
+    const ant = medidas(r).filter(x => daysBetween(localDay(x.d), todayStr()) <= 21).slice(-2).map(x => x.s);
+    const l = ant.concat([s]);
+    return { s: media(l), n: l.length };
+  }
+  const resolvida = x => x.r === 0 || x.r === 1;
+  function brierDe(l) { const r = l.filter(resolvida); return r.length ? media(r.map(x => Math.pow(x.p / 100 - x.r, 2))) : null; }
+  function brierTeste(e) {
+    const fim = e.end && e.end.d ? localDay(e.end.d) : todayStr();
+    const tot = Math.max(1, daysBetween(e.start, fim) + 1), jan = Math.max(1, Math.min(28, Math.floor(tot / 2)));
+    const dentro = store.data.prev.filter(x => x.m >= e.start && x.m <= fim);
+    const A = dentro.filter(x => daysBetween(e.start, x.m) < jan).filter(resolvida), B = dentro.filter(x => daysBetween(x.m, fim) < jan).filter(resolvida);
+    return { todas: dentro.length, feitas: dentro.filter(resolvida).length, na: A.length, nb: B.length, a: brierDe(A), b: brierDe(B), geral: brierDe(dentro), ok: A.length >= 5 && B.length >= 5 };
   }
   function toggleTick(id) {
     const e = store.data.exps[id]; if (!e) return;
@@ -2323,20 +3488,27 @@ const WHO5 = {
     store.saveExp(e);
     renderStrip(); if (ui.tab === 'testar') renderTestar();
   }
-  function createExp(pid, weeks, score) {
-    const id = 'e' + Date.now().toString(36);
+  function createExp(pid, weeks, score, x) {
+    const id = 'e' + Date.now().toString(36), r = byId[pid].r || 'who5';
     const e = { id: id, kind: 'exp', p: pid, start: todayStr(), weeks: weeks, base: { d: nowIso(), s: score }, ticks: [], checks: [], end: null, status: 'ativo' };
+    if (r !== 'who5') {
+      e.r = r;
+      if (r === 'brier') e.base = null;
+      else { const b = baseCom(r, score); e.base.s = b.s; e.base.n = b.n; }
+    }
     store.data.exps[id] = e;
     store.saveExp(e);
-    addWho5(score, 'base:' + id);
+    if (r === 'who5') addWho5(score, 'base:' + id);
+    else if (r !== 'brier') addMed(r, score, 'base:' + id, x);
   }
-  function checkin(id, s) {
+  function checkin(id, s, x) {
     const e = store.data.exps[id]; if (!e) return;
+    const r = reguaDe(e);
     e.checks.push({ d: nowIso(), s: s });
     store.saveExp(e);
-    addWho5(s, 'check:' + id);
+    if (r === 'who5') addWho5(s, 'check:' + id); else addMed(r, s, 'check:' + id, x);
     renderAll();
-    toast('Check-in salvo: ' + s + ' de 100.');
+    toast((r === 'who5' ? 'Check-in salvo: ' : 'Medida salva: ') + fmtS(r, s) + '.');
   }
   function abandon(id) {
     const e = store.data.exps[id]; if (!e) return;
@@ -2350,15 +3522,25 @@ const WHO5 = {
   }
   const verdictOf = d => (d >= 10 ? 'funcionou' : d >= 1 ? 'inconclusivo' : 'nao');
   function resultParts(e) {
-    const d = e.end.s - e.base.s, v = verdictOf(d), adh = adherence(e);
+    if (reguaDe(e) !== 'who5') return resultRegua(e);
+    const d = e.end.s - e.base.s, v = verdictOf(d);
     const out = [h('b', null, (v === 'funcionou' ? 'Funcionou pela régua' : v === 'inconclusivo' ? 'Inconclusivo' : 'Não funcionou desta vez') + ': '),
       'WHO-5 de ' + e.base.s + ' para ' + e.end.s + ' (' + (d > 0 ? '+' : '') + d + '). ',
       v === 'funcionou' ? 'Mantenha. Para confirmar, pause 2 semanas e veja se cai.' : v === 'inconclusivo' ? 'Ajuste a dose ou o formato, ou estenda por mais 4 semanas.' : 'Troque a prática ou o formato; resultado nulo também é informação.'];
-    if (adh.done / adh.days < 0.5) out.push(' Você marcou a prática em só ' + Math.round(adh.done / adh.days * 100) + '% dos dias, então o teste diz pouco sobre ela.');
+    const av = avisoAdesao(e); if (av) out.push(av);
+    return out;
+  }
+  function resultRegua(e) {
+    const r = reguaDe(e), v = vereditoDe(r, e.base.s, e.end.s);
+    const out = [h('b', null, (v === 'funcionou' ? 'Funcionou pela régua' : v === 'inconclusivo' ? 'Inconclusivo' : 'Não funcionou desta vez') + ': '),
+      REGUAS[r].n + ', de ' + fmtS(r, e.base.s) + ' para ' + fmtS(r, e.end.s) + '. ',
+      r === 'brier' ? 'Primeiras semanas contra as últimas. ' : e.end.n > 1 ? 'O final é a média das ' + e.end.n + ' últimas medidas. ' : '',
+      v === 'funcionou' ? (r === 'brier' ? 'Mantenha e compare de novo daqui a 3 meses.' : byId[e.p].tipo.indexOf('Estado') === 0 ? 'Mantenha. Para confirmar, pare 2 semanas e veja se a medida volta ao que era.' : 'Mantenha. Para confirmar, meça de novo daqui a um mês.') : v === 'inconclusivo' ? 'Pode ser só oscilação. Estenda por mais 4 semanas ou ajuste a dose.' : 'Troque a prática ou o formato; resultado nulo também é informação.'];
+    const av = avisoAdesao(e); if (av) out.push(av);
     return out;
   }
   function expCard(e) {
-    const p = byId[e.p];
+    const p = byId[e.p], r = reguaDe(e), who = r === 'who5';
     const total = e.weeks * 7;
     const day = Math.max(1, Math.min(daysBetween(e.start, todayStr()) + 1, total));
     const art = h('article', { class: 'exp v-' + p.v });
@@ -2368,15 +3550,22 @@ const WHO5 = {
     if (e.status === 'ativo') {
       art.append(h('div', { class: 'bar', role: 'img', 'aria-label': 'Dia ' + day + ' de ' + total }, h('i', { style: 'width:' + (day / total * 100).toFixed(1) + '%' })));
       const adh = adherence(e);
-      art.append(h('div', { class: 'kv' }, h('span', null, 'Linha de base: ', h('b', null, String(e.base.s))), h('span', null, 'Último WHO-5: ', h('b', null, String(lastScore(e)))), h('span', null, 'Feito em ', h('b', null, adh.done + ' de ' + adh.days), ' dias')));
+      const fq = FQ[e.p], feito = fq ? h('span', null, 'Feito em ', h('b', null, adh.done + (adh.done === 1 ? ' dia' : ' dias')), ' · alvo: ' + (fq < 1 ? '1 por mês' : fq + ' por semana'))
+        : h('span', null, 'Feito em ', h('b', null, adh.done + ' de ' + adh.days), ' dias');
+      if (r === 'brier') {
+        const bt = brierTeste(e);
+        art.append(h('div', { class: 'kv' }, h('span', null, 'Previsões: ', h('b', null, String(bt.todas))), h('span', null, 'Resolvidas: ', h('b', null, String(bt.feitas))), h('span', null, 'Brier até aqui: ', h('b', null, bt.geral == null ? '—' : fmtS(r, bt.geral))), feito));
+      } else art.append(h('div', { class: 'kv' }, h('span', null, 'Linha de base: ', h('b', null, who ? String(e.base.s) : fmtS(r, e.base.s))), h('span', null, who ? 'Último WHO-5: ' : 'Última medida: ', h('b', null, who ? String(lastScore(e)) : fmtS(r, lastScore(e)))), feito));
       const doneToday = e.ticks.indexOf(todayStr()) >= 0;
       const ended = day >= total;
       art.append(h('div', { class: 'row' },
         h('button', { class: 'btn small ' + (doneToday ? 'vc' : 'alt'), type: 'button', 'aria-pressed': doneToday ? 'true' : 'false', onclick: () => toggleTick(e.id) }, icon('check'), doneToday ? 'Feito hoje' : 'Fiz hoje'),
-        h('button', { class: 'btn small alt', type: 'button', onclick: () => openWho5({ title: 'Check-in do teste', sub: p.n, onDone: s => checkin(e.id, s) }) }, 'Check-in WHO-5'),
+        r === 'brier' ? h('button', { class: 'btn small alt', type: 'button', onclick: irPrevisoes }, 'Registrar previsão')
+          : who ? h('button', { class: 'btn small alt', type: 'button', onclick: () => openWho5({ title: 'Check-in do teste', sub: p.n, onDone: s => checkin(e.id, s) }) }, 'Check-in WHO-5')
+            : h('button', { class: 'btn small alt', type: 'button', onclick: () => openMedida(r, { title: REGUAS[r].n, sub: p.n, onDone: (s, x) => checkin(e.id, s, x) }) }, 'Medir agora'),
         h('button', { class: 'btn small ' + (ended ? '' : 'alt'), type: 'button', onclick: () => finishFlow(e.id) }, ended ? 'Hora de decidir' : 'Encerrar e medir'),
         twoStep('Desistir', 'Confirmar', () => abandon(e.id))));
-      if (ended) art.append(h('p', { class: 'small-t', style: 'margin:0;color:var(--vc)' }, 'A janela terminou: responda o WHO-5 final para ver o resultado.'));
+      if (ended) art.append(h('p', { class: 'small-t', style: 'margin:0;color:var(--vc)' }, who ? 'A janela terminou: responda o WHO-5 final para ver o resultado.' : r === 'brier' ? 'A janela terminou: marque o que houve com cada previsão e veja o resultado.' : 'A janela terminou: meça pela última vez para ver o resultado.'));
     } else {
       if (e.status === 'concluido' && e.end && typeof e.end.s === 'number') art.append(h('div', { class: 'result' }, resultParts(e)));
       else art.append(h('p', { class: 'small-t muted', style: 'margin:0' }, 'Interrompido em ' + fmtDate(e.end && e.end.d ? e.end.d : e.start) + '.'));
@@ -2384,15 +3573,17 @@ const WHO5 = {
     }
     return art;
   }
-  function chart(entries) {
+  function chart(entries, o) {
+    o = o || { min: 0, max: 100, nome: 'WHO-5' };
+    const meio = (o.min + o.max) / 2;
     const W = 320, H = 132, pl = 30, pr = 12, pt = 10, pb = 24, n = entries.length;
     const x = i => (n === 1 ? pl + (W - pl - pr) / 2 : pl + i * (W - pl - pr) / (n - 1));
-    const y = v => pt + (100 - v) * (H - pt - pb) / 100;
+    const y = v => pt + (o.max - v) * (H - pt - pb) / (o.max - o.min);
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, at, st) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (st) e.setAttribute('style', st); return e; };
-    const s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Histórico do WHO-5: ' + entries.map(e => e.s).join(', ') });
-    [0, 50, 100].forEach(v => {
-      s.append(el('line', { x1: pl, x2: W - pr, y1: y(v), y2: y(v), 'stroke-width': 1, 'stroke-dasharray': v === 50 ? '3 3' : '0' }, 'stroke:var(--line)'));
+    const s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Histórico, ' + o.nome + ': ' + entries.map(e => e.s).join(', ') });
+    [o.min, meio, o.max].forEach(v => {
+      s.append(el('line', { x1: pl, x2: W - pr, y1: y(v), y2: y(v), 'stroke-width': 1, 'stroke-dasharray': v === meio ? '3 3' : '0' }, 'stroke:var(--line)'));
       const t = el('text', { x: pl - 6, y: y(v) + 3.5, 'text-anchor': 'end', 'font-size': 10 }, 'fill:var(--ink-2)');
       t.textContent = String(v); s.append(t);
     });
@@ -2421,6 +3612,7 @@ const WHO5 = {
       h('div', { class: 'row', style: 'margin-top:8px' },
         h('button', { class: 'btn small', type: 'button', onclick: () => store.acceptPending().then(renderAll) }, 'Levar para a minha conta'),
         h('button', { class: 'btn small alt', type: 'button', onclick: () => store.dismissPending() }, 'Agora não'))));
+    renderReguas(); renderPrev();
     const box = $('#w5-panel'); box.textContent = '';
     const es = who5Sorted();
     box.append(h('h3', null, 'Seu bem-estar (WHO-5)'));
@@ -2447,21 +3639,22 @@ const WHO5 = {
 
   /* ───────── WHO-5 e fluxos de teste ───────── */
   let formSeq = 0;
-  function who5Form(onChange) {
+  /* cinco perguntas de 0 a 5, escore de 0 a 100 */
+  function segForm(c, onChange) {
     const id = 'w5f' + (++formSeq);
-    const vals = [null, null, null, null, null];
+    const vals = c.q.map(() => null);
     const form = h('form', { class: 'w5', onsubmit: e => e.preventDefault() });
-    form.append(h('p', { class: 'w5-legend' }, WHO5.intro + ' Marque de 0 (em nenhum momento) a 5 (todo o tempo).'));
+    form.append(h('p', { class: 'w5-legend' }, c.intro));
     const scoreEl = h('p', { class: 'small-t muted', style: 'margin:0' }, 'Responda as cinco para ver o escore.');
-    WHO5.q.forEach((q, qi) => {
+    c.q.forEach((q, qi) => {
       const picked = h('div', { class: 'picked' });
       const seg = h('div', { class: 'seg' });
       for (let v = 0; v <= 5; v++) {
-        const inp = h('input', { type: 'radio', name: id + '-q' + qi, id: id + '-q' + qi + '-' + v, value: String(v), 'aria-label': v + ', ' + WHO5.op[v] });
-        inp.addEventListener('change', () => { vals[qi] = v; picked.textContent = WHO5.op[v]; update(); });
+        const inp = h('input', { type: 'radio', name: id + '-q' + qi, id: id + '-q' + qi + '-' + v, value: String(v), 'aria-label': v + ', ' + c.op[v] });
+        inp.addEventListener('change', () => { vals[qi] = v; picked.textContent = c.op[v]; update(); });
         seg.append(h('label', { for: inp.id }, inp, h('span', null, String(v))));
       }
-      form.append(h('fieldset', null, h('legend', null, (qi + 1) + '. ' + q), seg, h('div', { class: 'ends' }, h('span', null, 'nenhum momento'), h('span', null, 'todo o tempo')), picked));
+      form.append(h('fieldset', null, h('legend', null, (qi + 1) + '. ' + q), seg, h('div', { class: 'ends' }, h('span', null, c.ends[0]), h('span', null, c.ends[1])), picked));
     });
     function update() {
       if (vals.every(v => v != null)) { const s = vals.reduce((a, b) => a + b, 0) * 4; scoreEl.textContent = 'Escore: ' + s + ' de 100.'; onChange(s); }
@@ -2470,6 +3663,7 @@ const WHO5 = {
     form.append(scoreEl);
     return form;
   }
+  const who5Form = onChange => segForm({ q: WHO5.q, op: WHO5.op, intro: WHO5.intro + ' Marque de 0 (em nenhum momento) a 5 (todo o tempo).', ends: ['nenhum momento', 'todo o tempo'] }, onChange);
   function openWho5(opt) {
     const M = $('#modal'); M.className = 'layer modal'; M.textContent = '';
     let score = null;
@@ -2483,6 +3677,7 @@ const WHO5 = {
   }
   function startFlow(pid) {
     const p = byId[pid];
+    if (p.r) { startRegua(p); return; }
     let weeks = p.w || 4, score = null;
     const M = $('#modal'); M.className = 'layer modal v-' + p.v; M.textContent = '';
     const out = h('output', { id: 'weeks-out', 'aria-live': 'polite' }, weeks + (weeks === 1 ? ' semana' : ' semanas'));
@@ -2503,12 +3698,14 @@ const WHO5 = {
     });
     M.append(inn); showLayer(M);
   }
-  function pickFlow() {
+  function pickFlow(qual) {
+    const bk = qual === 1 || qual === 2 ? qual : ui.bk, outro = bk === 1 ? 2 : 1;
     const M = $('#modal'); M.className = 'layer modal'; M.textContent = '';
-    const testable = P.filter(p => p.w > 0 && !activeFor(p.id));
+    const testable = P.filter(p => livroDe(p) === bk && p.w > 0 && !activeFor(p.id));
     const groups = ORDER.map(v => [v, testable.filter(p => p.v === v)]).filter(g => g[1].length);
-    const inn = h('div', { class: 'in' }, layerTop('NOVO TESTE', closeModal),
-      h('div', { class: 'sh-head' }, h('h2', { class: 'sh-title', id: 'md-title' }, 'O que você quer testar?'), h('p', { class: 'muted', style: 'margin:0' }, 'Uma prática por vez. Comece pelos pilares.')));
+    const inn = h('div', { class: 'in' }, layerTop('NOVO TESTE · ' + LIVROS[bk].pt.toUpperCase(), closeModal),
+      h('div', { class: 'sh-head' }, h('h2', { class: 'sh-title', id: 'md-title' }, 'O que você quer testar?'), h('p', { class: 'muted', style: 'margin:0' }, 'Uma prática por vez. Comece pelos pilares.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn small alt', type: 'button', onclick: () => pickFlow(outro) }, 'Ver as de “' + LIVROS[outro].pt + '”'))));
     groups.forEach(g => inn.append(sec(V[g[0]].la + ' · ' + V[g[0]].pt.toUpperCase(), h('div', { class: 'picker' }, g[1].map(p =>
       h('button', { type: 'button', class: 'v-' + p.v, onclick: () => startFlow(p.id) }, h('b', null, p.n), h('span', null, 'Janela de ' + p.w + (p.w === 1 ? ' semana' : ' semanas') + ' · ' + p.ok)))))));
     M.append(inn); showLayer(M);
@@ -2516,6 +3713,7 @@ const WHO5 = {
   function finishFlow(id) {
     const e = store.data.exps[id]; if (!e) return;
     const p = byId[e.p];
+    if (reguaDe(e) !== 'who5') { finishRegua(e, p); return; }
     const M = $('#modal'); M.className = 'layer modal v-' + p.v; M.textContent = '';
     let score = null;
     const fin = h('button', { class: 'btn vc', type: 'button', disabled: true }, 'Ver o resultado');
@@ -2537,6 +3735,311 @@ const WHO5 = {
       renderAll();
     });
     M.append(inn); showLayer(M);
+  }
+
+  /* ───────── réguas da mente ───────── */
+  const abertos = {};
+  function faixa(r, ms) {
+    const nome = REGUAS[r].n;
+    if (r === 'pvt') {
+      const v = ms.map(x => x.s), a = Math.floor((Math.min.apply(null, v) - 20) / 50) * 50, b = Math.ceil((Math.max.apply(null, v) + 20) / 50) * 50;
+      return { min: a, max: Math.max(b, a + 100), nome: nome };
+    }
+    if (r === 'ide') return { min: 0, max: Math.max(6, Math.ceil(Math.max.apply(null, ms.map(x => x.s)) / 2) * 2), nome: nome };
+    return { min: 0, max: 100, nome: nome };
+  }
+  function apagaUltima(r) {
+    const ms = medidas(r), i = store.data.med.indexOf(ms[ms.length - 1]);
+    if (i < 0) return;
+    store.data.med.splice(i, 1); store.saveMed(); renderAll();
+  }
+  function renderReguas() {
+    const box = $('#regua-panel'); box.textContent = '';
+    if (ui.bk !== 2) return;
+    box.append(h('h3', null, 'Suas réguas'), h('p', { class: 'muted', style: 'margin:0 0 8px' }, 'Cada competência tem a sua. Meça uma vez por semana a do seu teste; as outras podem esperar.'));
+    ['mem', 'pvt', 'sab', 'aot', 'ide'].forEach(r => {
+      const R = REGUAS[r], ms = medidas(r), last = ms[ms.length - 1];
+      const row = h('div', { class: 'rg' },
+        h('div', { class: 't' }, h('b', null, R.n), h('span', null, last ? fmtS(r, last.s) + ' em ' + fmtDate(last.d) : R.o + ' · ' + R.tempo)),
+        h('button', { class: 'btn small alt', type: 'button', 'aria-label': 'Medir: ' + R.n, onclick: () => openMedida(r, { title: R.n, onDone: (s, x) => { addMed(r, s, '', x); renderAll(); toast('Medida salva: ' + fmtS(r, s) + '.'); } }) }, 'Medir'));
+      if (ms.length) {
+        const d = h('details', { open: !!abertos[r] }, h('summary', null, ms.length === 1 ? '1 medida' : ms.length + ' medidas'), chart(ms.slice(-12), faixa(r, ms.slice(-12))),
+          h('div', { class: 'row' }, twoStep('Apagar a última', 'Confirmar', () => apagaUltima(r))));
+        d.addEventListener('toggle', () => { abertos[r] = d.open; });
+        row.append(d);
+      }
+      box.append(row);
+    });
+  }
+
+  /* ───────── previsões ───────── */
+  const maisDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
+  function rascunho() { return { q: $('#pv-q').value, p: $('#pv-p').value, t: $('#pv-t').value }; }
+  function usaRascunho(r) {
+    if (r.q) $('#pv-q').value = String(r.q);
+    if (r.p) { $('#pv-p').value = r.p; $('#pv-out').textContent = $('#pv-p').value + '%'; }
+    if (r.t) $('#pv-t').value = r.t;
+  }
+  function initPrev() {
+    const q = $('#pv-q'), p = $('#pv-p'), t = $('#pv-t'), out = $('#pv-out');
+    t.value = maisDias(7); t.min = todayStr();
+    p.addEventListener('input', () => { out.textContent = p.value + '%'; });
+    $('#prev-form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const txt = q.value.trim();
+      if (!txt) { toast('Escreva o que vai acontecer.'); q.focus(); return; }
+      if (!t.value) { toast('Escolha a data em que a resposta sai.'); t.focus(); return; }
+      store.data.prev.push({ id: 'p' + Date.now().toString(36), q: txt, p: Number(p.value), m: todayStr(), t: t.value, r: null, f: null });
+      store.savePrev();
+      q.value = ''; p.value = '50'; out.textContent = '50%'; t.value = maisDias(7);
+      renderAll();
+      toast('Previsão registrada.');
+    });
+  }
+  function marcaPrev(id, v) {
+    const x = store.data.prev.find(y => y.id === id); if (!x) return;
+    x.r = v; x.f = v == null ? null : todayStr();
+    store.savePrev(); renderAll();
+    if (v != null) toast('Brier desta previsão: ' + fmtS('brier', Math.pow(x.p / 100 - v, 2)) + '.');
+  }
+  function apagaPrev(id) {
+    const i = store.data.prev.findIndex(y => y.id === id); if (i < 0) return;
+    store.data.prev.splice(i, 1); store.savePrev(); renderAll();
+  }
+  function calibra(l) {
+    return [[0, 20], [21, 40], [41, 60], [61, 80], [81, 100]].map(f => {
+      const d = l.filter(x => x.p >= f[0] && x.p <= f[1]);
+      return { f: f, n: d.length, sim: d.filter(x => x.r === 1).length };
+    }).filter(x => x.n);
+  }
+  function renderPrev() {
+    if (ui.bk !== 2) return;
+    const pl = $('#prev-placar'), li = $('#prev-lista'), hoje = todayStr();
+    pl.textContent = ''; li.textContent = '';
+    const feitas = store.data.prev.filter(resolvida).sort((a, b) => ((a.f || '') < (b.f || '') ? 1 : -1));
+    const abertas = store.data.prev.filter(x => !resolvida(x)).sort((a, b) => (a.t < b.t ? -1 : 1));
+    const b = brierDe(feitas);
+    if (b == null) pl.append(h('p', { class: 'muted', style: 'margin:0 0 10px' }, 'Escreva algo que se decide com data marcada e dê uma chance em porcentagem. Depois, conte o que houve.'));
+    else pl.append(h('div', { class: 'score' }, h('span', { class: 'big' }, fmtS('brier', b)), h('span', { class: 'of' }, 'escore de Brier · ' + feitas.length + (feitas.length === 1 ? ' resolvida' : ' resolvidas'))),
+      h('p', { class: 'small-t muted', style: 'margin:4px 0 12px' }, '0 é perfeito; chutar 50% em tudo dá 0,25.' + (feitas.length < 20 ? ' Com menos de 20, o número ainda balança muito.' : '')));
+    abertas.forEach(x => li.append(h('div', { class: 'pv' }, h('p', { class: 'pvq' }, x.q),
+      h('span', { class: 'small-t muted' }, h('b', null, x.p + '%'), x.t < hoje ? ' · venceu em ' : ' · até ', fmtDate(x.t)),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn small alt', type: 'button', onclick: () => marcaPrev(x.id, 1) }, 'Aconteceu'),
+        h('button', { class: 'btn small alt', type: 'button', onclick: () => marcaPrev(x.id, 0) }, 'Não aconteceu'),
+        twoStep('Apagar', 'Confirmar', () => apagaPrev(x.id))))));
+    if (feitas.length) {
+      const d = h('details', { class: 'pvd', open: !!abertos.prev }, h('summary', null, 'Resolvidas e calibração'));
+      d.addEventListener('toggle', () => { abertos.prev = d.open; });
+      if (feitas.length >= 10) d.append(h('ul', { class: 'calib' }, calibra(feitas).map(c => h('li', null, 'Quando você disse ' + c.f[0] + ' a ' + c.f[1] + '%, aconteceu ', h('b', null, c.sim + ' de ' + c.n), '.'))));
+      else d.append(h('p', { class: 'small-t muted' }, 'A calibração aparece a partir de 10 resolvidas.'));
+      feitas.slice(0, 15).forEach(x => d.append(h('div', { class: 'pv' }, h('p', { class: 'pvq' }, x.q),
+        h('span', { class: 'small-t muted' }, h('b', null, x.p + '%'), x.r === 1 ? ' · aconteceu' : ' · não aconteceu', ' · Brier ' + fmtS('brier', Math.pow(x.p / 100 - x.r, 2))),
+        h('div', { class: 'row' }, h('button', { class: 'btn small alt', type: 'button', onclick: () => marcaPrev(x.id, null) }, 'Reabrir')))));
+      li.append(d);
+    }
+  }
+  function irPrevisoes() {
+    closeModal(); closeSheet();
+    if (ui.bk !== 2) { ui.bk = 2; saveUi(); renderParte(); }
+    goTab('testar');
+    $('#prev-panel').scrollIntoView();
+    try { $('#pv-q').focus({ preventScroll: true }); } catch (e) { $('#pv-q').focus(); }
+  }
+
+  /* ───────── medidas ───────── */
+  function openMedida(r, opt) { ({ pvt: openPvt, mem: openMem, aot: openAot, sab: openSab, ide: openIde })[r](opt); }
+  function janela(r, opt, corpo) {
+    const R = REGUAS[r], M = $('#modal');
+    if (limpaModal) { const f = limpaModal; limpaModal = null; f(); }
+    M.className = 'layer modal'; M.textContent = '';
+    M.append(h('div', { class: 'in' }, layerTop('RÉGUA · ' + R.n.toUpperCase(), closeModal),
+      h('div', { class: 'sh-head' }, h('h2', { class: 'sh-title', id: 'md-title' }, opt.title), opt.sub ? h('p', { class: 'muted', style: 'margin:0' }, opt.sub) : null, h('p', { style: 'margin:6px 0 0' }, R.como)),
+      corpo,
+      h('p', { class: 'small-t muted', style: 'margin:22px 0 4px' }, R.nota), h('p', { class: 'srcline', style: 'margin:0' }, 'Fonte: ', srcLinks(R.src))));
+    showLayer(M);
+  }
+  function openMem(opt) {
+    const a = h('input', { id: 'mem-t', type: 'number', inputmode: 'numeric', min: '1', max: '500' });
+    const b = h('input', { id: 'mem-c', type: 'number', inputmode: 'numeric', min: '0', max: '500' });
+    const vazio = 'Preencha os dois para ver a porcentagem.';
+    const out = h('p', { class: 'small-t muted', 'aria-live': 'polite', style: 'margin:0' }, vazio);
+    const save = h('button', { class: 'btn', type: 'button', disabled: true }, 'Salvar');
+    let s = null, t = 0;
+    const up = () => {
+      t = parseInt(a.value, 10); const c = parseInt(b.value, 10), ok = t >= 1 && c >= 0 && c <= t;
+      s = ok ? Math.round(c / t * 100) : null; save.disabled = !ok;
+      out.textContent = ok ? 'Acertos: ' + s + '%.' + (t < 5 ? ' Com menos de 5 perguntas, o número diz pouco.' : '') : c > t ? 'Os acertos não podem passar do total.' : vazio;
+    };
+    a.addEventListener('input', up); b.addEventListener('input', up);
+    save.addEventListener('click', () => { if (s == null) return; closeModal(); opt.onDone(s, { n: t }); });
+    janela('mem', opt, h('div', { class: 'campos' }, h('label', { for: 'mem-t' }, 'Perguntas respondidas sem olhar'), a, h('label', { for: 'mem-c' }, 'Quantas você acertou'), b, out, h('div', { class: 'row' }, save)));
+  }
+  function openSab(opt) {
+    let s = null;
+    const save = h('button', { class: 'btn', type: 'button', disabled: true }, 'Salvar');
+    save.addEventListener('click', () => { if (s == null) return; closeModal(); opt.onDone(s); });
+    janela('sab', opt, h('div', { style: 'margin-top:14px' }, segForm({ q: SABIO.q, op: SABIO.op, intro: 'Marque de 0 (nada) a 5 (totalmente).', ends: ['nada', 'totalmente'] }, v => { s = v; save.disabled = v == null; }), h('div', { class: 'row', style: 'margin-top:12px' }, save)));
+  }
+  function openAot(opt) {
+    const vals = AOT.map(() => null); let s = null;
+    const save = h('button', { class: 'btn', type: 'button', disabled: true }, 'Salvar');
+    const out = h('p', { class: 'small-t muted', 'aria-live': 'polite', style: 'margin:0 0 10px' }, 'Responda as oito para ver a pontuação.');
+    const form = h('form', { class: 'w5 aot', style: 'margin-top:14px', onsubmit: e => e.preventDefault() });
+    AOT.forEach((it, i) => {
+      const v = h('output', { for: 'aot-' + i }, '—');
+      const rg = h('input', { type: 'range', min: '0', max: '100', step: '1', value: '50', id: 'aot-' + i, class: 'cru', 'aria-label': it.q });
+      const toca = () => {
+        vals[i] = Number(rg.value); v.textContent = rg.value; rg.classList.remove('cru');
+        const falta = vals.filter(x => x == null).length;
+        s = falta ? null : Math.round(media(vals.map((x, k) => (AOT[k].inv ? 100 - x : x)))); save.disabled = falta > 0;
+        out.textContent = falta ? 'Faltam ' + falta + '.' : 'Pontuação: ' + s + ' de 100.';
+      };
+      ['input', 'change', 'pointerup'].forEach(ev => rg.addEventListener(ev, toca));
+      form.append(h('fieldset', null, h('legend', null, (i + 1) + '. ' + it.q + '.'), rg, h('div', { class: 'ends' }, h('span', null, 'discordo totalmente'), v, h('span', null, 'concordo totalmente'))));
+    });
+    save.addEventListener('click', () => { if (s == null) return; closeModal(); opt.onDone(s); });
+    form.append(out, h('div', { class: 'row' }, save));
+    janela('aot', opt, form);
+  }
+  function openIde(opt) {
+    const obj = OBJETOS[medidas('ide').length % OBJETOS.length];
+    const corpo = h('div', { class: 'ide' }); let timer = null, feito = false;
+    const ta = h('textarea', { id: 'ide-t', 'aria-label': 'Um uso por linha', placeholder: 'Um uso por linha' });
+    function marca() {
+      if (feito) return; feito = true;
+      clearInterval(timer); corpo.textContent = '';
+      const l = ta.value.split('\n').map(x => x.trim()).filter(Boolean); let n = 0;
+      if (!l.length) { corpo.append(h('p', null, 'Nenhum uso escrito. Feche e tente de novo quando puder.')); return; }
+      const out = h('p', { class: 'small-t muted', 'aria-live': 'polite', style: 'margin:0' }, 'Boas: 0 de ' + l.length + '.');
+      const save = h('button', { class: 'btn', type: 'button' }, 'Salvar');
+      save.addEventListener('click', () => { closeModal(); opt.onDone(n, { n: l.length, o: obj }); });
+      corpo.append(h('p', null, 'Marque só os usos originais e que funcionariam de verdade. Melhor ainda: passe o celular para outra pessoa marcar.'),
+        h('div', { class: 'ideias' }, l.map((x, i) => {
+          const c = h('input', { type: 'checkbox', id: 'ide-' + i });
+          c.addEventListener('change', () => { n += c.checked ? 1 : -1; out.textContent = 'Boas: ' + n + ' de ' + l.length + '.'; });
+          return h('label', { for: 'ide-' + i }, c, h('span', null, x));
+        })), out, h('div', { class: 'row' }, save));
+    }
+    function escreve() {
+      const rel = h('p', { class: 'rel2', role: 'timer' }, '2:00'), fim = Date.now() + 120000;
+      corpo.textContent = '';
+      corpo.append(h('p', { class: 'obj' }, obj), rel, ta, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn small alt', type: 'button', onclick: marca }, 'Terminei antes')));
+      ta.focus();
+      timer = setInterval(() => { const r = Math.max(0, Math.ceil((fim - Date.now()) / 1000)); rel.textContent = Math.floor(r / 60) + ':' + pad(r % 60); if (!r) marca(); }, 250);
+    }
+    corpo.append(h('p', { class: 'muted', style: 'margin:0' }, 'O objeto de hoje:'), h('p', { class: 'obj' }, obj), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: escreve }, 'Começar os 2 minutos')));
+    janela('ide', opt, corpo);
+    limpaModal = () => { clearInterval(timer); feito = true; };
+  }
+  const PVT_MS = 180000;
+  function openPvt(opt) {
+    const rot = h('span', null, 'Toque para começar');
+    const area = h('button', { class: 'pvt', type: 'button' }, rot);
+    const fio = h('i', { style: 'width:0%' }), res = h('div', { 'aria-live': 'polite' });
+    const rts = []; let est = 'pronto', t0 = 0, ini = 0, tm = null, raf = 0, falsos = 0;
+    const mostra = (txt, on) => { rot.textContent = txt; area.className = 'pvt' + (on ? ' on' : ''); };
+    function para() { clearTimeout(tm); cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', sumiu); est = 'fim'; }
+    function sumiu() { if (document.hidden) { para(); mostra('Teste interrompido: a tela saiu do app. Feche e comece de novo.'); } }
+    function espera() {
+      const ja = performance.now() - ini;
+      fio.style.width = Math.min(100, ja / PVT_MS * 100).toFixed(1) + '%';
+      if (ja >= PVT_MS) { fim(); return; }
+      est = 'espera'; mostra('');
+      tm = setTimeout(estimulo, 1000 + Math.random() * 3000);
+    }
+    function estimulo() {
+      est = 'on'; t0 = 0; mostra('0', true);
+      raf = requestAnimationFrame(() => { t0 = performance.now(); conta(); });
+      tm = setTimeout(() => { cancelAnimationFrame(raf); rts.push(10000); est = 'folga'; mostra('Passou esse'); tm = setTimeout(espera, 800); }, 10000);
+    }
+    function conta() { if (est !== 'on') return; rot.textContent = String(Math.round(performance.now() - t0)); raf = requestAnimationFrame(conta); }
+    function toque(ev) {
+      ev.preventDefault();
+      const agora = performance.now();
+      if (est === 'pronto') { ini = agora; document.addEventListener('visibilitychange', sumiu); espera(); }
+      else if (est === 'espera') { falsos++; clearTimeout(tm); est = 'folga'; mostra('Cedo demais'); tm = setTimeout(espera, 800); }
+      else if (est === 'on') {
+        const rt = t0 ? agora - t0 : 0;
+        clearTimeout(tm); cancelAnimationFrame(raf); est = 'folga';
+        if (rt < 100) { falsos++; mostra('Cedo demais'); } else { rts.push(rt); mostra(Math.round(rt) + ' ms'); }
+        tm = setTimeout(espera, 800);
+      }
+    }
+    function fim() {
+      para(); mostra('Fim'); area.disabled = true; fio.style.width = '100%';
+      if (rts.length < 10) { res.append(h('p', null, 'Poucas respostas válidas. Feche e tente de novo com calma.')); return; }
+      /* média da velocidade (1/tempo), pouco sensível a uma resposta muito lenta */
+      const s = Math.round(rts.length / rts.reduce((a, r) => a + 1 / r, 0)), lap = rts.filter(r => r > 355).length;
+      const save = h('button', { class: 'btn', type: 'button' }, 'Salvar');
+      save.addEventListener('click', () => { closeModal(); opt.onDone(s, { n: rts.length, l: lap, f: falsos }); });
+      res.append(h('div', { class: 'score', style: 'margin-top:12px' }, h('span', { class: 'big' }, s + ' ms'), h('span', { class: 'of' }, 'tempo de reação típico')),
+        h('p', { class: 'small-t muted', style: 'margin:4px 0 12px' }, 'Lapsos: ' + lap + ' de ' + rts.length + '. Toques antes da hora: ' + falsos + '.' + (falsos > 5 ? ' Foram muitos; o resultado fica menos confiável.' : '')), h('div', { class: 'row' }, save));
+      save.scrollIntoView({ block: 'nearest' });
+    }
+    area.addEventListener('pointerdown', toque);
+    area.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) toque(e); });
+    janela('pvt', opt, h('div', { style: 'margin-top:14px' }, h('div', { class: 'bar' }, fio), area, res));
+    limpaModal = para;
+  }
+
+  /* ───────── testes com régua própria ───────── */
+  function startRegua(p) {
+    const r = p.r, R = REGUAS[r], brier = r === 'brier';
+    let weeks = p.w;
+    const M = $('#modal'); M.className = 'layer modal v-' + p.v; M.textContent = '';
+    const txt = n => n + (n === 1 ? ' semana' : ' semanas');
+    const out = h('output', { id: 'weeks-out', 'aria-live': 'polite' }, txt(weeks));
+    const setW = n => { weeks = Math.max(1, Math.min(16, n)); out.textContent = txt(weeks); };
+    const comeca = (s, x) => {
+      createExp(p.id, weeks, s, x);
+      closeModal(); closeSheet();
+      if (ui.bk !== 2) { ui.bk = 2; saveUi(); renderParte(); }
+      goTab('testar'); renderStrip();
+      toast(brier ? 'Teste iniciado. Registre a primeira previsão.' : 'Teste iniciado. Marque “Fiz hoje” nos dias em que praticar.');
+    };
+    const rec = brier ? [] : medidas(r).filter(x => daysBetween(localDay(x.d), todayStr()) <= 21).slice(-2);
+    const bt = h('button', { class: 'btn vc', type: 'button' }, brier ? 'Começar o teste' : 'Medir e começar');
+    bt.addEventListener('click', () => { if (brier) comeca(null); else openMedida(r, { title: 'Linha de base', sub: p.n, onDone: comeca }); });
+    M.append(h('div', { class: 'in' }, layerTop('NOVO TESTE', closeModal),
+      h('div', { class: 'sh-head' }, seals(p), h('h2', { class: 'sh-title', id: 'md-title' }, p.n), h('p', { class: 'muted', style: 'margin:0' }, 'Funcionou se: ' + p.ok)),
+      sec('DURAÇÃO', h('div', { class: 'row' },
+        h('div', { class: 'stepper' }, h('button', { type: 'button', 'aria-label': 'Uma semana a menos', onclick: () => setW(weeks - 1) }, '−'), out, h('button', { type: 'button', 'aria-label': 'Uma semana a mais', onclick: () => setW(weeks + 1) }, '+')),
+        h('span', { class: 'small-t muted' }, 'Sugestão: ' + txt(p.w)))),
+      sec('LINHA DE BASE · ' + R.n.toUpperCase(), h('p', null, R.base),
+        brier ? null : h('p', { class: 'muted' }, rec.length ? 'Você já mediu nas últimas 3 semanas (' + rec.map(x => fmtS(r, x.s)).join(' e ') + '). A linha de base será a média com a medida de agora.' : 'A primeira medida costuma sair pior só por falta de costume. Se puder, faça 2 ou 3 antes, em dias diferentes; o app usa a média.')),
+      h('div', { class: 'row', style: 'margin-top:12px' }, bt)));
+    showLayer(M);
+  }
+  function finishRegua(e, p) {
+    const r = reguaDe(e), M = $('#modal');
+    const abre = (crumb, kids) => {
+      M.className = 'layer modal v-' + p.v; M.textContent = '';
+      M.append(h('div', { class: 'in' }, layerTop(crumb, closeModal), h('div', { class: 'sh-head' }, seals(p), h('h2', { class: 'sh-title', id: 'md-title' }, p.n)), kids));
+      showLayer(M);
+    };
+    const mostra = () => {
+      renderAll();
+      abre('RESULTADO', [h('div', { class: 'result', style: 'margin-top:16px' }, resultParts(e)),
+        h('p', { class: 'small-t muted' }, 'Expectativa e costume com a régua inflam o ganho; semana atípica distorce a medida.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: closeModal }, 'Fechar'))]);
+    };
+    if (r === 'brier') {
+      const b = brierTeste(e);
+      if (!b.ok) {
+        abre('FALTA VOLUME', [h('p', { style: 'margin-top:14px' }, 'Para comparar, são precisas pelo menos 5 previsões resolvidas em cada ponta do teste. Você tem ' + b.na + ' nos primeiros ' + b.jan + ' dias e ' + b.nb + ' nos últimos ' + b.jan + '.'),
+          h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: irPrevisoes }, 'Ir para as previsões'), twoStep('Encerrar sem resultado', 'Confirmar', () => { closeModal(); abandon(e.id); }))]);
+        return;
+      }
+      e.base = { d: e.start, s: b.a, n: b.na }; e.end = { d: nowIso(), s: b.b, n: b.nb }; e.status = 'concluido';
+      store.saveExp(e); mostra(); return;
+    }
+    openMedida(r, { title: 'Medida final', sub: p.n, onDone: (s, x) => {
+      const meio = Math.floor(daysBetween(e.start, todayStr()) / 2);
+      const ult = e.checks.filter(c => daysBetween(e.start, localDay(c.d)) >= meio).slice(-2).map(c => c.s).concat([s]);
+      e.end = { d: nowIso(), s: media(ult), n: ult.length, u: s }; e.status = 'concluido';
+      store.saveExp(e); addMed(r, s, 'fim:' + e.id, x); mostra();
+    } });
   }
 
   /* ───────── navegação ───────── */
@@ -2563,16 +4066,30 @@ const WHO5 = {
   }
 
   /* ───────── início ───────── */
-  renderStamp(); renderToday(); renderChips(); renderGroups(); renderKits(); renderMyths(); renderGuia(); renderTabbar();
-  $('#new-test').addEventListener('click', pickFlow);
+  renderTabbar(); initPrev();
+  $('#new-test').addEventListener('click', () => pickFlow());
   $('#btn-export').addEventListener('click', doExport);
   $('#btn-import').addEventListener('click', () => showIO('import'));
   $('#btn-offline').addEventListener('click', doOffline);
   const hash = (location.hash || '').slice(1);
-  if (TABS.some(t => t[0] === hash)) goTab(hash);
-  else if (hash.indexOf('p-') === 0 && byId[hash.slice(2)]) { goTab('praticas'); openSheet(hash.slice(2)); }
-  else goTab('praticas');
-  store.init(renderAll);
+  const alvo = hash.indexOf('p-') === 0 ? byId[hash.slice(2)] : null;
+  if (hash === 'mente' || alvo) { ui.bk = alvo ? livroDe(alvo) : 2; saveUi(); }
+  /* volta à mesma aba e ao rascunho quando uma versão nova da página recarrega */
+  let ligado = false;
+  function liga(d) {
+    if (ligado) return; ligado = true;
+    d = d || {};
+    if (d.bk === 1 || d.bk === 2) ui.bk = d.bk;
+    if (d.rasc) usaRascunho(d.rasc);
+    renderParte();
+    const aba = TABS.some(t => t[0] === d.tab) ? d.tab : TABS.some(t => t[0] === hash) ? hash : 'praticas';
+    goTab(aba);
+    if (alvo && !d.tab) openSheet(alvo.id);
+    store.init(renderAll);
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ tab: ui.tab, bk: ui.bk, rasc: rascunho() }));
+  if (hot && typeof hot.ready === 'function') { hot.ready(liga); setTimeout(() => liga(hot.data), 1500); } else liga(hot && hot.data);
 })();
 
 </script>
