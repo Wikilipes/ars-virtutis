@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ars Virtutis</title>
-<meta name="description" content="Práticas para viver bem e pensar melhor, com selo de força da evidência, dose, janela de teste e fontes.">
+<meta name="description" content="Práticas para viver bem e pensar melhor, com selo de força da evidência, dose, janela de teste e fontes. Com o Termood, termômetro de humor que sugere o que fazer na hora.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10141b">
 <link rel="icon" href="icon-192.png">
@@ -363,12 +363,186 @@ input[type="range"] { width: 100%; height: 34px; margin: 0; accent-color: var(--
 .ideias span { overflow-wrap: anywhere; }
 #prev-panel + .block { margin-top: 26px; }
 #sh-mente { scroll-margin-top: 76px; }
+
+/* ───────── Termood: três salas de terma ───────── */
+.q-quente { --sala: #a3322b; --alto: #b3251a; --baixo: #8f5a2b; }   /* vermelho pompeiano; morno puxa para a terracota */
+.q-amena { --sala: #8a5d0e; --alto: #946200; --baixo: #6d6a34; }    /* ocre */
+.q-fria { --sala: #2557a0; --alto: #10316f; --baixo: #3d6c8f; }     /* azul egípcio; gelado escurece */
+.tm-mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 12px; padding-block: 6px 16px; }
+.tm-mast .tagline { grid-column: 1; }
+.tm-vistas { grid-column: 2; grid-row: 1 / 3; align-self: end; }
+.tm-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.tm-seg button { min-height: 40px; padding: 4px 3px; border: 0; border-radius: 7px; background: none; color: var(--ink-2); font-size: 14px; font-weight: 500; cursor: pointer; }
+.tm-vistas button { padding-inline: 14px; }
+.tm-seg [aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: 0 0 0 1px var(--line); }
+
+.arcada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; align-items: stretch; border-bottom: 7px solid var(--panel-2); }
+.sala { position: relative; display: grid; align-content: start; padding: 20px 0 22px; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--sala); color: #fdfaf3; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .17); }
+.sala > svg { width: 26px; height: 26px; margin: 0 auto 4px; }
+.sala h3 { margin: 0; text-align: center; font: 600 10.5px/1.2 var(--f-display); letter-spacing: .05em; }
+.sala h3 span { display: block; margin: 1px 0 7px; font: italic 500 16px/1.1 var(--f-serif); letter-spacing: 0; }
+.sala button { min-height: 44px; padding: 3px 2px; border: 0; border-top: 1px solid rgba(255, 255, 255, .17); background: none; color: inherit; font: 600 17px/1.05 var(--f-serif); cursor: pointer; }
+.sala button:hover { background: rgba(255, 255, 255, .1); }
+.sala button:active { background: rgba(255, 255, 255, .22); }
+.sala button.sei { font-style: italic; font-weight: 500; }
+.sala p { margin: 0; padding: 12px 4px 10px; border-top: 1px solid rgba(255, 255, 255, .17); text-align: center; font: italic 500 16px/1.2 var(--f-serif); }
+.sala :focus-visible { outline: 2px solid #fdfaf3; outline-offset: -4px; }
+.sala::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15px; background: #fdfaf3; opacity: .42; --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Cpath d='M0 15V11.6C7 11.6 5.4 2 13.6 2c5 0 7 3.6 5.6 6.6-1 2.100-4 2.300-4.800.400-.5-1.300.5-2.600 1.800-2.200-1.500-2.100-5.200-.9-5.300 2.100-.1 2.700 2.800 4.600 6.400 3.900C21.600 12 23 11.600 26 11.600V15z'/%3E%3C/svg%3E"); -webkit-mask: var(--onda) repeat-x 50% 100%; mask: var(--onda) repeat-x 50% 100%; }
+
+.campo { position: relative; margin: -18px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 12px max(16px, env(safe-area-inset-left, 0px)) 30px; background: var(--sala); background: color-mix(in oklab, var(--alto) calc(var(--q, 60) * 1%), var(--baixo)); color: #fdfaf3; transition: background-color .25s; }
+.campo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 15px; background: var(--bg); --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Cpath d='M0 15V11.6C7 11.6 5.4 2 13.6 2c5 0 7 3.6 5.6 6.6-1 2.100-4 2.300-4.800.400-.5-1.300.5-2.600 1.800-2.200-1.500-2.100-5.200-.9-5.300 2.100-.1 2.700 2.800 4.600 6.400 3.900C21.600 12 23 11.600 26 11.600V15z'/%3E%3C/svg%3E"); -webkit-mask: var(--onda) repeat-x 50% 100%; mask: var(--onda) repeat-x 50% 100%; }
+@media (min-width: 720px) { .campo { border-radius: 14px 14px 0 0; margin-top: 0; } }
+.campo :focus-visible { outline-color: #fdfaf3; }
+.campo-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.campo-topo button { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin-left: -8px; padding: 4px 10px 4px 6px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.campo-topo svg { width: 20px; height: 20px; }
+.campo-topo span { font: 600 11.5px/1 var(--f-display); letter-spacing: .14em; }
+.campo-meio { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+.campo h2 { margin: 0; font: 600 clamp(34px, 11.4vw, 46px)/1 var(--f-serif); overflow-wrap: anywhere; }
+.campo h2 small { display: block; margin-top: 4px; font: italic 500 20px/1.1 var(--f-serif); }
+.campo .fr { margin: 8px 0 2px; font: italic 500 18px/1.25 var(--f-serif); min-height: 2.5em; }
+.nicho { display: grid; align-content: end; justify-items: center; width: 88px; height: 106px; padding-bottom: 9px; border-radius: 44px 44px 0 0; background: rgba(0, 0, 0, .2); }
+.nicho b { font: 600 60px/.95 var(--f-serif); font-variant-numeric: lining-nums tabular-nums; }
+.nicho span { font-size: 13px; }
+
+.termo { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; }
+.termo > i { width: 32px; height: 32px; border-radius: 50%; background: #fdfaf3; }
+.termo-tubo { position: relative; margin-left: -8px; }
+.termo input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 46px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.termo input::-webkit-slider-runnable-track { height: 15px; border-radius: 0 99px 99px 0; background: linear-gradient(90deg, #fdfaf3 var(--p, 50%), rgba(255, 255, 255, .28) var(--p, 50%)); }
+.termo input::-moz-range-track { height: 15px; border-radius: 0 99px 99px 0; background: linear-gradient(90deg, #fdfaf3 var(--p, 50%), rgba(255, 255, 255, .28) var(--p, 50%)); }
+.termo input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -8.5px; border: 5px solid #fdfaf3; border-radius: 50%; background: var(--sala); box-shadow: 0 2px 8px rgba(0, 0, 0, .28); }
+.termo input::-moz-range-thumb { width: 22px; height: 22px; border: 5px solid #fdfaf3; border-radius: 50%; background: var(--sala); box-shadow: 0 2px 8px rgba(0, 0, 0, .28); }
+.graus { position: relative; height: 18px; margin: -4px 0 0 24px; font-size: 13px; font-variant-numeric: lining-nums tabular-nums; }
+.graus span { position: absolute; transform: translateX(-50%); opacity: .82; }
+.graus .antes { top: -52px; opacity: 1; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.graus .antes::after { content: ""; display: block; width: 2px; height: 10px; margin: 1px auto 0; background: currentColor; }
+
+.tm-q { display: grid; gap: 6px; margin-top: 14px; }
+.tm-q > span { font-size: 14.5px; font-weight: 600; }
+.tm-q.em-linha { grid-template-columns: minmax(0, 1fr) 148px; align-items: center; gap: 10px; margin-top: 10px; }
+#v-termood, #modal { font-variant-numeric: lining-nums; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tm-chips .chip { min-height: 36px; padding: 5px 11px; }
+.tm-nota { margin: 2px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+.tm-nota + .tm-nota { margin-top: 6px; }
+.tm-hero { display: grid; gap: 10px; margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.tm-hero .topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.tm-hero.junto { justify-items: center; text-align: center; }
+.tm-hero.junto > * { width: 100%; }
+.tm-hero.junto details { text-align: left; }
+.tm-hero h3 { margin: 0; font: 600 27px/1.12 var(--f-serif); text-wrap: balance; }
+.tm-passos { margin: 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 8px; }
+.tm-passos li { counter-increment: p; display: grid; grid-template-columns: 26px minmax(0, 1fr); font-size: 16.5px; line-height: 1.38; }
+.tm-passos li::before { content: counter(p, upper-roman); font: 600 13px/1.75 var(--f-display); color: var(--vc, var(--ink-2)); }
+.tm-hero details p { margin: 0 0 8px; font-size: 15px; }
+.tm-hero summary { padding-block: 4px; }
+.tm-eu { margin: 0; font-size: 15px; font-weight: 600; }
+.tm-ida { background: var(--sala); border-color: var(--sala); color: #fdfaf3; }
+.tm-hero .row .btn { flex: 1 1 auto; }
+.link { padding: 8px 2px; border: 0; background: none; color: var(--accent); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tm-alt { margin-top: 18px; }
+.tm-alt h4, .tm-sub { margin: 0 0 4px; font: 600 12px/1.2 var(--f-display); letter-spacing: .16em; color: var(--ink-2); }
+.tm-alt button { display: grid; grid-template-columns: 58px minmax(0, 1fr) 18px; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 6px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+.tm-alt button span:first-child { font-size: 14px; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.tm-alt button b { font: 600 18px/1.2 var(--f-serif); }
+.tm-alt button svg { width: 17px; height: 17px; color: var(--vc, var(--ink-2)); }
+.tm-grave { display: grid; gap: 10px; margin-top: 16px; padding: 14px; border: 1px solid var(--cave); border-radius: var(--r); background: var(--cave-t); }
+.tm-grave p { margin: 0; font-size: 16px; }
+.tm-grave .btn { flex: 1 1 130px; border-color: var(--cave); background: var(--cave); color: var(--panel); }
+.tm-pe { margin-top: 20px; text-align: center; }
+.tm-como { margin-top: 26px; border-top: 1px solid var(--line); }
+.tm-como summary { padding-block: 14px; font-size: 16px; font-weight: 600; }
+.tm-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 11px 12px 11px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.tm-linha b { display: block; font: 600 17px/1.2 var(--f-serif); }
+.tm-linha span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+.tm-linha .btn { white-space: nowrap; }
+.tm-campo { width: 100%; min-height: 46px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); font: 16px/1.35 var(--f-sans); }
+
+/* sala cheia: respirar, esperar, escrever, medir de novo */
+.tm-cheia { background: var(--sala); color: #fdfaf3; }
+.tm-cheia .layer-top { background: var(--sala); border-color: rgba(255, 255, 255, .22); }
+.tm-cheia .layer-top .crumb { color: inherit; }
+.tm-cheia .btn.alt { border-color: rgba(255, 255, 255, .45); color: inherit; }
+.tm-cheia .btn:not(.alt) { background: #fdfaf3; border-color: #fdfaf3; color: #1a2130; }
+.tm-cheia .link { color: inherit; }
+.tm-cheia :focus-visible { outline-color: #fdfaf3; }
+.tm-cheia .sh-title { font-size: 32px; }
+.tm-cheia .tm-passos li::before { color: inherit; }
+.tm-cheia .chip { background: rgba(0, 0, 0, .16); border-color: rgba(255, 255, 255, .35); color: inherit; }
+.tm-cheia .chip[aria-pressed="true"] { background: #fdfaf3; border-color: #fdfaf3; color: #1a2130; }
+.tm-cheia .tm-seg { background: rgba(0, 0, 0, .18); border-color: transparent; }
+.tm-cheia .tm-seg button { color: inherit; }
+.tm-cheia .tm-seg [aria-pressed="true"] { background: #fdfaf3; color: #1a2130; box-shadow: none; }
+.tm-cheia .nicho { margin: 18px auto 0; width: 128px; height: 150px; border-radius: 64px 64px 0 0; }
+.tm-cheia .nicho b { font-size: 88px; }
+.tm-cheia textarea { margin-top: 14px; min-height: 30vh; border: 0; background: #fdfaf3; color: #1a2130; font: 17px/1.5 var(--f-sans); }
+.tm-cheia textarea::placeholder { color: #5d6472; }
+.tm-cheia .tm-campo { border: 0; background: #fdfaf3; color: #1a2130; }
+.bacia { position: relative; display: grid; place-items: center; width: min(100%, 330px); aspect-ratio: 1; margin: 6px auto 0; }
+.bacia svg { width: 100%; height: 100%; }
+.bacia .diz { position: absolute; display: grid; justify-items: center; gap: 2px; text-align: center; font: 600 23px/1.1 var(--f-serif); color: var(--agua-t, var(--sala)); pointer-events: none; }
+.bacia .diz small { font: 500 15px/1.2 var(--f-sans); font-variant-numeric: lining-nums tabular-nums; }
+.bacia .diz big { font: 600 62px/1 var(--f-serif); font-variant-numeric: lining-nums tabular-nums; }
+.tm-hero .bacia { --agua: var(--sala); --agua-t: #fdfaf3; width: min(100%, 270px); color: var(--sala); }
+.tm-cheia .bacia { --agua: #fdfaf3; }
+.papel { position: relative; margin-top: 14px; }
+.papel .tiras { position: absolute; inset: 0; }
+.papel .tira { position: absolute; inset: 0; padding: 12px; border-radius: 2px; background: #fdfaf3; color: #1a2130; font: 17px/1.5 var(--f-sans); white-space: pre-wrap; overflow: hidden; overflow-wrap: anywhere; }
+.de-para { display: flex; align-items: baseline; justify-content: center; gap: 16px; margin: 26px 0 6px; font: 600 92px/1 var(--f-serif); font-variant-numeric: lining-nums tabular-nums; }
+.de-para i { font: italic 500 24px/1 var(--f-serif); }
+.de-para .velho { opacity: .55; }
+
+/* mapa */
+.clima { display: block; width: 100%; height: auto; margin-top: 4px; touch-action: manipulation; }
+.clima .cq { fill: var(--cave); } .clima .cf { fill: var(--probabile); } .clima .cb { fill: var(--experimentum); }
+.clima .leve { opacity: .3; }
+.clima text { font: italic 500 13px var(--f-serif); fill: var(--ink-2); }
+.clima line { stroke: var(--line); }
+.tm-bar { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding-block: 6px; font-size: 15px; }
+.tm-bar > i { display: block; height: 12px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+.tm-bar > i > i { display: block; height: 100%; background: var(--cb, var(--cave)); }
+.tm-bar > span:last-child { min-width: 74px; text-align: right; font-size: 14px; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.tm-bar.larga { grid-template-columns: minmax(0, 1fr) auto; }
+.tm-bar.larga > i { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+.tm-reg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding-block: 9px; border-top: 1px solid var(--line); }
+.tm-reg b { font: 600 17px/1.2 var(--f-serif); }
+.tm-reg span { font-size: 14px; color: var(--ink-2); }
+.receita { padding-block: 9px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.receita p { margin: 0; font: 500 17px/1.3 var(--f-serif); overflow-wrap: anywhere; }
+
+/* seis abas cabem até em 320 px */
+.tabbar .in { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tabbar button { font-size: 11.5px; padding-inline: 0; }
+@media (max-width: 345px) { .sala button { font-size: 15.5px; } .sala h3 { font-size: 9px; } .arcada { gap: 0 7px; } }
+@media (prefers-reduced-motion: reduce) { .campo { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <main>
     <div class="liber" id="liber" role="group" aria-label="Parte do app"></div>
+
+    <!-- TERMOOD -->
+    <section id="v-termood" class="view" hidden aria-label="Termood, termômetro de humor">
+      <div id="tm-corpo"></div>
+      <div id="tm-como" hidden>
+        <details class="tm-como prose">
+          <summary>Como o Termood decide</summary>
+          <ul>
+            <li><b>Ferveu, de 8 a 10: o corpo primeiro.</b> As perguntas somem. Quando a intensidade sobe, as pessoas trocam reinterpretar por se distrair (Matthews 2021); com medo, um estudo de 2024 não viu essa troca.</li>
+            <li><b>Quente, de 4 a 7: dá para mexer na causa?</b> Se dá, agir. Se não dá, outra leitura ou deixar ficar. Saber reinterpretar andou junto com menos sintomas quando o problema estava fora do controle, e com mais quando não estava (Troy 2013).</li>
+            <li><b>Raiva se esfria, não se descarrega.</b> O que baixa o corpo reduziu a raiva em g −0,63. O que acelera, como correr e socar, −0,02 (Kjærvik e Bushman 2024).</li>
+            <li><b>Frio: aquecer.</b> Movimento, luz, gente, uma tarefa pequena. A vontade vem depois.</li>
+            <li><b>Até 3: nada a fazer.</b> Ficar nomeando emoção fraca chegou a piorar o incômodo (Levy-Gigi e Shamay-Tsoory 2022).</li>
+            <li><b>O seu histórico pesa.</b> Ele mede de novo depois, e o que funciona em você sobe na fila. “Só espere” entra como comparação.</li>
+          </ul>
+          <p><b>O que esperar.</b> Aplicativos que sugerem algo na hora melhoram o bem-estar, pouco: g 0,15 em 23 estudos (von Lützow 2025). E só registrar o humor não mudou sintoma em 8 ensaios com depressão e transtorno bipolar (Astill Wright 2026). O ganho está em fazer a coisa, não em preencher o gráfico.</p>
+          <p class="muted">A ordem das sugestões junta estudo, heurística e o que você registrou. Ninguém testou o conjunto. [a conferir] marca o que foi citado sem reler a fonte em 31/12/2026. Isto não é avaliação nem tratamento.</p>
+          <p class="srcline" id="tm-src"></p>
+        </details>
+      </div>
+    </section>
 
     <!-- PRÁTICAS -->
     <section id="v-praticas" class="view" aria-labelledby="mark">
@@ -2815,6 +2989,208 @@ const SABIO = {
   op: [`Nada`, `Quase nada`, `Um pouco`, `Razoavelmente`, `Bastante`, `Totalmente`]
 };
 const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, `caixa de sapato`, `lençol velho`, `pneu`, `colher`, `guarda-chuva quebrado`, `prendedor de roupa`, `rolha`, `cadeira sem uma perna`, `barbante`, `meia sem par`, `lata vazia`, `jornal`];
+
+/* ───────── TERMOOD · base do termômetro de humor (dez/2026) ─────────
+   Fontes novas, conferidas no resumo em 31/12/2026, salvo as que abrem busca no PubMed. */
+Object.assign(S, {
+  kjaervik24: [`Kjærvik & Bushman 2024`, `Clinical Psychology Review`, `Metanálise (154 estudos, 10.189 pessoas)`, `doi:10.1016/j.cpr.2024.102414`],
+  matthews21: [`Matthews et al. 2021`, `Cognition and Emotion`, `Revisão sistemática com metanálise`, `doi:10.1080/02699931.2021.1945538`],
+  motemo24: [`Motivation and Emotion 2024`, `Motivation and Emotion`, `Experimento com 401 estudantes`, `doi:10.1007/s11031-024-10093-y`],
+  troy13: [`Troy et al. 2013`, `Psychological Science`, `Estudo com 170 pessoas`, `doi:10.1177/0956797613496434`],
+  levygigi22: [`Levy-Gigi & Shamay-Tsoory 2022`, `PLOS ONE`, `Dois experimentos`, `doi:10.1371/journal.pone.0279303`],
+  miller16: [`Miller & Krizan 2016`, `Emotion`, `Três experimentos`, `doi:10.1037/a0040270`],
+  lutzow25: [`von Lützow et al. 2025`, `BMJ Mental Health`, `Metanálise (23 estudos, 2.563 pessoas)`, `doi:10.1136/bmjment-2025-301641`],
+  astill26: [`Astill Wright et al. 2026`, `JMIR Mental Health`, `Metanálise (8 ensaios, 1.230 pessoas)`, `https://mental.jmir.org/2026/1/e84020`],
+  liuc24: [`Liu C. et al. 2024`, `Frontiers in Psychology`, `Metanálise (cafeína e ansiedade)`, `doi:10.3389/fpsyg.2024.1270246`],
+  swami22: [`Swami et al. 2022`, `PLOS ONE`, `Amostragem de experiência (64 pessoas, 21 dias)`, `doi:10.1371/journal.pone.0269629`],
+  liup23: [`Liu P. et al. 2023`, `Journal of Personality and Social Psychology`, `Experimentos pré-registrados (mais de 5.900 pessoas)`, `doi:10.1037/pspi0000402`],
+  kumar21: [`Kumar & Epley 2021`, `Journal of Experimental Psychology: General`, `Experimentos`, `pm:Kumar Epley surprisingly nice to hear you communication media connect with others`],
+  tam24: [`Tam & Inzlicht 2024`, `Journal of Experimental Psychology: General`, `Experimentos`, `doi:10.1037/xge0001639`],
+  kanaya24: [`Kanaya & Kawai 2024`, `Scientific Reports`, `Dois experimentos`, `doi:10.1038/s41598-024-57916-z`],
+  dippel24: [`Dippel et al. 2024`, `International Journal of Cognitive Therapy`, `Metanálise (7 ensaios, 999 pessoas)`, `doi:10.1007/s41811-023-00193-x`],
+  versluis16: [`Versluis et al. 2016`, `Ensaio pela internet`, `ECR`, `https://scholarlypublications.universiteitleiden.nl/handle/1887/44498`],
+  orvell21: [`Orvell et al. 2021`, `Clinical Psychological Science`, `Dois experimentos`, `doi:10.1177/2167702620951539`],
+  dewitte20: [`de Witte et al. 2020`, `Health Psychology Review`, `Metanálise (104 ECRs)`, `doi:10.1080/17437199.2019.1627897`],
+  nils12: [`Nils & Rimé 2012`, `European Journal of Social Psychology`, `Experimento`, `doi:10.1002/ejsp.1880`],
+  kramer23: [`Kramer & Leitão 2023`, `PLOS ONE`, `Metanálise (8 estudos, 315 pessoas)`, `doi:10.1371/journal.pone.0286260`],
+  bosshard24: [`Bosshard & Gomez 2024`, `Scientific Reports`, `Metanálise`, `doi:10.1038/s41598-024-58408-w`],
+  thormod26: [`Thormodsæter 2026`, `CBE—Life Sciences Education`, `Repetição em 12 cursos`, `doi:10.1187/cbe.25-04-0055`],
+  breines12: [`Breines & Chen 2012`, `Personality and Social Psychology Bulletin`, `Experimentos`, `doi:10.1177/0146167212445599`],
+  kirby17: [`Kirby et al. 2017`, `Behavior Therapy`, `Metanálise`, `doi:10.1016/j.beth.2017.06.003`],
+  wolitzky08: [`Wolitzky-Taylor et al. 2008`, `Clinical Psychology Review`, `Metanálise (fobias)`, `doi:10.1016/j.cpr.2008.02.007`],
+  masicampo11: [`Masicampo & Baumeister 2011`, `Journal of Personality and Social Psychology`, `Experimentos`, `pm:Masicampo Baumeister consider it done plan making unfulfilled goals`],
+  scullin18: [`Scullin et al. 2018`, `Journal of Experimental Psychology: General`, `ECR com polissonografia`, `pm:Scullin bedtime writing to-do lists completed activities difficulty falling asleep polysomnographic`],
+  gable04: [`Gable et al. 2004`, `Journal of Personality and Social Psychology`, `Estudos de diário`, `pm:Gable Reis Impett Asher what do you do when things go right capitalization`],
+  taquet16: [`Taquet et al. 2016`, `PNAS`, `Amostragem de experiência`, `pm:Taquet hedonism and the choice of everyday activities`]
+});
+
+/* l: q quente (agitado), f fria (para baixo), b boa. g: no alto, gente vem antes de técnica. ar: artigo */
+const EMO = {
+  an: { n: 'Ansiedade', l: 'q', ar: 'a' }, ra: { n: 'Raiva', l: 'q', ar: 'a' }, me: { n: 'Medo', l: 'q', ar: 'o' },
+  so: { n: 'Sobrecarga', l: 'q', ar: 'a' }, fr: { n: 'Frustração', l: 'q', ar: 'a' }, cu: { n: 'Culpa', l: 'q', ar: 'a', g: 1 },
+  cl: { n: 'Calma', l: 'b', ar: 'a' }, al: { n: 'Alegria', l: 'b', ar: 'a' }, em: { n: 'Empolgação', l: 'b', ar: 'a' }, gr: { n: 'Gratidão', l: 'b', ar: 'a' }, or: { n: 'Orgulho', l: 'b', ar: 'o' },
+  tr: { n: 'Tristeza', l: 'f', ar: 'a', g: 1 }, de: { n: 'Desânimo', l: 'f', ar: 'o', g: 1 }, va: { n: 'Vazio', l: 'f', ar: 'o', g: 1 },
+  sl: { n: 'Solidão', l: 'f', ar: 'a', g: 1 }, ca: { n: 'Cansaço', l: 'f', ar: 'o', alto: 'No osso. Descanse antes de pensar.' }, te: { n: 'Tédio', l: 'f', ar: 'o', alto: 'No talo. Uma coisa só, até o fim.' },
+  sh: { n: 'Sei lá', sub: 'acelerado', l: 'q', ar: 'o' }, sc: { n: 'Sei lá', sub: 'pesado', l: 'f', ar: 'o', g: 1 }
+};
+const SALAS = {
+  q: { la: 'CALDARIVM', pt: 'quente', c: 'quente', e: ['an', 'ra', 'me', 'so', 'fr', 'cu'], fr: ['Morno. Dá para só observar.', 'Quente. Ainda dá para pensar.', 'Ferveu. Primeiro o corpo.'] },
+  b: { la: 'TEPIDARIVM', pt: 'ameno', c: 'amena', e: ['cl', 'al', 'em', 'gr', 'or'], fr: ['Agradável.', 'Bom. Repare nisso.', 'No alto. Guarde a receita.'] },
+  f: { la: 'FRIGIDARIVM', pt: 'frio', c: 'fria', e: ['tr', 'de', 'va', 'sl', 'ca', 'te'], fr: ['Fresco. Dá para só observar.', 'Frio. Comece se mexendo.', 'Gelado. Um passo só, e com alguém.'] }
+};
+const LUGARES = [['casa', 'Casa'], ['cama', 'Cama'], ['rua', 'Rua'], ['trajeto', 'Trajeto'], ['trabalho', 'Trabalho']];
+const SUSPEITOS = [
+  ['sono', 'Pouco sono', `Noite ruim aumenta a ansiedade e apaga a alegria. Desconte isso da conta e deixe decisão grande para amanhã.`, ['palmer24']],
+  ['fome', 'Fome', `Fome anda junto com raiva e irritação. Coma antes de concluir qualquer coisa sobre a sua vida.`, ['swami22']],
+  ['cafe', 'Café demais', `Cafeína aumenta a ansiedade em quem não tem transtorno nenhum, e bem mais acima de 400 mg.`, ['liuc24']],
+  ['ressaca', 'Ressaca', `Ansiedade de ressaca passa sozinha. Água, comida, cama, e nenhuma mensagem importante hoje (Heurística).`, []],
+  ['parado', 'Dia parado', `Doze minutos andando melhoraram o humor até de quem esperava piorar. Ande antes de filosofar.`, ['miller16']]
+];
+const GATILHOS = [['estudo', 'Estudo ou trabalho'], ['gente', 'Gente'], ['futuro', 'Futuro'], ['corpo', 'Corpo'], ['dinheiro', 'Dinheiro'], ['noticia', 'Notícias'], ['nada', 'Nada específico']];
+
+/* w: peso por emoção. i: de quanto a quanto. o: onde cabe (sem o, em qualquer lugar). h: das … às … horas.
+   k: 1 se só serve quando dá para mexer na causa, 0 se só quando não dá. su: suspeito que a chama (se: só nesta sala).
+   tp: respira, tempo, escreve, rasga, faz (sem relógio) ou nada (registra e segue). */
+const ACOES = [
+  { id: 'deixa', n: `Deixe estar`, t: 0, tp: 'nada', w: `an4 ra4 me4 so4 fr4 cu4 tr4 de4 va4 sl3 ca2 te2 sh4 sc4`, i: [1, 3], v: 'probabile', p: 'regulacao',
+    ps: [`Nesta temperatura não precisa de técnica.`, `Você nomeou. Agora siga o dia.`, `Se subir, volte aqui.`],
+    pq: `Nomear o que se sente ajudou em emoção forte e piorou o incômodo em emoção fraca (Levy-Gigi e Shamay-Tsoory 2022). Aceitar emoção ruim anda junto com mais saúde mental (Ford 2018).`, s: ['levygigi22', 'ford18'] },
+  { id: 'suspiro', n: `Suspire longo`, t: 2, tp: 'respira', corpo: 1, w: `an3 ra3 me3 so3 fr2 cu1 sh3`, i: [5, 10], v: 'experimentum', p: 'respiracao',
+    ps: [`Inspire pelo nariz.`, `No topo, puxe mais um golinho de ar.`, `Solte devagar pela boca, até esvaziar.`], obs: `Deu tontura? Respire normal. Não faça dirigindo.`,
+    pq: `Cinco minutos por dia, durante um mês, melhoraram o humor mais que o mesmo tempo de meditação (Balban 2023). E baixar a ativação do corpo é o que reduz raiva: g −0,63 em 154 estudos (Kjærvik e Bushman 2024).`, s: ['balban23', 'fincham23', 'kjaervik24'] },
+  { id: 'sair', n: `Saia de perto`, t: 10, tp: 'tempo', corpo: 1, w: `ra4 fr2 so1`, i: [6, 10], o: ['casa', 'rua', 'trabalho'], v: 'experimentum',
+    ps: [`Diga “já volto” e vá para outro lugar: escada, banheiro, calçada.`, `Dez minutos sem responder nada.`, `Não repasse a cena. Repassar é jogar lenha.`],
+    pq: `Heurística: tira você do estímulo enquanto o corpo desce. O que acelera o corpo, como correr e socar, não reduziu a raiva: g −0,02 (Kjærvik e Bushman 2024).`, s: ['kjaervik24'] },
+  { id: 'soltar', n: `Aperte e solte os músculos`, t: 5, tp: 'tempo', corpo: 1, w: `ra2 an2 so2 me1 fr1 sh2`, i: [4, 10], o: ['casa', 'cama', 'trabalho'], v: 'probabile',
+    ps: [`Feche as mãos com força por 5 segundos.`, `Solte de uma vez e sinta a diferença por 10.`, `Suba: braços, ombros, rosto. Depois barriga e pernas.`], obs: `Pule a parte que estiver machucada.`,
+    pq: `Relaxamento muscular está entre as atividades que baixam o corpo, o grupo que reduziu a raiva em 154 estudos (Kjærvik e Bushman 2024).`, s: ['kjaervik24'] },
+  { id: 'cinco', n: `Conte cinco coisas`, t: 2, tp: 'faz', corpo: 1, w: `an2 me2 sh2`, i: [6, 10], v: 'experimentum',
+    ps: [`Cinco coisas que você vê.`, `Quatro em que pode tocar.`, `Três sons, dois cheiros, um gosto.`],
+    pq: `Popular e quase não testado sozinho [lacuna]. Serve para puxar a atenção de volta para onde você está.`, s: [] },
+  { id: 'cabeca', n: `Ocupe a cabeça inteira`, t: 10, tp: 'tempo', w: `an2 ra2 fr2 cu2 tr1 me1 sh2 so1`, i: [6, 10], v: 'probabile', p: 'regulacao',
+    ps: [`Jogo difícil, quebra-cabeça, conta de cabeça: algo que não deixe vaga para o pensamento.`, `Dez minutos, um só.`, `Rolar o feed não conta. Sobra espaço para remoer.`],
+    pq: `Distrair-se mudou a emoção em d+ 0,27 (Webb 2012), e é o que as pessoas escolhem quando a intensidade sobe (Matthews 2021). Quase tudo medido com fotos em laboratório.`, s: ['webb12', 'matthews21'] },
+  { id: 'leitura', n: `Procure outra leitura`, t: 3, tp: 'escreve', k: 0, w: `an3 ra2 fr3 tr2 cu2 me2 so2 de1 sl1`, i: [3, 7], v: 'probabile', p: 'regulacao',
+    ps: [`O que mais isto pode querer dizer?`, `O que eu sei, e o que estou supondo?`, `Como vou contar isto daqui a um ano?`],
+    pq: `Reinterpretar a situação mudou a emoção em d+ 0,36, e olhar de fora, em 0,45 (Webb 2012). Vale para o que você não controla: quando dá para mudar a causa, saber reinterpretar andou junto com mais sintomas (Troy 2013).`, s: ['webb12', 'troy13'] },
+  { id: 'ficar', n: `Deixe {a} {e} ficar`, t: 1, tp: 'faz', k: 0, w: `an2 me1 tr3 fr1 cu1 de1 sl1 va1 ra1 so2`, i: [3, 7], v: 'probabile', p: 'regulacao',
+    ps: [`Diga: “isto é {e}, e pode ficar aqui”.`, `Siga com o que estava fazendo, com isso no banco de trás.`, `Quem dirige é você.`],
+    pq: `Quem aceita a emoção ruim em vez de brigar com ela teve melhor saúde mental em laboratório, em diário e meses depois (Ford 2018).`, s: ['ford18'] },
+  { id: 'fulano', n: `Conte como se fosse outra pessoa`, t: 3, tp: 'escreve', w: `an2 ra3 fr2 cu3 tr2 me2 sl1`, i: [4, 10], v: 'probabile', p: 'terceira-pessoa',
+    ps: [`“Fulano sente {e} porque…” Use o seu nome no lugar de Fulano.`, `O que essa pessoa não está vendo?`, `O que você diria a ela?`],
+    pq: `Falar de si pelo nome reduziu a reação a lembranças ruins leves e pesadas, em dois experimentos (Orvell 2021).`, s: ['orvell21'] },
+  { id: 'passo', n: `Faça só o primeiro passo`, t: 5, tp: 'tempo', k: 1, w: `so3 an3 fr2 de2 me1 cu1 ra1`, i: [3, 7], o: ['casa', 'trabalho', 'trajeto', 'rua'], v: 'probabile',
+    ps: [`Escreva a próxima ação que cabe em 5 minutos.`, `Faça só ela, mesmo malfeita.`, `O resto ganha dia e hora na agenda.`],
+    pq: `No que dá para mudar, agir é o caminho: ali, saber reinterpretar andou junto com mais sintomas (Troy 2013). E um plano específico bastou para a pendência parar de invadir a cabeça (Masicampo e Baumeister 2011) [a conferir].`, s: ['troy13', 'masicampo11'] },
+  { id: 'corte', n: `Corte uma coisa de hoje`, t: 3, tp: 'faz', k: 1, w: `so4 ca2 an1`, i: [4, 10], v: 'probabile', p: 'burnout',
+    ps: [`Olhe o que ainda falta hoje.`, `Tire uma coisa: adie, delegue ou recuse.`, `Avise agora, em uma frase.`],
+    pq: `Heurística, na linha da ficha de burnout: mexer na carga rende mais do que aguentar melhor.`, s: [] },
+  { id: 'despejo', n: `Despeje tudo no papel`, t: 5, tp: 'tempo', w: `so3 an2 cu1`, i: [4, 9], o: ['casa', 'cama', 'trabalho', 'trajeto'], v: 'experimentum',
+    ps: [`Liste o que está rodando na cabeça, sem ordem.`, `Risque o que não é seu e o que não é de hoje.`, `Marque uma coisa. Uma.`],
+    pq: `Planejar a pendência em detalhe tirou ela da cabeça (Masicampo e Baumeister 2011). Na cama, listar as tarefas de amanhã fez dormir mais rápido que listar as já feitas (Scullin 2018) [a conferir].`, s: ['masicampo11', 'scullin18'] },
+  { id: 'hora', n: `Marque hora para se preocupar`, t: 1, tp: 'faz', k: 0, w: `an3 me1 so1`, i: [3, 7], v: 'experimentum', p: 'regulacao',
+    ps: [`Anote a preocupação em uma linha, no papel.`, `Marque 20 minutos amanhã, longe da cama.`, `Voltou antes? “Amanhã às seis eu te atendo.”`],
+    pq: `Em 7 ensaios, adiar encurtou a preocupação em d 0,31 contra só anotar (Dippel 2024). Uma versão toda pela internet não funcionou (Versluis 2016): use papel.`, s: ['dippel24', 'versluis16'] },
+  { id: 'bora', n: `Troque “calma” por “bora”`, t: 1, tp: 'faz', cond: `Antes de prova, conversa ou apresentação`, w: `an1 me2`, i: [4, 8], v: 'experimentum',
+    ps: [`Diga em voz alta: “isto é empolgação”.`, `Coração acelerado também é corpo pronto.`, `Volte para a primeira frase, o primeiro gesto.`],
+    pq: `Ler a aceleração como energia melhorou o desempenho em 0,23 (Bosshard e Gomez 2024). Uma repetição em 12 cursos não achou nada.`, s: ['bosshard24', 'thormod26'] },
+  { id: 'degrau', n: `Dê um passo na direção dele`, t: 5, tp: 'faz', w: `me3`, i: [3, 7], v: 'probabile',
+    ps: [`Perigo de verdade? Saia. É só medo? Continue.`, `Escolha o menor passo na direção dele.`, `Fique até cumprir o combinado, mesmo com medo.`],
+    pq: `Encarar em degraus é o que mais reduz o medo com o tempo (Wolitzky-Taylor 2008). Na hora, ele sobe antes de cair. O app Apesar do medo monta a escada.`, s: ['wolitzky08'] },
+  { id: 'rasgar', n: `Escreva e rasgue`, t: 4, tp: 'rasga', w: `ra3 fr2`, i: [4, 9], v: 'experimentum',
+    ps: [`Escreva o que aconteceu e o que você pensa disso.`, `Rasgue, amasse, jogue fora. Em papel, se tiver.`, `Não releia.`],
+    pq: `Quem jogou fora o papel voltou à raiva de antes da ofensa; quem guardou, não. Dois experimentos pequenos (Kanaya e Kawai 2024). Na tela, ninguém testou.`, s: ['kanaya24'] },
+  { id: 'rascunho', n: `Não mande ainda`, t: 1, tp: 'faz', w: `ra2 fr1 em1`, i: [5, 10], v: 'experimentum', cond: `Se tem uma resposta coçando no dedo`,
+    ps: [`Escreva nas notas, fora do aplicativo de conversa.`, `Espere até amanhã, ou pelo menos duas horas.`, `Releia como se o outro tivesse mandado para você.`],
+    pq: `Heurística. Quase ninguém se arrepende da mensagem que não mandou às 23h.`, s: [] },
+  { id: 'reparar', n: `Conserte o que der`, t: 10, tp: 'faz', k: 1, w: `cu4`, i: [3, 9], v: 'experimentum',
+    ps: [`Separe: o que eu fiz, o que foi azar, o que não é meu.`, `No que é seu, uma desculpa sem “mas” ou um conserto.`, `Feito isso, a culpa já cumpriu o expediente.`],
+    pq: `Heurística: culpa aponta um valor pisado, e faz menos barulho depois que você responde.`, s: [] },
+  { id: 'amigo', n: `Fale consigo como com um amigo`, t: 2, tp: 'escreve', w: `cu3 fr1 tr2 de2 va1 sc1`, i: [3, 9], v: 'probabile', p: 'conselho',
+    ps: [`O que você diria a um amigo na mesma situação?`, `Qual seria o próximo passo dele?`],
+    pq: `Depois de ir mal, quem foi gentil consigo estudou mais para a prova seguinte (Breines e Chen 2012). Na metanálise, autocompaixão reduziu ansiedade e autocrítica em grau médio (Kirby 2017).`, s: ['breines12', 'kirby17'] },
+  { id: 'pausa', n: `Largue, mexa-se e volte`, t: 10, tp: 'tempo', w: `fr3 so1 te1`, i: [3, 8], o: ['casa', 'trabalho', 'rua'], v: 'probabile', p: 'pausa',
+    ps: [`Já tentou a sério? Então largue.`, `Dez minutos de tarefa leve: andar, lavar louça.`, `Volte com papel na mão.`],
+    pq: `Pausa com tarefa leve melhora a solução em d 0,52; com tarefa pesada, 0,24 (Sio e Ormerod 2009).`, s: ['sioorm09'] },
+  { id: 'dez', n: `Dez minutos da sua lista`, t: 10, tp: 'tempo', w: `tr3 va3 de3 te2 sl1 sc3 fr1`, i: [3, 10], v: 'columna', p: 'ativacao',
+    ps: [`Escolha algo que costuma te fazer bem.`, `Dez minutos, sem esperar a vontade.`, `Malfeito também conta.`],
+    pq: `Agir antes da vontade é o núcleo da ativação comportamental: 0,67 em 105 ensaios com depressão, 0,36 quando a pessoa se guia sozinha (Cuijpers 2026).`, s: ['cuijpers26'] },
+  { id: 'andar', n: `Ande dez minutos`, t: 10, tp: 'tempo', su: 'parado', w: `tr2 va2 de2 te2 ca2 an2 fr1 so1 cu1 sh1 sc3 ra1`, i: [3, 10], h: [6, 21], o: ['casa', 'rua', 'trabalho'], v: 'probabile', p: 'mexa-se',
+    ps: [`Sem destino. Fone, só se for para uma música.`, `Com raiva, vá devagar: correr não reduz raiva.`, `Não precisa de vontade, só de sapato.`],
+    pq: `Doze minutos andando melhoraram o humor até de quem esperava piorar: três experimentos (Miller e Krizan 2016).`, s: ['miller16'] },
+  { id: 'audio', n: `Ligue ou mande um áudio`, t: 5, tp: 'faz', gente: 1, w: `sl4 tr2 va2 de1 sc2 cu1`, i: [2, 10], h: [8, 23], o: ['casa', 'cama', 'rua', 'trabalho'], v: 'probabile', p: 'vinculos',
+    ps: [`Alguém com quem você não fala há um tempo serve.`, `“Lembrei de você. Como você está?”`, `Ligar parece estranho só até atenderem.`],
+    pq: `Quem procura alguém subestima o quanto o outro gosta (Liu P. 2023). Por telefone o vínculo saiu mais forte que por e-mail, sem mais constrangimento (Kumar e Epley 2021).`, s: ['liup23', 'kumar21'] },
+  { id: 'visao', n: `Peça outra visão`, t: 15, tp: 'faz', gente: 1, w: `tr3 cu2 an1 ra1 fr1 so1 va1 de1 sl1 sc1 me1`, i: [5, 10], h: [8, 23], o: ['casa', 'rua', 'trabalho'], v: 'experimentum', p: 'vinculos',
+    ps: [`Conte para alguém em quem você confia.`, `Peça: “me ajuda a ver isso de outro jeito?”`, `Colo também serve. Só não espere que ele resolva.`],
+    pq: `Num experimento, falar só mudou a emoção quando o ouvinte ajudou a repensar. O acolhimento deu proximidade e sensação de alívio (Nils e Rimé 2012).`, s: ['nils12'] },
+  { id: 'abraco', n: `Peça um abraço`, t: 1, tp: 'faz', gente: 1, w: `sl2 tr2 an1 me1 va1`, i: [3, 10], o: ['casa', 'cama', 'rua'], v: 'probabile', p: 'toque',
+    ps: [`De alguém de confiança, e sem pressa.`, `Vale avisar: “não precisa falar nada”.`, `Ninguém por perto? Mande um áudio.`],
+    pq: `Toque reduziu ansiedade (g 0,64) e sintomas de depressão (0,59) contra nenhum toque. Em quem está bem, menos (Packheiser 2024).`, s: ['packheiser24'] },
+  { id: 'chame', n: `Chame alguém de confiança`, t: 15, tp: 'faz', gente: 1, w: `tr4 de4 va4 sl4 sc4 cu3`, i: [8, 10], v: 'probabile', p: 'vinculos',
+    ps: [`Uma pessoa, agora. Ligar é melhor que escrever.`, `Diga: “não estou bem, fica comigo um pouco?”`, `Não precisa explicar tudo, nem ter motivo.`],
+    pq: `Heurística: no mais fundo, companhia vem antes de técnica. Por telefone o vínculo saiu mais forte que por e-mail (Kumar e Epley 2021).`, s: ['kumar21'] },
+  { id: 'cvv', n: `Converse com alguém agora`, t: 15, tp: 'faz', gente: 1, w: `tr3 va3 sl3 de3 sc3`, i: [8, 10], h: [23, 8], v: '',
+    ps: [`CVV: 188, a noite toda, de graça. Tem chat em cvv.org.br.`, `Não precisa estar em crise para ligar.`, `Pode começar com “preciso conversar”.`],
+    pq: `A esta hora quase ninguém atende. Lá atendem.`, s: [] },
+  { id: 'conversa', n: `Puxe uma conversa de um minuto`, t: 1, tp: 'faz', gente: 1, w: `sl4 te2 de1`, i: [2, 8], h: [7, 22], o: ['rua', 'trajeto', 'trabalho'], v: 'probabile', p: 'microconexoes',
+    ps: [`Quem estiver à mão: colega, porteiro, caixa.`, `Uma pergunta que não se responda com “tudo bem”.`, `Fone de ouvido quer dizer não.`],
+    pq: `Falar com desconhecidos deixou a viagem melhor, e as pessoas previam o contrário (Epley e Schroeder 2014).`, s: ['epley14'] },
+  { id: 'luz', n: `Vá para a luz do dia`, t: 10, tp: 'tempo', w: `ca3 de2 va2 tr1 te1 sc2`, i: [2, 9], h: [6, 17], o: ['casa', 'rua', 'trabalho'], v: 'probabile', p: 'luz',
+    ps: [`Saia, ou encoste numa janela aberta.`, `Dez minutos, sem celular.`, `Nublado também vale.`],
+    pq: `Mais luz de dia e menos à noite andam junto com menos depressão e ansiedade (Burns 2023). É associação, não prova.`, s: ['burns23'] },
+  { id: 'som', n: `Ponha uma música e se mexa`, t: 5, tp: 'tempo', w: `tr2 de2 va2 te2 fr2 an1 so1 ca1 sl1 sc2 sh1`, i: [2, 8], v: 'probabile', p: 'musica',
+    ps: [`Uma que soe como você quer ficar.`, `Alto, se der. De fone, se não der.`, `Cante ou mexa alguma parte do corpo.`],
+    pq: `Música reduziu o estresse em d 0,38 no corpo e 0,55 na cabeça, em 104 ensaios (de Witte 2020).`, s: ['dewitte20'] },
+  { id: 'riso', n: `Veja o que sempre te faz rir`, t: 10, tp: 'tempo', w: `te2 fr1 de1 tr1 so1 va1 sl1 ca1`, i: [2, 7], o: ['casa', 'cama', 'trajeto'], v: 'experimentum',
+    ps: [`Aquele de sempre, não uma busca nova.`, `Inteiro, sem pular.`, `Mande para alguém que riria junto.`],
+    pq: `Rir de verdade baixou o cortisol em 32% contra controle, em 8 estudos (Kramer e Leitão 2023). Cortisol não é humor, mas já é alguma coisa.`, s: ['kramer23'] },
+  { id: 'maos', n: `Faça algo com as mãos`, t: 20, tp: 'tempo', w: `te3 va1 de1 an1 fr1`, i: [2, 7], o: ['casa'], v: 'probabile', p: 'hobbies',
+    ps: [`Desenho, instrumento, panela, gaveta bagunçada.`, `Uma coisa só, até algum fim.`, `Pode ficar feio. Ninguém pagou ingresso.`],
+    pq: `Ter um hobby anda junto com menos sintomas depressivos, em 16 países (Mak 2023). É associação.`, s: ['mak23'] },
+  { id: 'inteiro', n: `Escolha um e vá até o fim`, t: 10, tp: 'tempo', w: `te4`, i: [1, 10], v: 'experimentum',
+    ps: [`Um vídeo, um capítulo, um álbum.`, `Inteiro, sem pular e sem segunda tela.`, `Tédio pede algo que exija de você, não mais opções.`],
+    pq: `Quem podia pular de vídeo em vídeo ficou mais entediado do que quem viu um só, inteiro (Tam e Inzlicht 2024).`, s: ['tam24'] },
+  { id: 'verde', n: `Ache um lugar com árvore`, t: 30, tp: 'tempo', w: `tr1 an1 cu1 so1 de1 va1 fr1`, i: [3, 8], h: [6, 17], o: ['casa', 'rua', 'trabalho'], v: 'experimentum', p: 'natureza',
+    ps: [`Praça, parque, rua arborizada.`, `Meia hora, de preferência andando.`, `Repare em alguma coisa que não seja você.`],
+    pq: `Noventa minutos no verde reduziram a ruminação num ensaio pequeno (Bratman 2015). No conjunto dos ensaios, o efeito da natureza não se confirmou (Wilkie 2026).`, s: ['bratman15', 'wilkie26'] },
+  { id: 'cochilo', n: `Deite vinte minutos`, t: 20, tp: 'tempo', su: 'sono', w: `ca4`, i: [3, 10], h: [11, 16], o: ['casa', 'cama'], v: 'probabile', p: 'cochilo',
+    ps: [`Despertador para 20 minutos.`, `Escuro, e celular longe.`, `Não dormiu? Descansou.`],
+    pq: `Cochilo à tarde melhora o desempenho em d 0,38 (Leong 2022). Depois das quatro, começa a roubar da noite (Heurística).`, s: ['leong22'] },
+  { id: 'dormir', n: `Vá dormir`, t: 0, tp: 'nada', su: 'sono', w: `ca5 so2 de2 tr1 te1 sc2 va1`, i: [1, 10], h: [21, 5], o: ['casa', 'cama'], v: 'columna', p: 'sono-regular',
+    ps: [`Celular longe da cama.`, `O que ficou pendente vai para o papel.`, `Amanhã você mede de novo.`],
+    pq: `Dormir pouco aumenta a ansiedade e derruba o humor bom (Palmer 2024). De madrugada, problema também parece maior do que é (Heurística).`, s: ['palmer24'] },
+  { id: 'levantar', n: `Saia da cama por um tempo`, t: 15, tp: 'tempo', w: `an3 so3 ra2 fr2 me2 cu2 tr2 te2 sh3`, i: [3, 7], h: [22, 6], o: ['cama'], v: 'columna', p: 'tcc-i', cond: `Se o sono não vem`,
+    ps: [`Não dormiu em uns 20 minutos? Levante.`, `Luz baixa e algo chato, longe de tela.`, `Volte só quando der sono.`],
+    pq: `Faz parte da TCC-I, o tratamento de insônia com mais evidência. A ficha dela explica o resto.`, s: [] },
+  { id: 'comer', n: `Coma primeiro`, t: 20, tp: 'faz', su: 'fome', w: ``, i: [1, 10], v: 'probabile', p: 'comida',
+    ps: [`Comida de verdade, com calma.`, `Espere uns 20 minutos.`, `Meça de novo, e só então brigue com a vida.`],
+    pq: `Sessenta e quatro pessoas, 21 dias: quanto mais fome, mais raiva e irritação (Swami 2022).`, s: ['swami22'] },
+  { id: 'semcafe', n: `Chega de café por hoje`, t: 0, tp: 'nada', su: 'cafe', se: 'q', w: ``, i: [1, 10], v: 'probabile', p: 'cafeina',
+    ps: [`Troque por água.`, `Ande um pouco.`, `Leva horas para sair do corpo. Parte do aperto sai junto.`],
+    pq: `Em gente sem transtorno, cafeína aumentou a ansiedade: SMD 0,61 em dose baixa e 2,86 em dose alta, acima de 400 mg (Liu C. 2024).`, s: ['liuc24'] },
+  { id: 'fique', n: `Fique aqui mais um pouco`, t: 1, tp: 'faz', w: `cl4 al3 gr3 em2 or3`, i: [1, 10], v: 'probabile', p: 'saborear',
+    ps: [`O que está bom, exatamente?`, `Um detalhe de cada: som, luz, corpo.`, `Não precisa postar.`],
+    pq: `Saborear de propósito aumenta o humor bom. A conta toda está na ficha.`, s: ['carrillo19'] },
+  { id: 'conte', n: `Conte para quem vai vibrar`, t: 5, tp: 'faz', w: `al4 em3 gr2 cl1 or4`, i: [4, 10], h: [8, 23], v: 'probabile', p: 'vinculos',
+    ps: [`Escolha quem comemora junto.`, `Conte com detalhe, não só “foi bom”.`, `Depois pergunte do dia da pessoa.`],
+    pq: `Contar a boa notícia rendeu humor bom além do que o próprio acontecimento deu, e mais com quem reage com entusiasmo (Gable 2004) [a conferir].`, s: ['gable04'] },
+  { id: 'agradeca', n: `Agradeça a alguém`, t: 1, tp: 'faz', w: `gr4 al1 cl2 or2`, i: [1, 10], v: 'probabile', p: 'gratidao',
+    ps: [`Uma mensagem, um nome.`, `Diga o que a pessoa fez e o que mudou.`, `Sem esperar resposta.`],
+    pq: `Gratidão aumenta o bem-estar um pouco: g 0,19, em 28 países (Choi 2025).`, s: ['choi25'] },
+  { id: 'embalo', n: `Use o embalo`, t: 20, tp: 'tempo', w: `em4 al2 cl1 or2`, i: [4, 10], o: ['casa', 'trabalho'], v: 'experimentum',
+    ps: [`Pegue a tarefa chata que você vem adiando.`, `Vinte minutos nela, agora.`, `Humor bom é combustível. Queime em algo que preste.`],
+    pq: `Quem estava de bom humor escolhia mais as tarefas úteis e chatas (Taquet 2016) [a conferir].`, s: ['taquet16'] },
+  { id: 'amanha', n: `Decida amanhã`, t: 0, tp: 'nada', w: `em3`, i: [8, 10], v: 'experimentum', cond: `Se está para comprar, prometer ou anunciar`,
+    ps: [`Anote a ideia e espere uma noite.`, `Se for boa, amanhã continua sendo.`],
+    pq: `Heurística. Empolgação também esquenta, e calor encolhe o risco.`, s: [] },
+  { id: 'esperar', n: `Só espere`, t: 10, tp: 'tempo', controle: 1, w: ``, i: [1, 10], v: '',
+    ps: [`Emoção forte tem pico e desce.`, `Não alimente: nada de reler nem repassar.`, `Em 10 minutos, meça de novo.`],
+    pq: `É o seu grupo-controle. Sem ele, qualquer técnica parece milagre, porque quase toda emoção forte desce sozinha.`, s: [] }
+];
+ACOES.forEach(a => { const w = {}; a.w.split(' ').forEach(x => { if (x) w[x.slice(0, 2)] = Number(x.slice(2)); }); a.w = w; });
+const acaoDe = {};
+ACOES.forEach(a => { acaoDe[a.id] = a; });
 </script>
 <script>
 (function () {
@@ -2851,6 +3227,11 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     cave: '<svg viewBox="0 0 16 16" ' + SV + '><path d="M8 2.2l6.2 11H1.8z"/><path d="M8 6.4v3.4M8 11.6v.1"/></svg>',
     kits: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M12 3.2l8.5 4.2L12 11.6 3.5 7.4zM3.5 12L12 16.2 20.5 12M3.5 16.4L12 20.6l8.5-4.2"/></svg>',
     guia: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M3.5 5.4C6 4.2 9.4 4.2 12 6v14c-2.6-1.8-6-1.8-8.5-.6zM20.5 5.4C18 4.2 14.6 4.2 12 6v14c2.6-1.8 6-1.8 8.5-.6z"/></svg>',
+    termo: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M9.5 13.4V5.300a2.500 2.500 0 0 1 5 0v8.100a4.700 4.700 0 1 1-5 0z"/><path d="M12 9.200v7.300"/><circle cx="12" cy="17.500" r="1.500" fill="currentColor"/></svg>',
+    vapor: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M6.500 20c-2.200-2.700 2.200-5.300 0-8s2.200-5.300 0-8M12 20c-2.200-2.700 2.200-5.300 0-8s2.200-5.300 0-8M17.500 20c-2.200-2.700 2.200-5.300 0-8s2.200-5.300 0-8"/></svg>',
+    sol: '<svg viewBox="0 0 24 24" ' + SV + '><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M5.500 18.500l1.700-1.700M16.800 7.200l1.700-1.700"/></svg>',
+    gelo: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M12 2.800v18.400M4 7.400l16 9.200M4 16.600l16-9.200M9.500 4.600L12 7l2.500-2.400M9.500 19.400L12 17l2.500 2.400M4 10.600l3.400-1-.8-3.400M20 13.400l-3.400 1 .8 3.400M4 13.400l3.400 1-.8 3.400M20 10.600l-3.400-1 .8-3.400"/></svg>',
+    volta: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M14.500 5.500L8 12l6.500 6.500"/></svg>',
     close: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
     check: '<svg viewBox="0 0 24 24" ' + SV + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
@@ -2965,7 +3346,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
   /* ───────── armazenamento ───────── */
   const store = (function () {
     const K_LOCAL = 'arsv:dados', K_CACHE = 'arsv:cache';
-    const api = { mode: 'local', ready: false, pending: null, downloads: null, hasClaude: false, data: { who5: [], exps: {}, med: [], prev: [] } };
+    const api = { mode: 'local', ready: false, pending: null, downloads: null, hasClaude: false, data: { who5: [], exps: {}, med: [], prev: [], hum: [], dia: [] } };
     let col = null, onChange = function () {}, resolveReady;
     const whenReady = new Promise(r => { resolveReady = r; });
     const chains = new Map();
@@ -2973,25 +3354,28 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* armazenamento indisponível */ } };
     const drop = k => { try { localStorage.removeItem(k); } catch (e) { /* idem */ } };
     const validExp = e => e && typeof e.id === 'string' && /^e[a-z0-9]{4,20}$/.test(e.id) && byId[e.p] && (e.r === 'brier' || (e.base && typeof e.base.s === 'number'));
+    const porMes = (l, m) => l.filter(x => x.t.slice(0, 7) === m), emOrdem = l => l.sort((a, b) => (a.t < b.t ? -1 : 1));
     function norm(d) {
-      const out = { who5: [], exps: {}, med: [], prev: [] };
+      const out = { who5: [], exps: {}, med: [], prev: [], hum: [], dia: [] };
       if (d && Array.isArray(d.who5)) out.who5 = d.who5.filter(x => x && typeof x.s === 'number' && typeof x.d === 'string').map(x => ({ d: x.d, s: x.s, c: x.c || '' }));
       if (d && d.exps && typeof d.exps === 'object') Object.keys(d.exps).forEach(k => { const e = d.exps[k]; if (validExp(e)) out.exps[e.id] = e; });
       if (d && Array.isArray(d.med)) out.med = d.med.filter(x => x && REGUAS[x.r] && typeof x.s === 'number' && typeof x.d === 'string').map(x => { const y = { r: x.r, d: x.d, s: x.s, c: x.c || '' }; if (x.x) y.x = x.x; return y; });
       if (d && Array.isArray(d.prev)) out.prev = d.prev.filter(x => x && typeof x.id === 'string' && typeof x.q === 'string' && typeof x.p === 'number' && typeof x.m === 'string' && typeof x.t === 'string').map(x => ({ id: x.id, q: x.q, p: x.p, m: x.m, t: x.t, r: x.r === 0 || x.r === 1 ? x.r : null, f: x.f || null }));
+      if (d && Array.isArray(d.hum)) out.hum = emOrdem(d.hum.filter(x => x && typeof x.id === 'string' && Object.prototype.hasOwnProperty.call(EMO, x.e) && typeof x.i === 'number' && typeof x.t === 'string' && x.t.length > 15).map(x => ({ id: x.id, t: x.t, e: x.e, i: Math.max(1, Math.min(10, x.i)), o: x.o || '', k: x.k === 0 || x.k === 1 ? x.k : null, s: Array.isArray(x.s) ? x.s.slice() : [], a: acaoDe[x.a] ? x.a : '', f: typeof x.f === 'number' ? x.f : null, g: x.g || '', n: x.n || '', x: x.x ? 1 : 0 })));
+      if (d && Array.isArray(d.dia)) out.dia = d.dia.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.d) && typeof x.v === 'number').map(x => ({ d: x.d, v: x.v, s: Array.isArray(x.s) ? x.s.slice() : [], n: x.n || '' }));
       return out;
     }
-    const hasAny = d => d.who5.length > 0 || Object.keys(d.exps).length > 0 || d.med.length > 0 || d.prev.length > 0;
+    const hasAny = d => d.who5.length > 0 || Object.keys(d.exps).length > 0 || d.med.length > 0 || d.prev.length > 0 || d.hum.length > 0 || d.dia.length > 0;
     /* o que foi registrado enquanto a conta ainda conectava */
     let antes = null;
     function desde(a, b) {
       const q = JSON.stringify, novos = k => { const tem = new Set(a[k].map(q)); return b[k].filter(x => !tem.has(q(x))); };
-      const out = { who5: novos('who5'), exps: {}, med: novos('med'), prev: novos('prev') };
+      const out = { who5: novos('who5'), exps: {}, med: novos('med'), prev: novos('prev'), hum: novos('hum'), dia: novos('dia') };
       Object.keys(b.exps).forEach(k => { if (!a.exps[k]) out.exps[k] = b.exps[k]; });
       return out;
     }
     function settle(mode, data) {
-      if (!api.ready && antes) data = merge(data, desde(antes, api.data));
+      if (!api.ready && antes) data = merge(data, desde(antes, api.data), true);
       api.mode = mode; api.data = data;
       if (!api.ready) { api.ready = true; resolveReady(); }
       onChange();
@@ -3012,16 +3396,20 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
         try { col = db.collection('data/users/' + uid); } catch (e) { settle('local', norm(read(K_LOCAL))); return; }
         let first = true;
         col.onSnapshot(function (snap) {
-          const next = { who5: [], exps: {}, med: [], prev: [] };
+          const next = { who5: [], exps: {}, med: [], prev: [], hum: [], dia: [] };
           snap.docs.forEach(doc => {
             const d = doc.data(); if (!d) return;
             if (doc.id === 'who5') next.who5 = norm({ who5: d.entries }).who5;
             else if (doc.id === 'med') next.med = norm({ med: d.entries }).med;
             else if (doc.id === 'prev') next.prev = norm({ prev: d.entries }).prev;
+            else if (doc.id === 'dia') next.dia = norm({ dia: d.entries }).dia;
+            else if (doc.id.indexOf('hum-') === 0) next.hum = next.hum.concat(norm({ hum: d.entries }).hum);
             else if (d.kind === 'exp' && validExp(d)) next.exps[doc.id] = JSON.parse(JSON.stringify(d));
           });
           /* com gravação em curso, vale o que está na tela */
-          ['who5', 'med', 'prev'].forEach(k => { if (emCurso.has(k)) next[k] = api.data[k]; });
+          ['who5', 'med', 'prev', 'dia'].forEach(k => { if (emCurso.has(k)) next[k] = api.data[k]; });
+          emCurso.forEach((n, id) => { if (id.indexOf('hum-') !== 0) return; const m = id.slice(4); next.hum = next.hum.filter(x => x.t.slice(0, 7) !== m).concat(porMes(api.data.hum, m)); });
+          emOrdem(next.hum);
           emCurso.forEach((n, id) => { if (id[0] !== 'e') return; if (api.data.exps[id]) next.exps[id] = api.data.exps[id]; else delete next.exps[id]; });
           if (first) {
             first = false;
@@ -3058,6 +3446,12 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     };
     api.saveMed = saveLista('med');
     api.savePrev = saveLista('prev');
+    api.saveDia = saveLista('dia');
+    api.saveHum = async function (x) {
+      await whenReady;
+      if (api.mode === 'conta' && col) { const m = x.t.slice(0, 7), v = JSON.parse(JSON.stringify(porMes(api.data.hum, m))); return queue('hum-' + m, () => col.doc('hum-' + m).set({ entries: v })); }
+      write(K_LOCAL, api.data);
+    };
     api.saveExp = async function (e) {
       await whenReady;
       if (api.mode === 'conta' && col) return queue(e.id, () => col.doc(e.id).set(expBody(e)));
@@ -3068,8 +3462,11 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
       if (api.mode === 'conta' && col) return queue(id, () => col.doc(id).delete());
       write(K_LOCAL, api.data);
     };
-    function merge(base, inc) {
-      const out = { who5: base.who5.slice(), exps: Object.assign({}, base.exps), med: base.med.slice(), prev: base.prev.slice() };
+    function merge(base, inc, novo) {
+      const out = { who5: base.who5.slice(), exps: Object.assign({}, base.exps), med: base.med.slice(), prev: base.prev.slice(), hum: base.hum.slice(), dia: base.dia.slice() };
+      inc.hum.forEach(x => { const i = out.hum.findIndex(y => y.id === x.id); if (i < 0) out.hum.push(x); else if (novo || (out.hum[i].f == null && x.f != null)) out.hum[i] = x; });
+      emOrdem(out.hum);
+      inc.dia.forEach(x => { const i = out.dia.findIndex(y => y.d === x.d); if (i < 0) out.dia.push(x); else if (novo) out.dia[i] = x; });
       const key = x => x.d + '|' + x.s + '|' + (x.c || '');
       const have = new Set(out.who5.map(key));
       inc.who5.forEach(x => { if (!have.has(key(x))) { out.who5.push(x); have.add(key(x)); } });
@@ -3089,11 +3486,12 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
       await whenReady;
       if (api.mode === 'conta' && col) {
         const d = JSON.parse(JSON.stringify(api.data)), w = [];
-        ['who5', 'med', 'prev'].forEach(k => { if (inc[k].length) w.push(queue(k, () => col.doc(k).set({ entries: d[k] }))); });
+        Array.from(new Set(inc.hum.map(x => x.t.slice(0, 7)))).forEach(m => w.push(queue('hum-' + m, () => col.doc('hum-' + m).set({ entries: porMes(d.hum, m) }))));
+        ['who5', 'med', 'prev', 'dia'].forEach(k => { if (inc[k].length) w.push(queue(k, () => col.doc(k).set({ entries: d[k] }))); });
         Object.keys(inc.exps).forEach(k => w.push(queue(k, () => col.doc(k).set(expBody(d.exps[k])))));
         if ((await Promise.all(w)).indexOf(false) >= 0) return -1;
       } else write(K_LOCAL, api.data);
-      return inc.who5.length + Object.keys(inc.exps).length + inc.med.length + inc.prev.length;
+      return inc.who5.length + Object.keys(inc.exps).length + inc.med.length + inc.prev.length + inc.hum.length + inc.dia.length;
     };
     api.acceptPending = async function () {
       const p = api.pending; if (!p) return;
@@ -3103,7 +3501,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
       toast('Dados levados para a sua conta.');
     };
     api.dismissPending = function () { api.pending = null; onChange(); };
-    api.exportJson = () => JSON.stringify({ app: 'Ars Virtutis', versao: 2, exportado: nowIso(), who5: api.data.who5, exps: api.data.exps, med: api.data.med, prev: api.data.prev }, null, 2);
+    api.exportJson = () => JSON.stringify({ app: 'Ars Virtutis', versao: 3, exportado: nowIso(), who5: api.data.who5, exps: api.data.exps, med: api.data.med, prev: api.data.prev, hum: api.data.hum, dia: api.data.dia }, null, 2);
     return api;
   })();
 
@@ -3187,6 +3585,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
       const box = h('div', { class: 'testbox' },
         h('div', { class: 'kv' }, h('span', null, 'Janela: ', h('b', null, p.w + (p.w === 1 ? ' semana' : ' semanas'))), h('span', null, 'Funcionou se: ', h('b', null, p.ok))));
       if (p.r) box.append(h('p', { style: 'margin:0;font-size:15px' }, h('b', null, 'Régua: ' + REGUAS[p.r].n + '. '), REGUAS[p.r].como));
+      if (/nota diária|afeto|humor (no|nos|do) dia/i.test(p.ok)) box.append(h('p', { style: 'margin:0;font-size:15px' }, 'A nota do dia se dá no ', h('button', { class: 'link', type: 'button', style: 'padding:0;font-size:inherit', onclick: () => { closeSheet(); tm.v = 'agora'; tm.e = null; goTab('termood'); } }, 'Termood'), '. O teste compara os dias com e sem a prática.'));
       if (p.falha) box.append(h('p', { style: 'margin:0;font-size:15px' }, 'Se não funcionar: ' + p.falha));
       const act = activeFor(p.id);
       box.append(h('div', { class: 'row' }, act
@@ -3312,7 +3711,10 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
   function renderStrip() {
     const box = $('#strip'); box.textContent = '';
     const act = Object.values(store.data.exps).filter(e => e.status === 'ativo');
-    box.hidden = !act.length;
+    const pd = pendente();
+    box.hidden = !act.length && !pd;
+    if (pd) box.append(h('div', { class: 'strip-item' }, h('button', { class: 't plain', type: 'button', onclick: () => goTab('termood') }, h('b', null, nomeEmo(pd.e) + ' ' + pd.i + '. E agora?'), h('span', null, 'Termood · ' + haQuanto(pd.t))),
+      h('button', { class: 'btn small', type: 'button', onclick: () => medeDeNovo(pd) }, 'Medir')));
     act.slice(0, 3).forEach(e => {
       const p = byId[e.p]; const total = e.weeks * 7;
       const day = Math.min(daysBetween(e.start, todayStr()) + 1, total);
@@ -3356,7 +3758,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     ORDER.forEach(v => lg.append(h('div', { class: 'it v-' + v }, h('span', { class: 'ic' }, icon(v)),
       h('div', null, h('b', null, V[v].la), ' ', h('span', { class: 'pt' }, V[v].pt), h('p', null, diz(v, 's') + ' ' + diz(v, 'crit'))))));
     const sm = $('#src-meta'); sm.textContent = '';
-    sm.append('Fontes: ', srcLinks(['bartels15', 'brown20', 'sheldon21', 'luhmann12', 'sheldon12', 'huta10', 'gollwitzer06', 'lally10', 'fang22', 'mauss11', 'topp15']));
+    sm.append('Fontes: ', ...srcLinks(['bartels15', 'brown20', 'sheldon21', 'luhmann12', 'sheldon12', 'huta10', 'gollwitzer06', 'lally10', 'fang22', 'mauss11', 'topp15']));
   }
   function renderDataStatus() {
     let t;
@@ -3556,6 +3958,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
         const bt = brierTeste(e);
         art.append(h('div', { class: 'kv' }, h('span', null, 'Previsões: ', h('b', null, String(bt.todas))), h('span', null, 'Resolvidas: ', h('b', null, String(bt.feitas))), h('span', null, 'Brier até aqui: ', h('b', null, bt.geral == null ? '—' : fmtS(r, bt.geral))), feito));
       } else art.append(h('div', { class: 'kv' }, h('span', null, 'Linha de base: ', h('b', null, who ? String(e.base.s) : fmtS(r, e.base.s))), h('span', null, who ? 'Último WHO-5: ' : 'Última medida: ', h('b', null, who ? String(lastScore(e)) : fmtS(r, lastScore(e)))), feito));
+      const ln = linhaNotaTeste(e); if (ln) art.append(ln);
       const doneToday = e.ticks.indexOf(todayStr()) >= 0;
       const ended = day >= total;
       art.append(h('div', { class: 'row' },
@@ -3569,6 +3972,7 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     } else {
       if (e.status === 'concluido' && e.end && typeof e.end.s === 'number') art.append(h('div', { class: 'result' }, resultParts(e)));
       else art.append(h('p', { class: 'small-t muted', style: 'margin:0' }, 'Interrompido em ' + fmtDate(e.end && e.end.d ? e.end.d : e.start) + '.'));
+      const lf = linhaNotaTeste(e); if (lf) art.append(lf);
       art.append(h('div', { class: 'row' }, twoStep('Remover', 'Confirmar remoção', () => removeExp(e.id))));
     }
     return art;
@@ -4042,8 +4446,500 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     } });
   }
 
+  /* ───────── TERMOOD ─────────
+     Três salas: quente (agitado), amena (bom), fria (para baixo). A temperatura decide o tipo de ajuda:
+     de 8 para cima as perguntas somem; de 4 a 7 importa se dá para mexer na causa; até 3, nada a fazer. */
+  const tm = { v: 'agora', e: null, i: 6, o: 'casa', k: null, s: [], a: null, sei: false, mais: false, vib: true, reg: null };
+  try {
+    const u = JSON.parse(localStorage.getItem('arsv:termood') || 'null');
+    if (u) { if (LUGARES.some(l => l[0] === u.o)) tm.o = u.o; tm.vib = u.vib !== false; }
+  } catch (e) { /* sem preferências salvas */ }
+  function guardaTm() { try { localStorage.setItem('arsv:termood', JSON.stringify({ o: tm.o, vib: tm.vib })); } catch (e) { /* idem */ } }
+
+  const ladoDe = e => EMO[e].l, salaDe = e => SALAS[ladoDe(e)], tintaDe = e => 'q-' + salaDe(e).c;
+  const nomeEmo = e => EMO[e].n + (EMO[e].sub ? ', ' + EMO[e].sub : '');
+  const faixaDe = i => (i <= 3 ? 0 : i <= 7 ? 1 : 2);
+  const fraseDe = (e, i) => (faixaDe(i) === 2 && EMO[e].alto) || salaDe(e).fr[faixaDe(i)];
+  const troca = (t, e) => t.replace('{a}', EMO[e].ar).replace('{e}', EMO[e].n.toLowerCase());
+  const dificil = x => ladoDe(x.e) !== 'b';
+  const lugarDe = o => (LUGARES.find(l => l[0] === o) || ['', ''])[1];
+  const tempoDe = t => (t ? t + ' min' : 'já');
+  const vezes = n => n + (n === 1 ? ' vez' : ' vezes');
+  /* o dia vira às 4 da manhã, para a nota dada de madrugada ficar no dia certo */
+  const diaTm = iso => { const d = iso ? new Date(iso) : new Date(); d.setHours(d.getHours() - 4); return todayStr(d); };
+  const horaCabe = (hr, j) => !j || (j[0] <= j[1] ? hr >= j[0] && hr < j[1] : hr >= j[0] || hr < j[1]);
+  const vibra = p => { if (tm.vib && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* sem vibração */ } } };
+  const calmo = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function haQuanto(iso) {
+    const m = Math.round((Date.now() - new Date(iso)) / 6e4);
+    return m < 2 ? 'agora há pouco' : m < 60 ? 'há ' + m + ' min' : 'há ' + Math.round(m / 60) + ' h';
+  }
+
+  /* ── o que os registros dizem ── */
+  function resumo(l) { return { n: l.length, m: l.length ? media(l.map(x => x.i - x.f)) : 0 }; }
+  const medidos = () => store.data.hum.filter(x => x.f != null && dificil(x));
+  const efeitoDe = id => resumo(medidos().filter(x => x.a === id));
+  const controle = () => resumo(medidos().filter(x => !x.a || x.a === 'esperar'));
+  function pendente() {
+    const l = store.data.hum.filter(x => x.f == null && !x.x && dificil(x) && x.i >= 4 && Date.now() - new Date(x.t) < 108e5 && (!x.a || (acaoDe[x.a] && acaoDe[x.a].t > 0)));
+    return l.length ? l[l.length - 1] : null;
+  }
+  function receitas() {
+    const tem = new Set();
+    return store.data.hum.filter(x => x.n && !dificil(x)).reverse().filter(x => { const k = x.n.toLowerCase(); if (tem.has(k)) return false; tem.add(k); return true; });
+  }
+  /* nota do dia nos dias com e sem a prática de um teste */
+  function notaComSem(e) {
+    const fim = e.end && e.end.d ? localDay(e.end.d) : todayStr(), com = [], sem = [];
+    store.data.dia.forEach(x => { if (x.d >= e.start && x.d <= fim) (e.ticks.indexOf(x.d) >= 0 ? com : sem).push(x.v); });
+    return com.length >= 3 && sem.length >= 3 ? { c: media(com), nc: com.length, s: media(sem), ns: sem.length } : null;
+  }
+  function linhaNotaTeste(e) {
+    const r = notaComSem(e);
+    return r ? h('p', { class: 'small-t', style: 'margin:0' }, 'Nota do dia: ', h('b', null, num1(r.c)), ' nos ' + r.nc + ' dias com a prática e ', h('b', null, num1(r.s)), ' nos ' + r.ns + ' sem.') : null;
+  }
+
+  /* ── fila de sugestões ── */
+  const PRIOR = { columna: 2, probabile: 1.6, experimentum: 1.2 };
+  function fila() {
+    const E = EMO[tm.e], hr = new Date().getHours(), alto = tm.i >= 8, hoje = Math.floor(Date.now() / 864e5);
+    const agorinha = store.data.hum.filter(x => x.a && Date.now() - new Date(x.t) < 36e5).map(x => x.a); /* o que acabou de ser feito dá a vez */
+    return ACOES.map((a, j) => {
+      const w = a.w[tm.e] || 0, flag = E.l !== 'b' && a.su && tm.s.indexOf(a.su) >= 0 && (!a.se || a.se === E.l);
+      if (!w && !flag) return null;
+      if (tm.i < a.i[0] || tm.i > a.i[1] || !horaCabe(hr, a.h)) return null;
+      if (a.o && a.o.indexOf(tm.o) < 0) return null;
+      if (a.k != null && tm.k != null && a.k !== tm.k) return null;
+      const ef = efeitoDe(a.id), pr = PRIOR[a.v] || 1;
+      let n = w * 10 + pr * 2 + (flag ? 45 : 0);
+      if (a.k != null) n += a.k === tm.k ? 12 : -6; /* sem a resposta sobre a causa, as neutras vêm antes */
+      if (agorinha.indexOf(a.id) >= 0) n -= 18;
+      if (alto && E.l === 'q' && a.corpo) n += 15;
+      if (alto && E.g && a.gente) n += 25;
+      /* o que aconteceu em você, puxado para a média dos estudos enquanto há poucas medidas */
+      n += ((ef.n * ef.m + 4 * pr) / (ef.n + 4) - pr) * 4;
+      n += (hoje * 7 + j * 13) % 10 * .3; /* quase empatadas revezam de um dia para o outro */
+      return { a: a, n: n };
+    }).filter(Boolean).sort((x, y) => y.n - x.n).map(x => x.a);
+  }
+  function alternativas(f, hero) {
+    const out = [];
+    [[0, 3], [4, 15], [16, 99]].forEach(q => { const a = f.find(y => y !== hero && out.indexOf(y) < 0 && y.t >= q[0] && y.t <= q[1]); if (a) out.push(a); });
+    return out;
+  }
+  function passosDe(a) {
+    const r = a.id === 'dez' ? receitas().slice(0, 4).map(x => x.n) : [];
+    return r.length ? ['Escolha uma das suas: ' + r.join('; ') + '.'].concat(a.ps.slice(1)) : a.ps;
+  }
+
+  /* ── registrar ── */
+  function registra(a, mais) {
+    const ferve = ladoDe(tm.e) === 'q' && tm.i >= 8;
+    const x = Object.assign({ id: 'h' + Date.now().toString(36), t: nowIso(), e: tm.e, i: tm.i, o: ferve ? '' : tm.o, k: tm.k, s: tm.s.slice(), a: a || '', f: null, g: '', n: '', x: 0 }, mais || {});
+    store.data.hum.push(x); store.saveHum(x);
+    return x;
+  }
+  function apagaHum(x) {
+    const i = store.data.hum.findIndex(y => y.id === x.id); if (i < 0) return;
+    store.data.hum.splice(i, 1); store.saveHum(x); renderAll();
+  }
+  function entra(e, i) {
+    const d = diaTm(), ult = store.data.hum.filter(x => diaTm(x.t) === d).pop();
+    Object.assign(tm, { v: 'agora', e: e, i: i || 6, k: null, a: null, sei: false, mais: false, reg: null, s: ult ? ult.s.filter(x => x === 'sono' || x === 'ressaca') : [] });
+    renderTermood(); window.scrollTo(0, 0);
+    const t = $('#tm-campo h2'); if (t) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } }
+  }
+  function sai() { Object.assign(tm, { e: null, a: null, sei: false, mais: false, reg: null }); renderTermood(); window.scrollTo(0, 0); }
+
+  /* ── telas ── */
+  let respiro = null, chaveBanho = '';
+  function paraRespiro() { if (respiro) { respiro(); respiro = null; } }
+  function renderTermood(leve) {
+    const box = $('#tm-corpo');
+    $('#tm-como').hidden = tm.v !== 'agora' || !!tm.e;
+    if (leve && tm.v === 'agora' && tm.e && $('#tm-campo')) { atualizaBanho(); return; }
+    paraRespiro();
+    box.textContent = '';
+    if (tm.v === 'mapa') renderMapa(box); else if (tm.e) renderBanho(box); else renderSalas(box);
+  }
+  function seg(rotulo, ops, val, muda, classe) {
+    return h('div', { class: 'tm-seg' + (classe ? ' ' + classe : ''), role: 'group', 'aria-label': rotulo }, ops.map(o =>
+      h('button', { type: 'button', 'aria-pressed': val === o[0] ? 'true' : 'false', onclick: () => muda(o[0]) }, o[1])));
+  }
+  function topoTm() {
+    return h('header', { class: 'mast tm-mast' }, h('h2', { class: 'mark' }, 'THERMAE'),
+      h('p', { class: 'tagline' }, tm.v === 'mapa' ? 'Termood: o clima aí dentro, até aqui.' : 'Termood: que temperatura faz aí dentro?'),
+      seg('Vista', [['agora', 'Agora'], ['mapa', 'Mapa']], tm.v, v => { tm.v = v; renderTermood(); window.scrollTo(0, 0); }, 'tm-vistas'));
+  }
+  function faixaPendente(p) {
+    return h('div', { class: 'tm-linha', style: 'margin:0 0 14px' },
+      h('div', null, h('b', null, nomeEmo(p.e) + ' ' + p.i + '. E agora?'), h('span', null, haQuanto(p.t) + (p.a ? ' · ' + troca(acaoDe[p.a].n, p.e) : ''))),
+      h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('button', { class: 'btn small', type: 'button', onclick: () => medeDeNovo(p) }, 'Medir'),
+        h('button', { class: 'btn small alt', type: 'button', 'aria-label': 'Deixar sem medir', onclick: () => { p.x = 1; store.saveHum(p); renderAll(); } }, icon('close'))));
+  }
+  function avisoPadrao() {
+    const hoje = diaTm(), dias = new Set(), perto = d => { const n = daysBetween(d, hoje); return n >= 0 && n < 14; };
+    store.data.hum.forEach(x => { const d = diaTm(x.t); if (ladoDe(x.e) === 'f' && EMO[x.e].g && x.i >= 6 && perto(d)) dias.add(d); });
+    store.data.dia.forEach(x => { if (x.v <= 3 && perto(x.d)) dias.add(x.d); });
+    if (dias.size >= 7) return h('div', { class: 'notice cave', style: 'margin-bottom:14px' }, h('b', null, dias.size + ' dias ruins em duas semanas. '), 'Isto já não é assunto de aplicativo. Responda o WHO-5 e converse com um profissional.',
+      h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn small', type: 'button', onclick: () => { ui.bk = 1; saveUi(); renderParte(); goTab('testar'); } }, 'Responder o WHO-5'), h('button', { class: 'btn small alt', type: 'button', onclick: goHelp }, 'Quando procurar ajuda')));
+    const n = store.data.hum.filter(x => diaTm(x.t) === hoje).length;
+    if (n >= 6) return h('div', { class: 'notice', style: 'margin-bottom:14px' }, h('b', null, 'Medida número ' + n + ' de hoje. '), 'Medir demais também esquenta. Feche o app, viva um pouco e volte se piorar.');
+    return null;
+  }
+  function renderSalas(box) {
+    box.append(topoTm());
+    const p = pendente(), av = avisoPadrao();
+    if (p) box.append(faixaPendente(p));
+    if (av) box.append(av);
+    const sala = (c, ico) => {
+      const A = SALAS[c], b = (e, n) => h('button', { type: 'button', onclick: () => entra(e) }, n || EMO[e].n);
+      const vira = (v, n) => h('button', { type: 'button', class: 'sei', onclick: () => { tm.sei = v; renderTermood(); const x = $('.sala.q-amena button'); if (x) x.focus({ preventScroll: true }); } }, n);
+      return h('section', { class: 'sala q-' + A.c, 'aria-label': 'Sala ' + (c === 'f' ? 'fria' : A.c) }, icon(ico), h('h3', null, A.la, h('span', null, A.pt)),
+        c === 'b' && tm.sei ? [h('p', null, 'O corpo está'), b('sh', 'Acelerado'), b('sc', 'Pesado'), vira(false, 'Voltar')] : [A.e.map(e => b(e)), c === 'b' ? vira(true, 'Sei lá') : null]);
+    };
+    box.append(h('div', { class: 'arcada', role: 'group', 'aria-label': 'O que você está sentindo' }, sala('q', 'vapor'), sala('b', 'sol'), sala('f', 'gelo')), linhaNota());
+  }
+  function linhaNota() {
+    const d = diaTm(), x = store.data.dia.find(y => y.d === d);
+    return h('div', { class: 'tm-linha' }, h('div', null, h('b', null, x ? 'Nota de hoje: ' + x.v : 'Nota de hoje'), h('span', null, x ? x.n || 'Dá para mudar até as 4 da manhã.' : 'Uma por dia, boa ou ruim. É ela que entra nos testes.')),
+      h('button', { class: 'btn small' + (x ? ' alt' : ''), type: 'button', onclick: abreNota }, x ? 'Mudar' : 'Dar nota'));
+  }
+
+  /* termômetro: um range com bulbo; serve na tela e na reavaliação */
+  function termometro(op) {
+    const pos = v => 'calc(16px + (100% - 32px) * ' + ((v - op.min) / (op.max - op.min)).toFixed(4) + ')';
+    const inp = h('input', { type: 'range', min: op.min, max: op.max, step: 1, value: op.val, id: op.id, 'aria-label': op.rotulo });
+    const pinta = () => inp.style.setProperty('--p', pos(Number(inp.value)));
+    inp.addEventListener('input', () => { pinta(); op.muda(Number(inp.value)); });
+    pinta();
+    const g = h('div', { class: 'graus', 'aria-hidden': 'true' });
+    for (let v = op.min; v <= op.max; v++) g.append(h('span', { style: 'left:' + pos(v) }, v));
+    if (op.antes != null) g.append(h('span', { class: 'antes', style: 'left:' + pos(op.antes) }, 'antes'));
+    return h('div', { style: op.antes != null ? 'padding-top:14px' : null }, h('div', { class: 'termo' }, h('i'), h('div', { class: 'termo-tubo' }, inp)), g);
+  }
+  function renderBanho(box) {
+    const E = EMO[tm.e];
+    box.append(h('div', { class: 'campo ' + tintaDe(tm.e), id: 'tm-campo' },
+      h('div', { class: 'campo-topo' }, h('button', { type: 'button', onclick: sai }, icon('volta'), 'Salas'), h('span', null, salaDe(tm.e).la)),
+      h('div', { class: 'campo-meio' }, h('div', null, h('h2', { tabindex: '-1' }, E.n, E.sub ? h('small', null, E.sub) : null), h('p', { class: 'fr', id: 'tm-fr', 'aria-live': 'polite' })),
+        h('div', { class: 'nicho' }, h('b', { id: 'tm-num' }), h('span', null, 'de 10'))),
+      termometro({ id: 'tm-i', min: 1, max: 10, val: tm.i, rotulo: 'Quanto, de 1 a 10', muda: v => { tm.i = v; atualizaBanho(); } })),
+      h('div', { id: 'tm-resto', class: tintaDe(tm.e) }));
+    atualizaBanho(true);
+  }
+  function caixaGrave() {
+    return h('div', { class: 'tm-grave', role: 'note' },
+      h('p', null, h('b', null, 'Isto está pesado, e não precisa ser carregado sem ajuda. '), 'Se passou pela sua cabeça morrer ou se machucar, pare por aqui e fale com alguém agora.'),
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: 'tel:188' }, 'Ligar 188 · CVV'), h('a', { class: 'btn', href: 'tel:192' }, 'Ligar 192 · SAMU')),
+      h('p', { class: 'small-t' }, 'O CVV atende 24 horas, de graça, e tem chat em cvv.org.br. Não precisa estar em crise para ligar.'));
+  }
+  function atualizaBanho(forca) {
+    const E = EMO[tm.e], i = tm.i, fx = faixaDe(i), ferve = E.l === 'q' && fx === 2, grave = !!E.g && fx === 2, f = fila();
+    if (tm.a && tm.a !== 'esperar' && !f.some(a => a.id === tm.a)) tm.a = null;
+    const hero = (tm.a && acaoDe[tm.a]) || f[0] || acaoDe.esperar;
+    const so = hero.id === 'deixa' && !tm.mais, alt = ferve || so ? [] : alternativas(f, hero), p = pendente();
+    $('#tm-campo').style.setProperty('--q', String(Math.round((i - 1) / 9 * 100)));
+    $('#tm-num').textContent = String(i);
+    if ($('#tm-fr').textContent !== fraseDe(tm.e, i)) $('#tm-fr').textContent = fraseDe(tm.e, i);
+    const chave = [tm.e, fx, i >= 9, hero.id, alt.map(a => a.id).join(), tm.o, tm.k, tm.s.join(), tm.mais, p ? p.id : ''].join('|');
+    if (!forca && chave === chaveBanho) return;
+    chaveBanho = chave;
+    const r = $('#tm-resto'); paraRespiro(); r.textContent = '';
+    const nota = t => r.append(h('p', { class: 'tm-nota', style: 'margin-top:14px;color:var(--ink)' }, t));
+    if (p && p.e === tm.e && !tm.reg) r.append(h('div', { style: 'height:14px' }), faixaPendente(p));
+    if (grave) r.append(caixaGrave());
+    if (tm.e === 'ra' && fx === 2) nota('Se alguém pode se machucar, afaste-se primeiro. Emergência: 190 ou 192.');
+    if (!ferve) {
+      r.append(h('div', { class: 'tm-q' }, seg('Onde você está', LUGARES, tm.o, o => { tm.o = o; tm.a = null; guardaTm(); atualizaBanho(); })));
+      if (E.l === 'q' && fx === 1) r.append(h('div', { class: 'tm-q em-linha' }, h('span', null, 'Dá para mexer na causa hoje?'), seg('Dá para mexer na causa hoje', [[1, 'Dá'], [0, 'Não dá']], tm.k, k => { tm.k = tm.k === k ? null : k; tm.a = null; atualizaBanho(); })));
+    }
+    if (E.l === 'b') r.append(painelReceita());
+    r.append(heroi(hero, f, ferve));
+    if (i >= 9 && (tm.e === 'an' || tm.e === 'me' || tm.e === 'sh')) nota('Coração disparado e falta de ar são comuns no pânico, e passam. Dor no peito que não cede, desmaio, ou se você nunca sentiu isto: 192.');
+    if (!ferve && !grave && E.l !== 'b' && fx > 0) r.append(h('div', { class: 'tm-q', style: 'margin-top:20px' }, h('span', null, 'Suspeitos de sempre. Teve algum hoje?'), h('div', { class: 'tm-chips' }, SUSPEITOS.map(s => h('button', { class: 'chip', type: 'button', 'aria-pressed': tm.s.indexOf(s[0]) >= 0 ? 'true' : 'false',
+      onclick: () => { const j = tm.s.indexOf(s[0]); if (j < 0) tm.s.push(s[0]); else tm.s.splice(j, 1); tm.a = null; atualizaBanho(); } }, s[1]))),
+      SUSPEITOS.filter(s => tm.s.indexOf(s[0]) >= 0).map(s => h('p', { class: 'tm-nota' }, s[2], s[3].length ? [' ', srcLinks(s[3])] : null))));
+    if (so) r.append(h('p', { class: 'tm-pe' }, h('button', { class: 'link', type: 'button', onclick: () => { tm.mais = true; atualizaBanho(); } }, 'Quero fazer algo mesmo assim')));
+    const lista = E.l === 'b' || ferve || grave || so || hero.controle ? alt : alt.concat(acaoDe.esperar);
+    if (lista.length) r.append(h('div', { class: 'tm-alt' }, h('h4', null, 'OU ENTÃO'), lista.map(a => h('button', { type: 'button', class: a.v ? 'v-' + a.v : null, onclick: () => { tm.a = a.id; atualizaBanho(); const c = $('.tm-hero'); if (c) c.scrollIntoView({ block: 'center' }); } },
+      h('span', null, tempoDe(a.t)), h('b', null, troca(a.n, tm.e)), a.v ? icon(a.v) : h('span')))));
+    if (E.l !== 'b') r.append(h('p', { class: 'tm-pe' }, h('button', { class: 'link', type: 'button', onclick: goHelp }, 'Preciso de ajuda agora')));
+  }
+  function painelReceita() {
+    const inp = h('input', { class: 'tm-campo', id: 'tm-rec', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Violão com a janela aberta' });
+    const vai = () => { const n = inp.value.trim(); if (!n) { toast('Escreva o que levou a isto.'); inp.focus(); return; } registra('', { n: n }); sai(); renderAll(); toast('Receita guardada. Ela volta num dia frio.'); };
+    return h('form', { class: 'tm-hero', onsubmit: ev => { ev.preventDefault(); vai(); } }, h('label', { for: 'tm-rec', style: 'font:600 21px/1.2 var(--f-serif)' }, 'O que levou a isto?'),
+      h('p', { class: 'tm-nota', style: 'margin:-4px 0 0' }, 'Vira receita, e o app te lembra dela quando esfriar.'), inp, h('div', { class: 'row' }, h('button', { class: 'btn tm-ida', type: 'submit' }, 'Guardar a receita')));
+  }
+  function heroi(a, f, ferve) {
+    const ef = efeitoDe(a.id), bom = ladoDe(tm.e) === 'b', c = h('article', { class: 'tm-hero' + (a.v ? ' v-' + a.v : '') });
+    const junto = ferve && a.tp === 'respira';
+    if (junto) c.className += ' junto'; else c.append(h('div', { class: 'topo' }, a.v ? seal(a.v) : h('b', null, a.controle ? 'Grupo-controle' : ''), h('span', null, tempoDe(a.t))));
+    c.append(h('h3', null, troca(a.n, tm.e)));
+    if (a.cond) c.append(h('p', { class: 'tm-nota', style: 'margin:0' }, a.cond + '.'));
+    if (junto) {
+      const b = h('div'); c.append(b);
+      respiro = bacia(b, { cada: s => { if (s > 20 && !tm.reg) tm.reg = registra(a.id); } });
+    } else c.append(h('ol', { class: 'tm-passos' }, passosDe(a).map(p => h('li', null, h('span', null, troca(p, tm.e))))));
+    if (a.obs) c.append(h('p', { class: 'tm-nota', style: 'margin:0' }, a.obs));
+    if (ef.n >= 2) c.append(h('p', { class: 'tm-eu' }, 'Em você: ' + (ef.m > 0 ? 'desceu ' + num1(ef.m) : ef.m < 0 ? 'subiu ' + num1(-ef.m) : 'não mexeu') + ' em média, em ' + vezes(ef.n) + '.'));
+    const ida = h('button', { class: 'btn tm-ida', type: 'button' }, junto ? 'Medir de novo' : a.tp === 'nada' ? 'Registrar e seguir' : a.tp === 'respira' ? 'Respirar junto' : a.tp === 'tempo' ? 'Começar' : a.tp === 'faz' ? 'Vou fazer' : 'Escrever');
+    ida.addEventListener('click', () => {
+      if (junto) { const x = tm.reg || registra(a.id); tm.reg = null; paraRespiro(); medeDeNovo(x); }
+      else if (a.tp === 'nada') { registra(a.id); sai(); renderAll(); toast('Registrado.'); }
+      else abreAcao(a);
+    });
+    const row = h('div', { class: 'row' }, ida), j = f.indexOf(a);
+    if (f.length > 1 && !(a.id === 'deixa' && !tm.mais)) row.append(h('button', { class: 'btn alt', type: 'button', onclick: () => { tm.a = f[(j + 1) % f.length].id; atualizaBanho(); } }, 'Outra'));
+    c.append(row);
+    if (a.tp !== 'nada') c.append(h('p', { style: 'margin:-4px 0 0;text-align:center' }, h('button', { class: 'link', type: 'button', onclick: () => { registra(''); sai(); renderAll(); toast(bom ? 'Registrado.' : 'Registrado. Daqui a pouco, meça de novo.'); } }, 'Só registrar')));
+    const d = h('details', null, h('summary', null, 'Por que isto'), h('p', null, a.pq));
+    if (a.s.length) d.append(h('p', { class: 'srcline' }, 'Fontes: ', srcLinks(a.s)));
+    if (a.p && byId[a.p]) d.append(h('button', { class: 'lk v-' + byId[a.p].v, type: 'button', onclick: () => openSheet(a.p) }, icon(byId[a.p].v), 'Ficha: ' + byId[a.p].n));
+    c.append(d);
+    return c;
+  }
+
+  /* ── bacia que respira: duas inspirações e uma saída longa ── */
+  function bacia(host, op) {
+    const F = [[2.3, 'Inspire', .68, 60], [1.1, 'Mais um pouco', 1, 35], [6.1, 'Solte devagar', 0, 170]], ciclo = 9.8, para = calmo();
+    const NS = 'http://www.w3.org/2000/svg', el = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const s = el('svg', { viewBox: '-120 -120 240 240', 'aria-hidden': 'true' });
+    [[113, 7, '8 4.200', .42], [102, 5, '5.500 4', .26]].forEach(r => s.append(el('circle', { r: r[0], fill: 'none', stroke: 'currentColor', 'stroke-width': r[1], 'stroke-dasharray': r[2], opacity: r[3] })));
+    const disco = el('circle', { r: para ? 84 : 64, style: 'fill:var(--agua)' }); s.append(disco);
+    const txt = h('span', null, ''), num = h('small', null, '');
+    host.append(h('div', { class: 'bacia', role: 'img', 'aria-label': 'Guia de respiração: inspire pelo nariz, puxe mais um pouco de ar e solte devagar pela boca' }, s, h('div', { class: 'diz' }, txt, num)));
+    let raf = 0, vivo = true, fase = -1; const t0 = performance.now();
+    function passo(agora) {
+      if (!vivo) return;
+      const seg1 = Math.max(0, (agora - t0) / 1000), c = seg1 % ciclo;
+      let k = 0, a = 0;
+      while (k < 2 && c >= a + F[k][0]) { a += F[k][0]; k++; }
+      const q = Math.min(1, (c - a) / F[k][0]), de = F[(k + 2) % 3][2];
+      if (!para) disco.setAttribute('r', (64 + 33 * (de + (F[k][2] - de) * (.5 - Math.cos(Math.PI * q) / 2))).toFixed(1));
+      if (k !== fase) { fase = k; txt.textContent = F[k][1]; vibra(F[k][3]); }
+      const falta = String(Math.max(1, Math.ceil(F[k][0] - (c - a)))); if (num.textContent !== falta) num.textContent = falta;
+      if (op && op.cada) op.cada(seg1);
+      raf = requestAnimationFrame(passo);
+    }
+    raf = requestAnimationFrame(passo);
+    return () => { vivo = false; cancelAnimationFrame(raf); };
+  }
+  function relogio(host, min, fim) {
+    const NS = 'http://www.w3.org/2000/svg', C = 2 * Math.PI * 104, ate = Date.now() + min * 6e4;
+    const el = at => { const e = document.createElementNS(NS, 'circle'); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '-120 -120 240 240'); s.setAttribute('aria-hidden', 'true');
+    const arco = el({ r: 104, fill: 'none', stroke: 'currentColor', 'stroke-width': 12, 'stroke-dasharray': C, 'stroke-linecap': 'butt', transform: 'rotate(-90)' });
+    s.append(el({ r: 104, fill: 'none', stroke: 'currentColor', 'stroke-width': 12, opacity: .22 }), arco);
+    const t = h('big', { role: 'timer' });
+    host.append(h('div', { class: 'bacia', style: 'width:230px;--agua-t:currentColor' }, s, h('div', { class: 'diz' }, t)));
+    let acabou = false;
+    const pinta = () => {
+      const r = Math.max(0, ate - Date.now()), sg = Math.ceil(r / 1000);
+      t.textContent = Math.floor(sg / 60) + ':' + pad(sg % 60);
+      arco.setAttribute('stroke-dashoffset', (C * (1 - r / (min * 6e4))).toFixed(1));
+      if (!r && !acabou) { acabou = true; clearInterval(iv); vibra([200, 120, 200]); fim(); }
+    };
+    const iv = setInterval(pinta, 250); pinta();
+    return () => clearInterval(iv);
+  }
+  function telaAcesa() {
+    let w = null, fim = false;
+    if (navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { if (fim) x.release().catch(() => {}); else w = x; }, () => {});
+    return () => { fim = true; if (w) w.release().catch(() => {}); };
+  }
+  function salaCheia(x, crumb, titulo, kids) {
+    const M = $('#modal');
+    if (limpaModal) { const f = limpaModal; limpaModal = null; f(); }
+    M.className = 'layer modal tm-cheia ' + (x ? tintaDe(x.e) : 'q-amena'); M.textContent = '';
+    M.append(h('div', { class: 'in' }, layerTop(crumb, closeModal), h('div', { class: 'sh-head' }, h('h2', { class: 'sh-title', id: 'md-title' }, titulo)), kids));
+    showLayer(M);
+  }
+  function abreAcao(a) {
+    const x = registra(a.id), bom = !dificil(x), corpo = h('div'), para = [];
+    const fim = () => { if (bom) { closeModal(); sai(); renderAll(); toast('Feito.'); } else medeDeNovo(x); };
+    const passos = h('ol', { class: 'tm-passos', style: 'margin-top:16px' }, passosDe(a).map(p => h('li', null, h('span', null, troca(p, x.e)))));
+    const pe = (rot, naoDeu) => h('div', { class: 'row', style: 'margin-top:22px' }, h('button', { class: 'btn', type: 'button', onclick: fim }, rot),
+      naoDeu ? h('button', { class: 'btn alt', type: 'button', onclick: () => { closeModal(); apagaHum(x); } }, 'Não deu') : null);
+    renderAll();
+    salaCheia(x, 'TERMOOD', troca(a.n, x.e), corpo);
+    if (a.tp === 'respira') {
+      const palco = h('div'), barra = h('i', { style: 'width:0%' }); let min = 3, ligado = null;
+      const roda = () => {
+        if (ligado) ligado();
+        palco.textContent = ''; let foi = false;
+        ligado = bacia(palco, { cada: s => { const q = s / (min * 60); barra.style.width = Math.min(100, q * 100).toFixed(1) + '%'; if (q >= 1 && !foi) { foi = true; vibra([200, 120, 200]); fim(); } } });
+      };
+      const escolhe = h('div'), pinta = () => { escolhe.textContent = ''; escolhe.append(seg('Duração', [[1, '1 min'], [3, '3 min'], [5, '5 min']], min, v => { min = v; pinta(); roda(); })); };
+      pinta(); roda();
+      const vb = navigator.vibrate ? h('button', { class: 'link', type: 'button' }, tm.vib ? 'Desligar a vibração' : 'Vibrar no ritmo') : null;
+      if (vb) vb.addEventListener('click', () => { tm.vib = !tm.vib; guardaTm(); vb.textContent = tm.vib ? 'Desligar a vibração' : 'Vibrar no ritmo'; vibra(60); });
+      corpo.append(h('div', { style: 'margin-top:12px' }, escolhe), palco, h('div', { class: 'bar', style: 'margin-top:14px;background:rgba(0,0,0,.2);--vc:#fdfaf3' }, barra),
+        h('p', { style: 'margin:12px 0 0;text-align:center' }, 'Pelo nariz, mais um golinho de ar, e solte pela boca.', vb ? [h('br'), vb] : null), h('div', { class: 'row', style: 'margin-top:12px;justify-content:center' }, h('button', { class: 'btn', type: 'button', onclick: fim }, 'Já deu')));
+      para.push(() => { if (ligado) ligado(); }, telaAcesa());
+    } else if (a.tp === 'tempo') {
+      const r = h('div', { style: 'margin-top:10px' });
+      corpo.append(passos, r, pe('Terminei', true));
+      para.push(relogio(r, a.t, fim), telaAcesa());
+    } else if (a.tp === 'escreve') {
+      corpo.append(passos, h('textarea', { id: 'tm-txt', 'aria-label': 'Escreva aqui', placeholder: 'Escreva aqui. Nada disto é salvo.' }), pe('Pronto', true));
+    } else if (a.tp === 'rasga') {
+      const ta = h('textarea', { id: 'tm-txt', style: 'margin-top:0', 'aria-label': 'Escreva aqui', placeholder: 'O que aconteceu, e o que você pensa disso. Nada é salvo.' }), papel = h('div', { class: 'papel' }, ta);
+      const rasga = h('button', { class: 'btn', type: 'button' }, 'Rasgar');
+      rasga.addEventListener('click', () => {
+        if (!ta.value.trim()) { toast('Escreva antes de rasgar.'); ta.focus(); return; }
+        rasga.disabled = true; rasgaPapel(papel, ta, () => medeDeNovo(x));
+      });
+      corpo.append(papel, h('p', { class: 'small-t', style: 'margin:10px 0 0' }, 'Nos estudos era papel de verdade, no lixo ou no triturador. Se tiver um à mão, melhor.'), h('div', { class: 'row', style: 'margin-top:16px' }, rasga, h('button', { class: 'btn alt', type: 'button', onclick: fim }, 'Rasguei no papel')));
+    } else corpo.append(passos, pe('Feito', true));
+    limpaModal = () => para.forEach(f => f());
+  }
+  function rasgaPapel(papel, ta, fim) {
+    const texto = ta.value, alt = ta.offsetHeight; ta.value = '';
+    vibra([40, 50, 40, 50, 90]);
+    if (calmo() || !papel.animate) { fim(); return; }
+    papel.style.height = alt + 'px'; ta.style.visibility = 'hidden';
+    const n = 7, cx = h('div', { class: 'tiras', 'aria-hidden': 'true' }); papel.append(cx);
+    let ult = null;
+    for (let i = 0; i < n; i++) {
+      const t = h('div', { class: 'tira', style: 'clip-path:polygon(' + (i / n * 100) + '% 0,' + ((i + 1) / n * 100) + '% 0,' + ((i + 1) / n * 100 + (i < n - 1 ? 1.5 : 0)) + '% 50%,' + ((i + 1) / n * 100) + '% 100%,' + (i / n * 100) + '% 100%,' + (i / n * 100 + (i ? 1.5 : 0)) + '% 50%)' }, texto);
+      cx.append(t);
+      const giro = (i - (n - 1) / 2) * 5 + (i % 2 ? 6 : -6);
+      ult = t.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (i - 3) * 5 + 'px,' + (i % 2 ? 10 : -6) + 'px)', opacity: 1, offset: .25 }, { transform: 'translate(' + (i - 3) * 22 + 'px,70vh) rotate(' + giro + 'deg)', opacity: 0 }], { duration: 1150 + i * 60, easing: 'cubic-bezier(.45,.05,.7,.4)', fill: 'forwards' });
+    }
+    ult.onfinish = fim;
+  }
+
+  /* ── medir de novo ── */
+  function medeDeNovo(x) {
+    let v = x.i, g = x.g, o = x.o;
+    const num = h('b', null, String(v)), corpo = h('div'), perguntas = h('div');
+    const pinta = () => {
+      perguntas.textContent = '';
+      if (!x.o) perguntas.append(h('div', { class: 'tm-q' }, h('span', null, 'Onde foi?'), seg('Onde foi', LUGARES, o, y => { o = y; pinta(); })));
+      perguntas.append(h('div', { class: 'tm-q' }, h('span', null, 'O que acendeu isto?'), h('div', { class: 'tm-chips' }, GATILHOS.map(t => h('button', { class: 'chip', type: 'button', 'aria-pressed': g === t[0] ? 'true' : 'false', onclick: () => { g = g === t[0] ? '' : t[0]; pinta(); } }, t[1])))));
+    };
+    pinta();
+    corpo.append(h('p', { style: 'margin:4px 0 0' }, nomeEmo(x.e) + ', ' + haQuanto(x.t) + ': ' + x.i + '.'), h('div', { class: 'nicho' }, num, h('span', null, 'de 10')),
+      termometro({ id: 'tm-f', min: 0, max: 10, val: v, antes: x.i, rotulo: 'Quanto agora, de 0 a 10', muda: y => { v = y; num.textContent = String(y); } }), perguntas,
+      h('div', { class: 'row', style: 'margin-top:22px' }, h('button', { class: 'btn', type: 'button', onclick: () => { x.f = v; x.g = g; x.o = o; store.saveHum(x); renderAll(); mostraResultado(x); } }, 'Salvar')));
+    salaCheia(x, 'TERMOOD', 'E agora?', corpo);
+  }
+  function mostraResultado(x) {
+    const d = x.i - x.f, ct = controle(), a = x.a && x.a !== 'esperar';
+    const t = d >= 3 ? 'Desceu ' + d + '. Se repetir, sobe na sua fila.' : d > 0 ? 'Desceu ' + d + '. Pouco, mas para o lado certo.' : d === 0 ? 'Não mexeu. Acontece: repita, troque ou dê tempo.' : 'Subiu ' + -d + '. Troque de tática, e de lugar se der.';
+    const hoje = diaTm(), teima = store.data.hum.filter(y => diaTm(y.t) === hoje && y.f != null && y.f >= 8 && dificil(y)).length >= 2;
+    const kids = [h('div', { class: 'de-para' }, h('span', { class: 'velho' }, x.i), h('i', null, 'para'), h('span', null, x.f)), h('p', { style: 'text-align:center;font:italic 500 21px/1.35 var(--f-serif);margin:0' }, t),
+      x.i >= 8 && x.f < 8 && x.f > 3 && ladoDe(x.e) === 'q' ? h('p', { style: 'text-align:center;margin:8px 0 0' }, 'Agora dá para pensar.') : null,
+      a && ct.n >= 3 ? h('p', { class: 'small-t', style: 'text-align:center;margin:8px 0 0' }, 'Só esperando, você costuma descer ' + num1(ct.m) + '.') : null];
+    if (teima) kids.push(h('p', { style: 'margin:18px 0 0' }, 'Duas tentativas, e continua no alto. Chame alguém: uma pessoa de confiança, ou o CVV no 188, a qualquer hora.'));
+    const fecha = () => { closeModal(); sai(); };
+    kids.push(h('div', { class: 'row', style: 'margin-top:26px;justify-content:center' },
+      x.f > 3 ? h('button', { class: 'btn', type: 'button', onclick: () => { closeModal(); entra(x.e, x.f); } }, 'Continuar em ' + x.f) : null,
+      h('button', { class: 'btn' + (x.f > 3 ? ' alt' : ''), type: 'button', onclick: fecha }, x.f > 3 ? 'Chega por agora' : 'Fechar'),
+      teima ? h('button', { class: 'btn alt', type: 'button', onclick: goHelp }, 'Quando procurar ajuda') : null));
+    salaCheia(x, 'TERMOOD', x.a ? troca(acaoDe[x.a].n, x.e) : nomeEmo(x.e), kids);
+  }
+
+  /* ── nota do dia ── */
+  function abreNota() {
+    const d = diaTm(), ja = store.data.dia.find(y => y.d === d); let v = ja ? ja.v : 6; const s = ja ? ja.s.slice() : [];
+    const num = h('b', null, String(v)), chips = h('div', { class: 'tm-chips' }), inp = h('input', { class: 'tm-campo', id: 'tm-dia-n', type: 'text', maxlength: '120', autocomplete: 'off' });
+    if (ja) inp.value = ja.n;
+    const pinta = () => { chips.textContent = ''; SUSPEITOS.forEach(x => chips.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': s.indexOf(x[0]) >= 0 ? 'true' : 'false', onclick: () => { const j = s.indexOf(x[0]); if (j < 0) s.push(x[0]); else s.splice(j, 1); pinta(); } }, x[1]))); };
+    pinta();
+    const salva = () => {
+      const n = { d: d, v: v, s: s, n: inp.value.trim() }, i = store.data.dia.findIndex(y => y.d === d);
+      if (i >= 0) store.data.dia[i] = n; else store.data.dia.push(n);
+      store.saveDia(); closeModal(); renderAll(); renderTermood(); toast('Nota guardada: ' + v + '.');
+    };
+    salaCheia(null, 'NOTA DO DIA', 'Como foi hoje?', h('form', { onsubmit: ev => { ev.preventDefault(); salva(); } }, h('div', { class: 'nicho' }, num, h('span', null, 'de 10')),
+      termometro({ id: 'tm-dia', min: 0, max: 10, val: v, rotulo: 'Nota do dia, de 0 a 10', muda: y => { v = y; num.textContent = String(y); } }),
+      h('div', { class: 'tm-q' }, h('span', null, 'Teve hoje?'), chips), h('div', { class: 'tm-q' }, h('label', { for: 'tm-dia-n', style: 'font-weight:600;font-size:14.5px' }, 'O que fez o dia ser assim? (opcional)'), inp),
+      h('div', { class: 'row', style: 'margin-top:22px' }, h('button', { class: 'btn', type: 'submit' }, 'Guardar'))));
+  }
+
+  /* ── mapa ── */
+  const bloco = (t, ...k) => h('div', { class: 'block' }, h('h3', null, t), k);
+  function clima(l, info) {
+    const NS = 'http://www.w3.org/2000/svg', W = 328, H = 184, y0 = 84, u = 7, el = (t, at, tx) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); if (tx != null) e.textContent = tx; return e; };
+    const s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'clima', role: 'img', 'aria-label': 'Últimos registros: ' + (l.map(x => nomeEmo(x.e) + ' ' + x.i + (x.f != null ? ' para ' + x.f : '')).join('; ') || 'nenhum') });
+    s.append(el('line', { x1: 0, x2: W, y1: y0, y2: y0, 'stroke-width': 1.5 }), el('text', { x: 0, y: 12 }, 'quente'), el('text', { x: 0, y: y0 * 2 - 4 }, 'frio'));
+    const n = Math.max(l.length, 10), passo = (W - 8) / n, larg = Math.min(20, passo - 3); let dia = '', xr = -99;
+    l.forEach((x, j) => {
+      const c = 4 + passo * (j + .5), sg = ladoDe(x.e) === 'q' ? -1 : 1, d = diaTm(x.t), g = el('g', { style: 'cursor:pointer' });
+      g.append(el('rect', { x: c - passo / 2, y: 0, width: passo, height: H - 18, fill: 'transparent' }));
+      if (!dificil(x)) g.append(el('circle', { cx: c, cy: y0, r: Math.min(larg / 2, 3 + x.i * .6), class: 'cb' }));
+      else {
+        const barra = (v, leve) => el('rect', { x: c - larg / 2, y: sg < 0 ? y0 - v * u : y0, width: larg, height: Math.max(1.5, v * u), rx: 2, class: (sg < 0 ? 'cq' : 'cf') + (leve ? ' leve' : '') });
+        if (x.f != null) g.append(barra(x.i, true), barra(x.f)); else g.append(barra(x.i));
+      }
+      if (d !== dia && c - xr > 58 && c < W - 24) { s.append(el('text', { x: c, y: H - 2, 'text-anchor': j ? 'middle' : 'start', style: 'font:500 13px var(--f-sans)' }, d.slice(8) + '/' + d.slice(5, 7))); xr = c; }
+      dia = d;
+      g.addEventListener('click', () => { info.textContent = frasedoRegistro(x); });
+      s.append(g);
+    });
+    return s;
+  }
+  function frasedoRegistro(x) {
+    const t = new Date(x.t), p = [nomeEmo(x.e) + ' ' + x.i + (x.f != null ? ' → ' + x.f : ''), fmtDate(x.t) + ', ' + pad(t.getHours()) + ':' + pad(t.getMinutes())];
+    if (x.o) p.push(lugarDe(x.o).toLowerCase());
+    const g = GATILHOS.find(y => y[0] === x.g); if (g) p.push(g[1].toLowerCase());
+    if (x.a && acaoDe[x.a]) p.push(troca(acaoDe[x.a].n, x.e).toLowerCase());
+    if (x.n) p.push(x.n);
+    return p.join(' · ');
+  }
+  function barras(l) {
+    return l.sort((a, b) => b.l.length - a.l.length || b.m - a.m).map(x => h('div', { class: 'tm-bar' }, h('span', null, x.n), h('i', null, h('i', { style: 'width:' + Math.round(x.m * 10) + '%' })), h('span', null, x.l.length + '× · ' + num1(x.m))));
+  }
+  const agrupa = (l, ops, de) => ops.map(o => { const y = l.filter(x => de(x) === o[0]); return { n: o[1], l: y, m: y.length ? media(y.map(x => x.i)) : 0 }; }).filter(x => x.l.length);
+  function renderMapa(box) {
+    const Hm = store.data.hum, D = store.data.dia.slice().sort((a, b) => (a.d < b.d ? -1 : 1)), ruim = Hm.filter(dificil), ult = Hm.slice(-30), info = h('p', { class: 'tm-nota', 'aria-live': 'polite', style: 'min-height:2.8em' });
+    info.textContent = ult.length ? 'Cada barra é um registro. A parte clara é o que baixou depois. Toque numa para ver.' : 'Nada por aqui ainda. Barra para cima é quente, para baixo é frio, e o que foi bom vira um ponto na linha.';
+    box.append(topoTm(), h('div', { class: 'panel' }, clima(ult, info), info));
+    const poucos = 'Com menos de 5 registros difíceis, qualquer padrão é coincidência.';
+    if (ruim.length < 5) box.append(bloco('Onde e quando', h('p', { class: 'muted', style: 'margin:0' }, poucos + ' Você tem ' + ruim.length + '.')));
+    else {
+      const faixa = x => { const q = new Date(x.t).getHours(); return q < 5 ? 'd' : q < 12 ? 'm' : q < 18 ? 't' : 'n'; };
+      const causas = agrupa(ruim, GATILHOS, x => x.g);
+      box.append(bloco('Onde e quando', h('p', { class: 'tm-nota', style: 'margin:0 0 6px' }, 'Quantas vezes, e a intensidade média.'), barras(agrupa(ruim, LUGARES, x => x.o)), h('div', { style: 'height:12px' }), barras(agrupa(ruim, [['m', 'Manhã'], ['t', 'Tarde'], ['n', 'Noite'], ['d', 'Madrugada']], faixa))));
+      if (causas.length) box.append(bloco('O que acende', barras(causas)));
+    }
+    const feitos = ACOES.filter(a => !a.controle).map(a => ({ a: a, r: efeitoDe(a.id) })).filter(x => x.r.n).sort((x, y) => y.r.m - x.r.m), ct = controle();
+    const fn = bloco('O que funciona em você');
+    if (!feitos.length) fn.append(h('p', { class: 'muted', style: 'margin:0' }, 'Faça uma sugestão e meça de novo depois. O ranking nasce daí.'));
+    else {
+      fn.append(h('p', { class: 'tm-nota', style: 'margin:0 0 6px' }, ct.n ? 'Só esperando, desce ' + num1(ct.m) + ' (' + vezes(ct.n) + '). O que passa disso pode ser mérito da técnica. Com menos de 5 vezes, é palpite.' : 'Falta o grupo-controle. Numa dessas, escolha “Só espere”: emoção forte desce sozinha, e sem comparar tudo parece funcionar.'));
+      feitos.forEach(x => { const e = { e: 'an' }; fn.append(h('div', { class: 'tm-bar larga v-' + (x.a.v || 'probabile'), style: '--cb:var(--vc)' }, h('span', null, x.a.id === 'ficar' ? 'Deixe ficar' : troca(x.a.n, e.e)), h('i', null, h('i', { style: 'width:' + Math.max(0, Math.round(x.r.m * 10)) + '%' })), h('span', null, (x.r.m > 0 ? '−' : x.r.m < 0 ? '+' : '') + num1(Math.abs(x.r.m)) + ' · ' + x.r.n + '×'))); });
+    }
+    box.append(fn);
+    const nd = bloco('Nota do dia');
+    if (!D.length) nd.append(h('p', { class: 'muted', style: 'margin:0' }, 'Quem só registra quando está mal acha que vive mal. A nota diária corrige isso, e alimenta os testes das fichas.'));
+    else {
+      nd.append(chart(D.slice(-30).map(x => ({ d: x.d, s: x.v })), { min: 0, max: 10, nome: 'Nota do dia' }));
+      SUSPEITOS.forEach(s => {
+        const com = D.filter(x => x.s.indexOf(s[0]) >= 0), sem = D.filter(x => x.s.indexOf(s[0]) < 0);
+        if (com.length >= 3 && sem.length >= 3) nd.append(h('p', { class: 'tm-nota' }, s[1] + ': ', h('b', null, num1(media(com.map(x => x.v)))), ' com (' + com.length + ' dias), ', h('b', null, num1(media(sem.map(x => x.v)))), ' sem (' + sem.length + ').'));
+      });
+    }
+    const bons = D.filter(x => x.n && x.v >= 7).sort((a, b) => b.v - a.v || (a.d < b.d ? 1 : -1)).slice(0, 5);
+    if (bons.length) nd.append(h('p', { class: 'tm-nota', style: 'margin-top:8px;color:var(--ink);font-weight:600' }, 'O que fez os melhores dias'), h('ul', { style: 'margin:2px 0 0;padding-left:18px' }, bons.map(x => h('li', null, x.n + ' (' + x.v + ')'))));
+    nd.append(linhaNota()); box.append(nd);
+    const R = receitas(), rc = bloco('Receitas para dia frio');
+    if (!R.length) rc.append(h('p', { class: 'muted', style: 'margin:0' }, 'Quando estiver bem, registre o que levou a isso. O app te devolve num dia ruim.'));
+    R.slice(0, 20).forEach(r => rc.append(h('div', { class: 'receita' }, h('p', null, r.n), twoStep('Apagar', 'Confirmar', () => { const k = r.n.toLowerCase(); store.data.hum.forEach(x => { if (x.n && x.n.toLowerCase() === k) { x.n = ''; store.saveHum(x); } }); renderAll(); }))));
+    box.append(rc);
+    if (Hm.length) box.append(h('details', { class: 'tm-como' }, h('summary', null, 'Registros (' + Hm.length + ')'), Hm.slice(-40).reverse().map(x => h('div', { class: 'tm-reg' }, h('div', null, h('b', null, nomeEmo(x.e) + ' ' + x.i + (x.f != null ? ' → ' + x.f : '')), h('div', null, h('span', null, frasedoRegistro(x).split(' · ').slice(1).join(' · ')))), twoStep('Apagar', 'Confirmar', () => apagaHum(x))))));
+  }
+  /* #termood abre a aba; #termood-an-8 já entra em Ansiedade 8 (é o que o widget usa) */
+  function rotaTm(hs) {
+    const m = /^termood(?:-([a-z]{2})(?:-(\d{1,2}))?)?$/.exec(hs || '');
+    return m ? { e: EMO[m[1]] ? m[1] : null, i: m[2] ? Math.max(1, Math.min(10, Number(m[2]))) : 6 } : null;
+  }
+
   /* ───────── navegação ───────── */
-  const TABS = [['praticas', 'Práticas', 'columna'], ['kits', 'Kits', 'kits'], ['testar', 'Testar', 'experimentum'], ['mitos', 'Mitos', 'fabula'], ['guia', 'Guia', 'guia']];
+  const TABS = [['termood', 'Termood', 'termo'], ['praticas', 'Práticas', 'columna'], ['kits', 'Kits', 'kits'], ['testar', 'Testar', 'experimentum'], ['mitos', 'Mitos', 'fabula'], ['guia', 'Guia', 'guia']];
   function renderTabbar() {
     const bar = $('#tabbar'); bar.textContent = '';
     TABS.forEach(t => bar.append(h('button', { type: 'button', id: 'tb-' + t[0], onclick: () => goTab(t[0]) }, icon(t[2]), h('span', null, t[1]))));
@@ -4055,13 +4951,16 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
       if (t[0] === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     ui.tab = id;
+    $('#liber').hidden = id === 'termood';
     window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + id); } catch (e) { /* o visualizador pode bloquear */ }
     if (id === 'testar') renderTestar();
+    if (id === 'termood') renderTermood(); else paraRespiro();
   }
   function renderAll() {
     renderStrip();
     if (ui.tab === 'testar') renderTestar();
+    if (ui.tab === 'termood') renderTermood(true);
     renderDataStatus();
   }
 
@@ -4071,7 +4970,8 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
   $('#btn-export').addEventListener('click', doExport);
   $('#btn-import').addEventListener('click', () => showIO('import'));
   $('#btn-offline').addEventListener('click', doOffline);
-  const hash = (location.hash || '').slice(1);
+  const hash = (location.hash || '').slice(1), rota = rotaTm(hash);
+  $('#tm-src').append('Fontes: ', ...srcLinks(['matthews21', 'motemo24', 'troy13', 'kjaervik24', 'levygigi22', 'lutzow25', 'astill26']));
   const alvo = hash.indexOf('p-') === 0 ? byId[hash.slice(2)] : null;
   if (hash === 'mente' || alvo) { ui.bk = alvo ? livroDe(alvo) : 2; saveUi(); }
   /* volta à mesma aba e ao rascunho quando uma versão nova da página recarrega */
@@ -4082,13 +4982,15 @@ const OBJETOS = [`tijolo`, `clipe de papel`, `garrafa PET`, `cabo de vassoura`, 
     if (d.bk === 1 || d.bk === 2) ui.bk = d.bk;
     if (d.rasc) usaRascunho(d.rasc);
     renderParte();
-    const aba = TABS.some(t => t[0] === d.tab) ? d.tab : TABS.some(t => t[0] === hash) ? hash : 'praticas';
+    const aba = TABS.some(t => t[0] === d.tab) ? d.tab : rota ? 'termood' : TABS.some(t => t[0] === hash) ? hash : 'praticas';
+    if (d.tm && (!d.tm.e || EMO[d.tm.e])) Object.assign(tm, d.tm); else if (rota && rota.e) Object.assign(tm, { e: rota.e, i: rota.i });
     goTab(aba);
     if (alvo && !d.tab) openSheet(alvo.id);
     store.init(renderAll);
   }
   const hot = window.claude && window.claude.hot;
-  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ tab: ui.tab, bk: ui.bk, rasc: rascunho() }));
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ tab: ui.tab, bk: ui.bk, rasc: rascunho(), tm: { v: tm.v, e: tm.e, i: tm.i, o: tm.o, k: tm.k, s: tm.s } }));
+  window.addEventListener('hashchange', () => { const r = rotaTm((location.hash || '').slice(1)); if (!r || !ligado) return; closeModal(); closeSheet(); tm.v = 'agora'; goTab('termood'); if (r.e) entra(r.e, r.i); });
   if (hot && typeof hot.ready === 'function') { hot.ready(liga); setTimeout(() => liga(hot.data), 1500); } else liga(hot && hot.data);
 })();
 
